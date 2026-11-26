@@ -296,7 +296,14 @@ It was proposed by **Per Brinch Hansen** and **C. A. R. Hoare** (1972), because 
    signal(v_mutex);
    ```
 
-**Advantages:** the programmer cannot forget a `wait()` or `signal()` or put them in the wrong order; mutual exclusion is checked by the compiler. **Disadvantage:** a critical region gives mutual exclusion only — it cannot make a process wait for a **condition** (for example, "buffer not empty"). The critical region concept as such was not adopted by any non-experimental language.
+**Advantages:**
+
+1. The programmer cannot forget a `wait()` or `signal()` or put them in the wrong order.
+2. Mutual exclusion is checked by the compiler.
+
+**Disadvantage:**
+
+1. A critical region gives mutual exclusion only — it cannot make a process wait for a **condition** (for example, "buffer not empty"). The critical region concept as such was not adopted by any non-experimental language.
 
 ## Conditional Critical Regions {#conditional-critical-regions}
 
@@ -341,7 +348,13 @@ The producer waits while the buffer is full (`count < n` is false), and the cons
 
 **Implementation:** the compiler uses two semaphores — one for mutual exclusion on the shared variable, and one on which processes wait for the condition B to become true (when a process leaves the region, the waiting processes re-test their conditions).
 
-**Advantage:** both mutual exclusion and condition synchronization are expressed clearly. **Disadvantage:** the conditions must be re-evaluated repeatedly, which is costly. Conditional critical regions led to the **monitor**.
+**Advantage:**
+
+1. Both mutual exclusion and condition synchronization are expressed clearly.
+
+**Disadvantage:**
+
+1. The conditions must be re-evaluated repeatedly, which is costly. Conditional critical regions led to the **monitor**.
 
 ## Monitors {#monitors}
 
@@ -411,8 +424,14 @@ In Java, every object can act as a monitor: `synchronized` methods give mutual e
 
 ### Advantages and Disadvantages
 
-- **Advantages:** automatic mutual exclusion; fewer timing errors than semaphores; shared data and its operations are encapsulated together (modular).
-- **Disadvantages:** must be supported by the programming language and compiler (Concurrent Pascal, Java, C#, Ada and others); less flexible than semaphores; not directly usable in languages without monitor support.
+- **Advantages:**
+  1. Automatic mutual exclusion.
+  2. Fewer timing errors than semaphores.
+  3. Shared data and its operations are encapsulated together (modular).
+- **Disadvantages:**
+  1. Must be supported by the programming language and compiler (Concurrent Pascal, Java, C#, Ada and others).
+  2. Less flexible than semaphores.
+  3. Not directly usable in languages without monitor support.
 
 ### Semaphore vs Monitor
 

@@ -433,9 +433,16 @@ Output: `KCATS`
 
 ### Advantages and Disadvantages of Stacks
 
-**Advantages:** push and pop are very fast (**O(1)**); simple to implement; the LIFO order is exactly what is needed for function calls, expression evaluation and backtracking.
+**Advantages:**
 
-**Disadvantages:** **only the top element** can be accessed directly (middle elements cannot be reached without popping); an array stack can **overflow**.
+1. Push and pop are very fast (**O(1)**).
+2. Simple to implement.
+3. The LIFO order is exactly what is needed for function calls, expression evaluation and backtracking.
+
+**Disadvantages:**
+
+1. **Only the top element** can be accessed directly (middle elements cannot be reached without popping).
+2. An array stack can **overflow**.
 
 ## Priority Queue {#priority-queue}
 

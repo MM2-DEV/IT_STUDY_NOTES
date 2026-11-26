@@ -188,8 +188,15 @@ Gantt chart:
 1. Order P1, P2, P3: WT = 0, 24, 27 → average WT = 51 ÷ 3 = **17 ms**.
 2. Order P2, P3, P1: WT = 0, 3, 6 → average WT = 9 ÷ 3 = **3 ms**.
 
-- **Advantages:** simplest to understand and implement; no starvation (every process eventually runs); low overhead.
-- **Disadvantages:** average waiting time is often long; convoy effect; not suitable for time-sharing systems; poor for short and I/O-bound processes.
+- **Advantages:**
+  1. Simplest to understand and implement.
+  2. No starvation (every process eventually runs).
+  3. Low overhead.
+- **Disadvantages:**
+  1. Average waiting time is often long.
+  2. Convoy effect.
+  3. Not suitable for time-sharing systems.
+  4. Poor for short and I/O-bound processes.
 
 #### 2. Shortest Job First (SJF)
 
@@ -211,8 +218,12 @@ At time 0 only P1 has arrived, so P1 runs to completion (0–5). At time 5, P2 (
 - Average TAT = 43 ÷ 4 = **10.75 ms**
 - Average WT = 21 ÷ 4 = **5.25 ms**
 
-- **Advantages:** gives the **minimum average waiting time** for a given set of processes (it is provably optimal); good throughput.
-- **Disadvantages:** the length of the next CPU burst must be known in advance, which is usually impossible (it has to be predicted); long processes may **starve** if short ones keep arriving.
+- **Advantages:**
+  1. Gives the **minimum average waiting time** for a given set of processes (it is provably optimal).
+  2. Good throughput.
+- **Disadvantages:**
+  1. The length of the next CPU burst must be known in advance, which is usually impossible (it has to be predicted).
+  2. Long processes may **starve** if short ones keep arriving.
 
 **Predicting the next CPU burst (exponential averaging)**
 
@@ -286,8 +297,13 @@ Short jobs get a high ratio, but the ratio of a waiting long job also keeps risi
 
 Average TAT = 45 ÷ 4 = **11.25 ms**; average WT = 20 ÷ 4 = **5 ms**.
 
-- **Advantages:** favours short jobs like SJF; prevents starvation; few context switches.
-- **Disadvantages:** burst times must be known; calculating the ratios adds overhead.
+- **Advantages:**
+  1. Favours short jobs like SJF.
+  2. Prevents starvation.
+  3. Few context switches.
+- **Disadvantages:**
+  1. Burst times must be known.
+  2. Calculating the ratios adds overhead.
 
 ### B. Preemptive Scheduling Algorithms
 
@@ -315,8 +331,13 @@ SRTF is the **preemptive version of SJF** (also called preemptive SJF). When a n
 - Average TAT = 42 ÷ 4 = **10.5 ms**
 - Average WT = 20 ÷ 4 = **5 ms** (lower than non-preemptive SJF's 5.25 ms)
 
-- **Advantages:** minimum average waiting time; short jobs finish quickly.
-- **Disadvantages:** needs the burst times in advance; more context switches; long processes can starve.
+- **Advantages:**
+  1. Minimum average waiting time.
+  2. Short jobs finish quickly.
+- **Disadvantages:**
+  1. Needs the burst times in advance.
+  2. More context switches.
+  3. Long processes can starve.
 
 #### 2. Preemptive Priority Scheduling
 
@@ -342,8 +363,12 @@ Average TAT = 54 ÷ 4 = **13.5 ms**; average WT = 32 ÷ 4 = **8 ms**.
 - **Starvation (indefinite blocking):** a low-priority process may **wait forever** because higher-priority processes keep arriving.
 - **Aging:** the solution to starvation — the priority of a process that waits for a long time is **gradually increased** (for example, by 1 every few minutes), so it eventually gets the CPU (see [Starvation and Aging](#starvation-and-aging)).
 
-- **Advantages of priority scheduling:** important processes run first; priorities can be set by importance, urgency, memory needs, time limits and so on.
-- **Disadvantages of priority scheduling:** starvation of low-priority processes; deciding the priorities is difficult.
+- **Advantages of priority scheduling:**
+  1. Important processes run first.
+  2. Priorities can be set by importance, urgency, memory needs, time limits and so on.
+- **Disadvantages of priority scheduling:**
+  1. Starvation of low-priority processes.
+  2. Deciding the priorities is difficult.
 
 #### 3. Round Robin (RR)
 
@@ -389,8 +414,15 @@ Round Robin is **preemptive**: a process is taken off the CPU when its time quan
 1. **Very large quantum:** RR behaves like **FCFS**.
 2. **Very small quantum:** too many **context switches**, so the overhead is high and the CPU efficiency falls.
 
-- **Advantages:** fair — every process gets an equal share of the CPU; **no starvation**; good response time; best for time-sharing.
-- **Disadvantages:** average waiting time is often long; performance depends heavily on the quantum size; context-switch overhead.
+- **Advantages:**
+  1. Fair — every process gets an equal share of the CPU.
+  2. **No starvation**.
+  3. Good response time.
+  4. Best for time-sharing.
+- **Disadvantages:**
+  1. Average waiting time is often long.
+  2. Performance depends heavily on the quantum size.
+  3. Context-switch overhead.
 
 #### 4. Multilevel Queue (MLQ) Scheduling
 
@@ -405,8 +437,12 @@ Each process is **permanently assigned** to one queue (by its type, priority or 
 1. **Fixed-priority preemptive scheduling:** a lower queue runs only when all higher queues are empty; a process arriving in a higher queue preempts a lower-queue process.
 2. **Time slicing:** each queue gets a fixed share of CPU time (for example, 80% for the foreground queue in RR and 20% for the background queue in FCFS).
 
-- **Advantages:** different algorithms for different kinds of processes; low scheduling overhead.
-- **Disadvantages:** inflexible — processes cannot move between queues; processes in the lower queues may **starve**.
+- **Advantages:**
+  1. Different algorithms for different kinds of processes.
+  2. Low scheduling overhead.
+- **Disadvantages:**
+  1. Inflexible — processes cannot move between queues.
+  2. Processes in the lower queues may **starve**.
 
 #### 5. Multilevel Feedback Queue (MLFQ) Scheduling
 
@@ -429,8 +465,13 @@ An MLFQ scheduler is defined by these parameters:
 4. The method used to decide when to **demote** a process to a lower queue.
 5. The method used to decide which queue a new process enters.
 
-- **Advantages:** the most flexible algorithm; favours short and I/O-bound processes; prevents starvation through aging.
-- **Disadvantages:** the most complex algorithm; choosing the best values for all the parameters is difficult.
+- **Advantages:**
+  1. The most flexible algorithm.
+  2. Favours short and I/O-bound processes.
+  3. Prevents starvation through aging.
+- **Disadvantages:**
+  1. The most complex algorithm.
+  2. Choosing the best values for all the parameters is difficult.
 
 ### Comparison of the Algorithms (Same Four Processes)
 

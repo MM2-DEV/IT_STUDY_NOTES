@@ -109,7 +109,7 @@ export function TopicsSidebar({
   const onIndex = pathname === basePath;
 
   return (
-    <nav aria-label={section.title} className="text-sm">
+    <nav aria-label={section.title} className="flex h-full min-h-0 flex-col text-sm">
       {/* Section card: name and size of the section; links to its index page. */}
       <Link
         href={basePath}
@@ -146,6 +146,8 @@ export function TopicsSidebar({
         </p>
       )}
 
+      {/* Only the list scrolls; the section card above stays in place. */}
+      <div className="-mx-3 min-h-0 flex-1 overflow-y-auto px-3 pb-6">
       <p className="mb-1.5 px-1.5 pt-1 text-[0.6875rem] font-semibold tracking-wider text-muted-foreground uppercase">
         Categories
       </p>
@@ -304,6 +306,7 @@ export function TopicsSidebar({
             </div>
           );
         })}
+      </div>
       </div>
     </nav>
   );

@@ -89,7 +89,16 @@ Output: `1 2 5 10 23`
 2. **Stable:** yes.
 3. **Adaptive:** yes; the work depends on how unsorted the data is.
 
-**Advantages:** simple; stable; in-place; efficient for **small or nearly sorted** lists. **Disadvantage:** O(n²), so it is slow for large lists.
+**Advantages:**
+
+1. Simple.
+2. Stable.
+3. In-place.
+4. Efficient for **small or nearly sorted** lists.
+
+**Disadvantage:**
+
+1. O(n²), so it is slow for large lists.
 
 **Uses:** small or nearly sorted data; as part of hybrid algorithms such as **TimSort** and **IntroSort**, which switch to insertion sort for small sub-arrays.
 
@@ -154,7 +163,16 @@ Output: `11 12 22 25 64`
 3. **Space:** O(1), in-place.
 4. **Stable:** **no**. For example, in `[2a, 2b, 1]` the first swap moves `2a` behind `2b`.
 
-**Advantages:** simple; in-place; makes **few swaps**, which is useful when writing to memory is costly (for example, flash memory) and for files with **very large records and small keys**. **Disadvantages:** O(n²) even for sorted data; not stable.
+**Advantages:**
+
+1. Simple.
+2. In-place.
+3. Makes **few swaps**, which is useful when writing to memory is costly (for example, flash memory) and for files with **very large records and small keys**.
+
+**Disadvantages:**
+
+1. O(n²) even for sorted data.
+2. Not stable.
 
 ## Bubble Sort {#bubble-sort}
 
@@ -235,7 +253,16 @@ Output: `1 2 4 5 8`
 2. **Space:** O(1), in-place.
 3. **Stable:** yes (equal adjacent elements are never swapped).
 
-**Advantages:** very simple to understand and implement; in-place; stable. **Disadvantage:** O(n²), so it is very slow for large data; it is used mainly for teaching.
+**Advantages:**
+
+1. Very simple to understand and implement.
+2. In-place.
+3. Stable.
+
+**Disadvantage:**
+
+1. O(n²), so it is very slow for large data.
+2. It is used mainly for teaching.
 
 ## Quick Sort {#quick-sort}
 
@@ -341,7 +368,16 @@ Output: `10 30 40 50 70 80 90`
 2. **In-place:** yes (no extra array is needed).
 3. **Stable:** **no**.
 
-**Advantages:** very fast in practice for large data; in-place; cache-friendly (good locality of reference). **Disadvantages:** O(n²) worst case with a poor pivot; not stable.
+**Advantages:**
+
+1. Very fast in practice for large data.
+2. In-place.
+3. Cache-friendly (good locality of reference).
+
+**Disadvantages:**
+
+1. O(n²) worst case with a poor pivot.
+2. Not stable.
 
 ## Merge Sort {#merge-sort}
 
@@ -425,7 +461,18 @@ Output: `3 9 10 27 38 43 82`
 3. **Space:** **O(n)** extra for the temporary array; **not in-place**.
 4. **Stable:** yes.
 
-**Advantages:** guaranteed O(n log n); stable; suitable for **linked lists** and for **external sorting** of data too large for main memory; easy to parallelise; also used to **count inversions** in an array. **Disadvantages:** needs O(n) extra memory; often slower than quick sort in practice for arrays.
+**Advantages:**
+
+1. Guaranteed O(n log n).
+2. Stable.
+3. Suitable for **linked lists** and for **external sorting** of data too large for main memory.
+4. Easy to parallelise.
+5. Also used to **count inversions** in an array.
+
+**Disadvantages:**
+
+1. Needs O(n) extra memory.
+2. Often slower than quick sort in practice for arrays.
 
 ### Differences Between Quick Sort and Merge Sort
 
@@ -511,7 +558,16 @@ Output: `2 24 45 66 75 90 170 802`
 2. **Space:** O(n + b) for the output array and buckets; not in-place.
 3. **Stable:** yes (each pass uses a stable sort).
 
-**Advantages:** no comparisons between elements; can be faster than comparison sorts for large sets of integers with few digits. **Disadvantages:** works only on integers or fixed-length keys; needs extra memory; slower when the keys have many digits.
+**Advantages:**
+
+1. No comparisons between elements.
+2. Can be faster than comparison sorts for large sets of integers with few digits.
+
+**Disadvantages:**
+
+1. Works only on integers or fixed-length keys.
+2. Needs extra memory.
+3. Slower when the keys have many digits.
 
 ### Comparison of Sorting Algorithms
 

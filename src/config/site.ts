@@ -134,13 +134,13 @@ export const exploreTree: {
       leaves: [
         {
           title: "Frontend",
-          description: "HTML, CSS, JavaScript, TypeScript and React.",
+          description: "HTML, CSS, JavaScript, TypeScript, React and Next.js.",
           icon: MonitorSmartphone,
-          ...seCards(["web-fundamentals", "html", "css", "javascript", "typescript", "react"]),
+          ...seCards(["web-fundamentals", "html", "css", "javascript", "typescript", "react", "nextjs"]),
         },
         {
           title: "Backend",
-          description: "Python, Node.js and Go; Django, FastAPI and NestJS; APIs and databases.",
+          description: "Python, Node.js and Go; Django, FastAPI and NestJS; databases and APIs.",
           icon: Server,
           ...seCards([
             "backend-fundamentals",
@@ -149,8 +149,8 @@ export const exploreTree: {
             "fastapi",
             "nodejs",
             "golang",
-            "api-design",
             "databases",
+            "api-design",
           ]),
         },
         {

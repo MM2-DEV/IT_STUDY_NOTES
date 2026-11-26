@@ -8,6 +8,7 @@ import remarkRehype from "remark-rehype";
 import { unified } from "unified";
 
 import { rehypeCodeTabs } from "@/lib/rehype-code-tabs";
+import { rehypeQuestionDetails } from "@/lib/rehype-question-details";
 import { remarkDefinitionBoxes } from "@/lib/remark-definition-boxes";
 import { type NotesHeading, remarkHeadingIds } from "@/lib/remark-heading-ids";
 import { rehypeSectionCards, type SectionInfo } from "@/lib/rehype-section-cards";
@@ -29,6 +30,13 @@ export type TopicNotes = {
 };
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
+/**
+ * Optional page layouts (frontmatter `layout:`):
+ * - `concepts`: concept notes followed by an interview-question section — the bold first
+ *   paragraph under any `###` heading is a definition box, and every `####` question with its
+ *   answer becomes a collapsible card.
+ */
+const LAYOUTS = ["concepts"];
 
 /** Parses the small `key: value` frontmatter block used by notes files. */
 function parseFrontmatter(source: string, file: string) {
@@ -48,6 +56,9 @@ function parseFrontmatter(source: string, file: string) {
   if (!fields.description) throw new Error(`${file}: frontmatter needs a "description".`);
   if (!fields.updated || !DATE.test(fields.updated)) {
     throw new Error(`${file}: frontmatter needs "updated" as YYYY-MM-DD.`);
+  }
+  if (fields.layout && !LAYOUTS.includes(fields.layout)) {
+    throw new Error(`${file}: frontmatter "layout" must be one of: ${LAYOUTS.join(", ")}.`);
   }
   return { fields, body: source.slice(match[0].length) };
 }
@@ -87,10 +98,11 @@ export async function getTopicNotes(
       .use(remarkParse)
       .use(remarkGfm)
       .use(remarkHeadingIds, { headings, file })
-      .use(remarkDefinitionBoxes)
+      .use(remarkDefinitionBoxes, { anyHeading: fields.layout === "concepts" })
       .use(remarkRehype)
       .use(rehypeCodeTabs)
-      .use(rehypeSectionCards, { sections })
+      .use(fields.layout === "concepts" ? rehypeQuestionDetails : () => undefined)
+      .use(rehypeSectionCards, { sections, conceptCards: fields.layout === "concepts" })
       .use(rehypeStringify)
       .process(body)
   );

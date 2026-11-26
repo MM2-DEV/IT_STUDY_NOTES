@@ -402,7 +402,9 @@ After deleting 20, 30, 50 - preorder: 60 40 70 80
 2. Inorder traversal gives sorted data directly (dynamic sorting).
 3. Supports range queries and finding the minimum (leftmost node) and maximum (rightmost node).
 
-**Disadvantage:** if the keys are inserted in sorted or nearly sorted order, the tree becomes **skewed** and the operations degrade to **O(n)**, like a linked list.
+**Disadvantage:**
+
+1. If the keys are inserted in sorted or nearly sorted order, the tree becomes **skewed** and the operations degrade to **O(n)**, like a linked list.
 
 ### Applications of BSTs
 

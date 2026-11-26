@@ -640,11 +640,20 @@ Here `main()` prints its own local `count` (100), while `show()` uses and change
 | Safety | Safer; other functions cannot change it | Risky; any function can change it by mistake |
 | Use | Temporary data needed only in one function | Data needed by many functions |
 
-**Advantages of local variables:** the same name can be reused in different functions, memory is used only while the function runs, and the data is protected from other functions.
+**Advantages of local variables:**
 
-**Advantages of global variables:** they are declared once and can be used by all functions, so data can be shared without passing arguments.
+1. The same name can be reused in different functions.
+2. Memory is used only while the function runs.
+3. The data is protected from other functions.
 
-**Disadvantage of global variables:** any function can change them, so errors are hard to trace; programs with many global variables are hard to understand and maintain. Local variables are therefore preferred, and global variables are used only when data must be shared.
+**Advantages of global variables:**
+
+1. They are declared once and can be used by all functions, so data can be shared without passing arguments.
+
+**Disadvantage of global variables:**
+
+1. Any function can change them, so errors are hard to trace.
+2. Programs with many global variables are hard to understand and maintain. Local variables are therefore preferred, and global variables are used only when data must be shared.
 
 Storage classes (`auto`, `register`, `static`, `extern`), which also decide scope and lifetime, are explained in [Functions](/topics/programming/c-functions).
 

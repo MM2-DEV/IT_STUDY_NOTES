@@ -229,9 +229,17 @@ The analyst meets users and managers face to face and asks them questions.
 1. **Structured interview** — uses a fixed set of standard questions, in a set order, with predefined answer choices or short answers.
 2. **Unstructured interview** — uses open-ended questions in a free, conversational style.
 
-**Advantages:** gives direct, in-depth information and the users' opinions; the analyst can ask follow-up questions and observe reactions; builds a good relationship with users.
+**Advantages:**
 
-**Disadvantages:** time-consuming and costly; the answers depend on the interviewer's skill and may be biased; not practical for many people.
+1. Gives direct, in-depth information and the users' opinions.
+2. The analyst can ask follow-up questions and observe reactions.
+3. Builds a good relationship with users.
+
+**Disadvantages:**
+
+1. Time-consuming and costly.
+2. The answers depend on the interviewer's skill and may be biased.
+3. Not practical for many people.
 
 #### 2. Questionnaires
 
@@ -240,33 +248,61 @@ A written list of questions is given to many people to answer.
 1. **Open-ended questionnaire** — the respondents answer in their own words.
 2. **Closed questionnaire** — the respondents choose from given answers (yes/no, multiple choice, rating scales).
 
-**Advantages:** cheap and quick for a large or scattered group; answers can be anonymous and analysed statistically.
+**Advantages:**
 
-**Disadvantages:** the response rate may be low; there is no chance to ask follow-up questions; questions may be misunderstood; it is hard to design good questionnaires.
+1. Cheap and quick for a large or scattered group.
+2. Answers can be anonymous and analysed statistically.
+
+**Disadvantages:**
+
+1. The response rate may be low.
+2. There is no chance to ask follow-up questions.
+3. Questions may be misunderstood.
+4. It is hard to design good questionnaires.
 
 #### 3. Review of Records, Procedures and Forms (Document Analysis)
 
 The analyst studies the organization's existing documents: reports, forms, manuals, procedures, policies and files.
 
-**Advantages:** gives facts about the current system quickly, and helps the analyst understand it before meeting users.
+**Advantages:**
 
-**Disadvantages:** the documents may be out of date or incomplete, and they do not show how work is actually done.
+1. Gives facts about the current system quickly.
+2. Helps the analyst understand it before meeting users.
+
+**Disadvantages:**
+
+1. The documents may be out of date or incomplete.
+2. They do not show how work is actually done.
 
 #### 4. Observation
 
 The analyst watches the users at work in their real environment.
 
-**Advantages:** shows how the system really works, including tasks that users forget to mention.
+**Advantages:**
 
-**Disadvantages:** time-consuming; people may behave differently when they are watched; observer bias.
+1. Shows how the system really works.
+2. Including tasks that users forget to mention.
+
+**Disadvantages:**
+
+1. Time-consuming.
+2. People may behave differently when they are watched.
+3. Observer bias.
 
 #### 5. Joint Application Development (JAD)
 
 JAD is a structured **workshop** in which users, managers and analysts work together, led by a facilitator, to define the requirements.
 
-**Advantages:** reaches agreement quickly; gives better requirements and reduces conflicts.
+**Advantages:**
 
-**Disadvantages:** needs skilled facilitation; dominant participants may overshadow others; it is hard to bring all the key people together.
+1. Reaches agreement quickly.
+2. Gives better requirements and reduces conflicts.
+
+**Disadvantages:**
+
+1. Needs skilled facilitation.
+2. Dominant participants may overshadow others.
+3. It is hard to bring all the key people together.
 
 Other techniques include **prototyping** (users try a working model) and background **research** on similar systems.
 

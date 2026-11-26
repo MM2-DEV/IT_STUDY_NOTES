@@ -86,7 +86,10 @@ Ensure that a process never holds some resources while waiting for others. Two p
 
 **Example:** P1 and P2 both need R1 and R2. If each must request both together, one gets both, finishes and releases them, and then the other proceeds — no deadlock.
 
-**Disadvantages:** **low resource utilization** (resources are held long before they are used) and **starvation** (a process needing several popular resources may wait forever).
+**Disadvantages:**
+
+1. **Low resource utilization** (resources are held long before they are used).
+2. **Starvation** (a process needing several popular resources may wait forever).
 
 ### 3. Eliminating No Preemption
 
@@ -103,7 +106,11 @@ Impose a **total ordering** on all resource types: give each resource type a uni
 
 **Example:** with R1 = 1, R2 = 2 and R3 = 3, a process holding R2 may request R3 but not R1. Since every process climbs the numbering in the same direction, a cycle can never form.
 
-This is the **most practical** prevention method. **Disadvantage:** resources must be requested in numerical order even when the program needs them in a different order.
+This is the **most practical** prevention method.
+
+**Disadvantage:**
+
+1. Resources must be requested in numerical order even when the program needs them in a different order.
 
 ### Summary
 

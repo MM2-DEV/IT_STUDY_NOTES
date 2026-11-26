@@ -3,267 +3,438 @@
   "order": 4,
   "topics": [
     {
-      "slug": "javascript-basics",
-      "title": "JavaScript Basics",
+      "slug": "what-javascript-is-and-how-it-runs",
+      "title": "What JavaScript Is and How It Runs",
       "order": 1,
       "exams": [],
-      "subtopics": [
-        {
-          "id": "javascript-runtimes-browser-and-node-js",
-          "title": "JavaScript Runtimes: Browser and Node.js",
-          "exams": []
-        },
-        {
-          "id": "variables-var-let-and-const",
-          "title": "Variables: var, let and const",
-          "exams": []
-        },
-        {
-          "id": "data-types-and-type-conversion",
-          "title": "Data Types and Type Conversion",
-          "exams": []
-        },
-        {
-          "id": "primitive-vs-reference-values",
-          "title": "Primitive vs Reference Values",
-          "exams": []
-        },
-        {
-          "id": "operators-and-equality",
-          "title": "Operators and Equality",
-          "exams": []
-        },
-        {
-          "id": "conditions-and-switch-statements",
-          "title": "Conditions and Switch Statements",
-          "exams": []
-        },
-        {
-          "id": "loops",
-          "title": "Loops",
-          "exams": []
-        },
-        {
-          "id": "functions-parameters-and-return-values",
-          "title": "Functions, Parameters and Return Values",
-          "exams": []
-        }
-      ]
+      "subtopics": []
     },
     {
-      "slug": "arrays-objects-and-modern-syntax",
-      "title": "Arrays, Objects and Modern Syntax",
+      "slug": "data-types",
+      "title": "Data Types",
       "order": 2,
       "exams": [],
-      "subtopics": [
-        {
-          "id": "arrays-and-array-methods",
-          "title": "Arrays and Array Methods",
-          "exams": []
-        },
-        {
-          "id": "objects-and-object-methods",
-          "title": "Objects and Object Methods",
-          "exams": []
-        },
-        {
-          "id": "destructuring",
-          "title": "Destructuring",
-          "exams": []
-        },
-        {
-          "id": "spread-and-rest-syntax",
-          "title": "Spread and Rest Syntax",
-          "exams": []
-        },
-        {
-          "id": "template-literals",
-          "title": "Template Literals",
-          "exams": []
-        },
-        {
-          "id": "optional-chaining-and-nullish-coalescing",
-          "title": "Optional Chaining and Nullish Coalescing",
-          "exams": []
-        },
-        {
-          "id": "modules-import-and-export",
-          "title": "Modules: import and export",
-          "exams": []
-        },
-        {
-          "id": "json",
-          "title": "JSON",
-          "exams": []
-        },
-        {
-          "id": "regular-expressions",
-          "title": "Regular Expressions",
-          "exams": []
-        },
-        {
-          "id": "dates-and-times",
-          "title": "Dates and Times",
-          "exams": []
-        }
-      ]
+      "subtopics": []
     },
     {
-      "slug": "scope-closures-and-objects",
-      "title": "Scope, Closures and Objects in Depth",
+      "slug": "variables-undefined-and-null",
+      "title": "Variables, undefined and null",
       "order": 3,
       "exams": [],
-      "subtopics": [
-        {
-          "id": "execution-context-and-the-call-stack",
-          "title": "Execution Context and the Call Stack",
-          "exams": []
-        },
-        {
-          "id": "scope-and-lexical-scope",
-          "title": "Scope and Lexical Scope",
-          "exams": []
-        },
-        {
-          "id": "hoisting-and-the-temporal-dead-zone",
-          "title": "Hoisting and the Temporal Dead Zone",
-          "exams": []
-        },
-        {
-          "id": "closures",
-          "title": "Closures",
-          "exams": []
-        },
-        {
-          "id": "the-this-keyword",
-          "title": "The this Keyword",
-          "exams": []
-        },
-        {
-          "id": "prototypes-and-inheritance",
-          "title": "Prototypes and Inheritance",
-          "exams": []
-        },
-        {
-          "id": "classes-and-constructors",
-          "title": "Classes and Constructors",
-          "exams": []
-        }
-      ]
+      "subtopics": []
     },
     {
-      "slug": "asynchronous-javascript",
-      "title": "Asynchronous JavaScript",
+      "slug": "strict-mode",
+      "title": "Strict Mode",
       "order": 4,
       "exams": [],
-      "subtopics": [
-        {
-          "id": "synchronous-vs-asynchronous-execution",
-          "title": "Synchronous vs Asynchronous Execution",
-          "exams": []
-        },
-        {
-          "id": "the-event-loop-tasks-and-microtasks",
-          "title": "The Event Loop, Tasks and Microtasks",
-          "exams": []
-        },
-        {
-          "id": "callbacks",
-          "title": "Callbacks",
-          "exams": []
-        },
-        {
-          "id": "promises",
-          "title": "Promises",
-          "exams": []
-        },
-        {
-          "id": "async-and-await",
-          "title": "async and await",
-          "exams": []
-        },
-        {
-          "id": "error-handling-try-catch-and-finally",
-          "title": "Error Handling: try, catch and finally",
-          "exams": []
-        },
-        {
-          "id": "fetch-api",
-          "title": "Fetch API",
-          "exams": []
-        }
-      ]
+      "subtopics": []
     },
     {
-      "slug": "dom-and-events",
-      "title": "DOM and Events",
+      "slug": "statements-loops-and-automatic-semicolon-insertion",
+      "title": "Statements, Loops and Automatic Semicolon Insertion",
       "order": 5,
       "exams": [],
-      "subtopics": [
-        {
-          "id": "dom-tree-and-dom-manipulation",
-          "title": "DOM Tree and DOM Manipulation",
-          "exams": []
-        },
-        {
-          "id": "event-handling",
-          "title": "Event Handling",
-          "exams": []
-        },
-        {
-          "id": "event-bubbling-capturing-and-delegation",
-          "title": "Event Bubbling, Capturing and Delegation",
-          "exams": []
-        },
-        {
-          "id": "form-handling-and-validation",
-          "title": "Form Handling and Validation",
-          "exams": []
-        },
-        {
-          "id": "browser-storage-localstorage-sessionstorage-and-cookies",
-          "title": "Browser Storage: localStorage, sessionStorage and Cookies",
-          "exams": []
-        }
-      ]
+      "subtopics": []
     },
     {
-      "slug": "browser-and-web-apis",
-      "title": "Browser and Web APIs",
+      "slug": "equality-and-type-coercion",
+      "title": "Equality and Type Coercion",
       "order": 6,
       "exams": [],
-      "subtopics": [
-        {
-          "id": "browser-rendering-basics",
-          "title": "Browser Rendering Basics",
-          "exams": []
-        },
-        {
-          "id": "dom-and-bom",
-          "title": "DOM and BOM",
-          "exams": []
-        },
-        {
-          "id": "file-api-and-file-uploads",
-          "title": "File API and File Uploads",
-          "exams": []
-        },
-        {
-          "id": "clipboard-api",
-          "title": "Clipboard API",
-          "exams": []
-        },
-        {
-          "id": "geolocation-api",
-          "title": "Geolocation API",
-          "exams": []
-        },
-        {
-          "id": "websockets-in-the-browser",
-          "title": "WebSockets in the Browser",
-          "exams": []
-        }
-      ]
+      "subtopics": []
+    },
+    {
+      "slug": "nan-infinity-and-numbers",
+      "title": "NaN, Infinity and Numbers",
+      "order": 7,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "operators",
+      "title": "Operators",
+      "order": 8,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "object-immutability-with-freeze-seal-and-preventextensions",
+      "title": "Object Immutability with freeze, seal and preventExtensions",
+      "order": 9,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "scope-and-the-scope-chain",
+      "title": "Scope and the Scope Chain",
+      "order": 10,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "hoisting-and-the-temporal-dead-zone",
+      "title": "Hoisting and the Temporal Dead Zone",
+      "order": 11,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "closures-and-iife",
+      "title": "Closures and IIFE",
+      "order": 12,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "declaring-and-calling-functions",
+      "title": "Declaring and Calling Functions",
+      "order": 13,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "callbacks-and-higher-order-functions",
+      "title": "Callbacks and Higher-Order Functions",
+      "order": 14,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "pure-functions-and-functional-techniques",
+      "title": "Pure Functions and Functional Techniques",
+      "order": 15,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "parameters-rest-and-spread",
+      "title": "Parameters, Rest and Spread",
+      "order": 16,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "how-the-value-of-this-is-decided",
+      "title": "How the Value of this Is Decided",
+      "order": 17,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "call-apply-and-bind",
+      "title": "call, apply and bind",
+      "order": 18,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "explicit-binding-and-lost-this",
+      "title": "Explicit Binding and Lost this",
+      "order": 19,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "this-output-questions",
+      "title": "this Output Questions",
+      "order": 20,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "creating-objects-and-working-with-properties",
+      "title": "Creating Objects and Working with Properties",
+      "order": 21,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "json",
+      "title": "JSON",
+      "order": 22,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "references-copying-and-comparison",
+      "title": "References, Copying and Comparison",
+      "order": 23,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "destructuring-optional-chaining-and-nullish-coalescing",
+      "title": "Destructuring, Optional Chaining and Nullish Coalescing",
+      "order": 24,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "prototypes-and-inheritance",
+      "title": "Prototypes and Inheritance",
+      "order": 25,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "classes",
+      "title": "Classes",
+      "order": 26,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "object-oriented-programming-and-patterns",
+      "title": "Object-Oriented Programming and Patterns",
+      "order": 27,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "array-methods",
+      "title": "Array Methods",
+      "order": 28,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "string-basics-and-immutability",
+      "title": "String Basics and Immutability",
+      "order": 29,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "searching-extracting-and-changing-strings",
+      "title": "Searching, Extracting and Changing Strings",
+      "order": 30,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "regular-expressions-and-url-encoding",
+      "title": "Regular Expressions and URL Encoding",
+      "order": 31,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "synchronous-vs-asynchronous-and-the-single-thread",
+      "title": "Synchronous vs Asynchronous and the Single Thread",
+      "order": 32,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "runtime-engine-and-web-apis",
+      "title": "Runtime, Engine and Web APIs",
+      "order": 33,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "event-loop-call-stack-and-queues",
+      "title": "Event Loop, Call Stack and Queues",
+      "order": 34,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "callbacks-and-promises",
+      "title": "Callbacks and Promises",
+      "order": 35,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "async-and-await",
+      "title": "async and await",
+      "order": 36,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "timers",
+      "title": "Timers",
+      "order": 37,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "dom-and-bom",
+      "title": "DOM and BOM",
+      "order": 38,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "events-and-propagation",
+      "title": "Events and Propagation",
+      "order": 39,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "loading-scripts",
+      "title": "Loading Scripts",
+      "order": 40,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "window-location-history-and-navigator",
+      "title": "window, location, history and navigator",
+      "order": 41,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "forms",
+      "title": "Forms",
+      "order": 42,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "cookies-and-web-storage",
+      "title": "Cookies and Web Storage",
+      "order": 43,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "http-from-javascript",
+      "title": "HTTP from JavaScript",
+      "order": 44,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "workers-and-progressive-web-apps",
+      "title": "Workers and Progressive Web Apps",
+      "order": 45,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "es6-and-later-editions",
+      "title": "ES6 and Later Editions",
+      "order": 46,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "modules",
+      "title": "Modules",
+      "order": 47,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "symbols-iterators-and-generators",
+      "title": "Symbols, Iterators and Generators",
+      "order": 48,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "set-map-weakset-and-weakmap",
+      "title": "Set, Map, WeakSet and WeakMap",
+      "order": 49,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "newer-language-features",
+      "title": "Newer Language Features",
+      "order": 50,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "tooling-runtimes-and-other-questions",
+      "title": "Tooling, Runtimes and Other Questions",
+      "order": 51,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "handling-errors",
+      "title": "Handling Errors",
+      "order": 52,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "debugging-and-the-console",
+      "title": "Debugging and the Console",
+      "order": 53,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "security",
+      "title": "Security",
+      "order": 54,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "memory-and-garbage-collection",
+      "title": "Memory and Garbage Collection",
+      "order": 55,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "debouncing-throttling-and-optimization-techniques",
+      "title": "Debouncing, Throttling and Optimization Techniques",
+      "order": 56,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "bundle-size-and-loading",
+      "title": "Bundle Size and Loading",
+      "order": 57,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "string-problems",
+      "title": "String Problems",
+      "order": 58,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "array-problems",
+      "title": "Array Problems",
+      "order": 59,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "implement-a-utility",
+      "title": "Implement a Utility",
+      "order": 60,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "data-loading-and-user-input",
+      "title": "Data Loading and User Input",
+      "order": 61,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "reliability-and-coordination-of-async-work",
+      "title": "Reliability and Coordination of Async Work",
+      "order": 62,
+      "exams": [],
+      "subtopics": []
     }
   ]
 }

@@ -488,9 +488,20 @@ Many earth stations share one transponder by **FDMA** (each station a frequency 
 
 ### Advantages and Disadvantages of Satellite Communication
 
-**Advantages:** very wide coverage (one GEO satellite sees about a third of the earth); cost independent of distance; quick to set up in remote areas; suitable for broadcasting to many receivers at once.
+**Advantages:**
 
-**Disadvantages:** high launch and building cost; long **propagation delay** (GEO); **rain fade** at high frequencies; satellites have a limited lifetime (about 15 years for GEO) and cannot be repaired easily; signals can be received by anyone in the footprint, so encryption is needed.
+1. Very wide coverage (one GEO satellite sees about a third of the earth).
+2. Cost independent of distance.
+3. Quick to set up in remote areas.
+4. Suitable for broadcasting to many receivers at once.
+
+**Disadvantages:**
+
+1. High launch and building cost.
+2. Long **propagation delay** (GEO).
+3. **Rain fade** at high frequencies.
+4. Satellites have a limited lifetime (about 15 years for GEO) and cannot be repaired easily.
+5. Signals can be received by anyone in the footprint, so encryption is needed.
 
 ## References {#references}
 

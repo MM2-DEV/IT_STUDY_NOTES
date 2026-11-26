@@ -260,32 +260,53 @@ For each file, it keeps the file's name and either its attributes or a pointer t
 
 ![Single-level directory containing all files](/diagrams/operating-systems/directory-single-level.svg)
 
-- **Advantage:** simple to implement; fast search for a few files.
-- **Disadvantages:** all file names must be **unique** (naming problem); no grouping of files; not suitable for many users.
+- **Advantage:**
+  1. Simple to implement.
+  2. Fast search for a few files.
+- **Disadvantages:**
+  1. All file names must be **unique** (naming problem).
+  2. No grouping of files.
+  3. Not suitable for many users.
 
 **2. Two-level directory:** a **Master File Directory (MFD)** has one entry per user, pointing to that user's **User File Directory (UFD)**.
 
 ![Two-level directory: a master file directory pointing to user file directories](/diagrams/operating-systems/directory-two-level.svg)
 
-- **Advantages:** users can use the same file names; isolation of users; efficient search.
-- **Disadvantages:** users cannot easily share files; no grouping within a user's directory.
+- **Advantages:**
+  1. Users can use the same file names.
+  2. Isolation of users.
+  3. Efficient search.
+- **Disadvantages:**
+  1. Users cannot easily share files.
+  2. No grouping within a user's directory.
 
 **3. Tree-structured directory:** a tree of arbitrary height; each directory can contain files and **subdirectories** (see [Tree-Structured File System](#tree-structured-file-system)).
 
-- **Advantages:** grouping of related files; efficient search; same names allowed in different directories.
-- **Disadvantage:** files cannot be shared directly between directories.
+- **Advantages:**
+  1. Grouping of related files.
+  2. Efficient search.
+  3. Same names allowed in different directories.
+- **Disadvantage:**
+  1. Files cannot be shared directly between directories.
 
 **4. Acyclic-graph directory:** a tree that also allows a file or subdirectory to appear in **more than one directory** (shared), using **links**, but with **no cycles**.
 
 ![Acyclic-graph directory in which a file is shared by two directories](/diagrams/operating-systems/directory-acyclic.svg)
 
-- **Advantages:** sharing of files without duplication; multiple paths to a file.
-- **Disadvantages:** a file has several names (aliases); deletion is difficult — dangling pointers must be avoided (reference counts or deleting the links).
+- **Advantages:**
+  1. Sharing of files without duplication.
+  2. Multiple paths to a file.
+- **Disadvantages:**
+  1. A file has several names (aliases).
+  2. Deletion is difficult — dangling pointers must be avoided (reference counts or deleting the links).
 
 **5. General-graph directory:** links are allowed freely, so **cycles** can form.
 
-- **Advantage:** the most flexible.
-- **Disadvantages:** searching can loop forever; a garbage-collection scheme is needed to reclaim space, because reference counts may never become 0 in a cycle.
+- **Advantage:**
+  1. The most flexible.
+- **Disadvantages:**
+  1. Searching can loop forever.
+  2. A garbage-collection scheme is needed to reclaim space, because reference counts may never become 0 in a cycle.
 
 | Structure | Same file names for different users | Grouping | Sharing | Cycles |
 | --- | --- | --- | --- | --- |
@@ -486,8 +507,14 @@ Each file occupies a set of **contiguous blocks**. The directory entry holds the
 
 ![Contiguous allocation of files on a 32-block disk with the directory listing start and length](/diagrams/operating-systems/allocation-contiguous.svg)
 
-- **Advantages:** supports both **sequential and direct access**; very fast (minimum seeks); simple.
-- **Disadvantages:** **external fragmentation**; difficult to **grow** a file (the size must be known in advance); compaction may be needed.
+- **Advantages:**
+  1. Supports both **sequential and direct access**.
+  2. Very fast (minimum seeks).
+  3. Simple.
+- **Disadvantages:**
+  1. **External fragmentation**.
+  2. Difficult to **grow** a file (the size must be known in advance).
+  3. Compaction may be needed.
 
 ### 2. Linked Allocation
 
@@ -495,8 +522,14 @@ Each file is a **linked list of disk blocks**, which may be **scattered anywhere
 
 ![Linked allocation: file jeep stored in blocks 9, 16, 1, 10 and 25 linked by pointers](/diagrams/operating-systems/allocation-linked.svg)
 
-- **Advantages:** **no external fragmentation**; files can grow easily; no need to know the size in advance.
-- **Disadvantages:** supports **sequential access only** — to reach block k, k blocks must be read; space is used for pointers; **reliability** — a damaged pointer loses the rest of the file.
+- **Advantages:**
+  1. **No external fragmentation**.
+  2. Files can grow easily.
+  3. No need to know the size in advance.
+- **Disadvantages:**
+  1. Supports **sequential access only** — to reach block k, k blocks must be read.
+  2. Space is used for pointers.
+  3. **Reliability** — a damaged pointer loses the rest of the file.
 
 **FAT (File Allocation Table):** a variation of linked allocation used by MS-DOS and Windows. The pointers are kept in a **table at the beginning of the volume**, with one entry per disk block; the entry for a block holds the number of the next block of the file (an end-of-file value marks the last block, and 0 marks a free block). Since the table can be cached in memory, random access is faster.
 
@@ -506,8 +539,12 @@ All the pointers of a file are brought together into one **index block**. The di
 
 ![Indexed allocation: index block 19 lists blocks 9, 16, 1, 10 and 25](/diagrams/operating-systems/allocation-indexed.svg)
 
-- **Advantages:** supports **direct access**; **no external fragmentation**.
-- **Disadvantages:** the index block is an **overhead** (wasteful for small files); the size of a file is limited by the number of pointers in one index block.
+- **Advantages:**
+  1. Supports **direct access**.
+  2. **No external fragmentation**.
+- **Disadvantages:**
+  1. The index block is an **overhead** (wasteful for small files).
+  2. The size of a file is limited by the number of pointers in one index block.
 
 **Example:** with 512-byte blocks and 4-byte block addresses, one index block holds 512 ÷ 4 = **128 pointers**, so the largest file is 128 × 512 bytes = **64 KB**.
 
@@ -543,8 +580,11 @@ The file system keeps a **free-space list** of all free disk blocks.
 
 **Example:** a 1 TB (2⁴⁰ bytes) disk with 4 KB (2¹² bytes) blocks has 2²⁸ blocks, so the bitmap needs 2²⁸ bits = 2²⁵ bytes = **32 MB**.
 
-- **Advantages:** simple; efficient to find the first free block or n consecutive free blocks (bit-manipulation instructions).
-- **Disadvantages:** the bitmap must be kept in memory to be efficient, which is costly for large disks.
+- **Advantages:**
+  1. Simple.
+  2. Efficient to find the first free block or n consecutive free blocks (bit-manipulation instructions).
+- **Disadvantages:**
+  1. The bitmap must be kept in memory to be efficient, which is costly for large disks.
 
 **2. Linked list:** all free blocks are linked together; the first free block's address is kept in a special place, and each free block holds a pointer to the next. No extra space is needed, but traversing the list requires reading each block (slow).
 
@@ -579,8 +619,17 @@ It is the most common directory structure (MS-DOS, Windows, UNIX and Linux all u
 
 ### Advantages and Disadvantages
 
-- **Advantages:** logical grouping of files; efficient searching (a short path to any file); same names in different directories; scalable; protection can be applied per directory; users can access other users' files through path names.
-- **Disadvantages:** a file or directory cannot be **shared** by appearing in two directories (this needs an acyclic-graph structure with links); long path names; deleting a non-empty directory needs care.
+- **Advantages:**
+  1. Logical grouping of files.
+  2. Efficient searching (a short path to any file).
+  3. Same names in different directories.
+  4. Scalable.
+  5. Protection can be applied per directory.
+  6. Users can access other users' files through path names.
+- **Disadvantages:**
+  1. A file or directory cannot be **shared** by appearing in two directories (this needs an acyclic-graph structure with links).
+  2. Long path names.
+  3. Deleting a non-empty directory needs care.
 
 ## File Access Methods {#file-access-methods}
 
@@ -606,9 +655,17 @@ Operations:
 
 **Used by:** editors, compilers, log files, batch processing and streaming.
 
-**Advantages:** simple; no index or other extra storage is needed; efficient when the whole file is processed.
+**Advantages:**
 
-**Disadvantages:** finding one record is slow, because all the earlier records must be passed; inserting or changing a record in the middle is difficult; unsuitable for interactive use.
+1. Simple.
+2. No index or other extra storage is needed.
+3. Efficient when the whole file is processed.
+
+**Disadvantages:**
+
+1. Finding one record is slow, because all the earlier records must be passed.
+2. Inserting or changing a record in the middle is difficult.
+3. Unsuitable for interactive use.
 
 ### 2. Direct (Random or Relative) Access
 
@@ -631,9 +688,15 @@ Here **n is a relative block number** — relative to the beginning of the file 
 
 **Example:** 4 records per block. Record 42 is in block ⌊41 ÷ 4⌋ = **10**, at position 41 mod 4 = **1** (the second record of the block). With 100-byte records, record 25 starts at byte (25 − 1) × 100 = **2,400**.
 
-**Advantages:** any record is reached quickly, without reading the others.
+**Advantages:**
 
-**Disadvantages:** more complex; the records must be of fixed length so that their positions can be calculated.
+1. Any record is reached quickly.
+2. Without reading the others.
+
+**Disadvantages:**
+
+1. More complex.
+2. The records must be of fixed length so that their positions can be calculated.
 
 ### 3. Indexed (Indexed Sequential) Access
 
@@ -643,9 +706,16 @@ An **index** — like the index of a book — holds keys and pointers to the blo
 
 **Example:** a file of 120,000 records of 16 bytes each (1,920,000 bytes) is stored in 1,024-byte blocks, which hold 1,024 ÷ 16 = 64 records each, so the file needs 120,000 ÷ 64 = **1,875 blocks**. An in-memory index holding the first key of each block lets a record be found with **one** disk read: search the index, then read the block.
 
-**Advantages:** fast search in large files; both sequential and direct access are possible.
+**Advantages:**
 
-**Disadvantages:** the index needs extra space; insertions and deletions must also update the index; more complex to implement.
+1. Fast search in large files.
+2. Both sequential and direct access are possible.
+
+**Disadvantages:**
+
+1. The index needs extra space.
+2. Insertions and deletions must also update the index.
+3. More complex to implement.
 
 ### Differences Between the File Access Methods
 

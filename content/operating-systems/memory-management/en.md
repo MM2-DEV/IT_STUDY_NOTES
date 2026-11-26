@@ -148,8 +148,13 @@ Main memory is divided into a fixed number of partitions (of equal or different 
 
 **Example:** a 3 MB process is placed in a 4 MB partition; 1 MB (25% of the partition) is wasted inside the partition.
 
-- **Advantages:** simple to implement; little OS overhead.
-- **Disadvantages:** internal fragmentation; limited multiprogramming; limit on process size.
+- **Advantages:**
+  1. Simple to implement.
+  2. Little OS overhead.
+- **Disadvantages:**
+  1. Internal fragmentation.
+  2. Limited multiprogramming.
+  3. Limit on process size.
 
 #### 2. Variable (Dynamic) Partitioning
 
@@ -328,8 +333,17 @@ Without a TLB, each access would take 2m (300 ns in the first example).
 
 ### Advantages and Disadvantages of Paging
 
-- **Advantages:** no external fragmentation; no need for contiguous memory; simple allocation (any free frame); easy swapping because pages and frames are the same size; supports virtual memory and sharing of common code.
-- **Disadvantages:** internal fragmentation in the last page; the page table needs memory (it can be large); every access needs a table look-up (two memory accesses without a TLB); more complex hardware.
+- **Advantages:**
+  1. No external fragmentation.
+  2. No need for contiguous memory.
+  3. Simple allocation (any free frame).
+  4. Easy swapping because pages and frames are the same size.
+  5. Supports virtual memory and sharing of common code.
+- **Disadvantages:**
+  1. Internal fragmentation in the last page.
+  2. The page table needs memory (it can be large).
+  3. Every access needs a table look-up (two memory accesses without a TLB).
+  4. More complex hardware.
 
 ### Structures for Large Page Tables
 
@@ -389,8 +403,17 @@ The **Segment-Table Base Register (STBR)** points to the segment table in memory
 
 ### Advantages and Disadvantages of Segmentation
 
-- **Advantages:** no internal fragmentation; matches the programmer's logical view; segments can have different **protection** (for example, code read-only) and can be **shared**; segments can grow (stack, heap); the segment table is smaller than a page table.
-- **Disadvantages:** **external fragmentation** (segments have different sizes); compaction may be needed; more complex memory allocation; each access needs a segment-table look-up.
+- **Advantages:**
+  1. No internal fragmentation.
+  2. Matches the programmer's logical view.
+  3. Segments can have different **protection** (for example, code read-only) and can be **shared**.
+  4. Segments can grow (stack, heap).
+  5. The segment table is smaller than a page table.
+- **Disadvantages:**
+  1. **External fragmentation** (segments have different sizes).
+  2. Compaction may be needed.
+  3. More complex memory allocation.
+  4. Each access needs a segment-table look-up.
 
 ### Paging vs Segmentation
 

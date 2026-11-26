@@ -114,12 +114,27 @@ A switch has two states, ON (closed) and OFF (open), so it is the basic unit of 
 **Types of switches:**
 
 1. **Mechanical switch:** operated by hand (for example, a toggle switch).
-   1. **Disadvantages:** slow (high inertia), sparking at the contacts when breaking a current, and large contacts needed for large currents.
+   1. **Disadvantages:**
+      1. Slow (high inertia).
+      2. Sparking at the contacts when breaking a current.
+      3. Large contacts needed for large currents.
 2. **Electromechanical switch (relay):** a current in a coil makes an electromagnet that moves a lever to open or close the contacts of another circuit. Relays come in SPST, SPDT, DPST and DPDT forms.
-   1. **Advantages:** a small control current switches a large load current, it can be operated from a distance, and the control circuit is isolated from the load.
-   2. **Disadvantages:** slow, and the moving parts wear out.
+   1. **Advantages:**
+      1. A small control current switches a large load current.
+      2. It can be operated from a distance.
+      3. The control circuit is isolated from the load.
+   2. **Disadvantages:**
+      1. Slow.
+      2. The moving parts wear out.
 3. **Electronic switch:** a semiconductor device, usually a **transistor**, that switches without moving parts.
-   1. **Advantages:** small and light, **very fast**, no sparking, no moving parts (so little wear and maintenance), quiet, reliable and cheap.
+   1. **Advantages:**
+      1. Small and light.
+      2. **Very fast**.
+      3. No sparking.
+      4. No moving parts (so little wear and maintenance).
+      5. Quiet.
+      6. Reliable.
+      7. Cheap.
 
 ### Transistor as a Switch
 

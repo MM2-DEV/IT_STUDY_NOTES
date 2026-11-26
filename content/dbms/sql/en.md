@@ -535,7 +535,11 @@ DELIMITER ;
 CALL top_students(3.5);
 ```
 
-**Advantages of stored procedures:** reusable code, less network traffic (one call instead of many statements), better security (users get permission to run the procedure, not to the tables) and precompiled execution plans.
+**Advantages of stored procedures:**
+
+1. Reusable code.
+2. Less network traffic (one call instead of many statements).
+3. Better security (users get permission to run the procedure, not to the tables) and precompiled execution plans.
 
 ### Application Program Example (Python)
 

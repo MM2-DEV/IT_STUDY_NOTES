@@ -53,9 +53,17 @@ Here **n** is the number of channels, **B** the bandwidth of each channel and **
 
 **Applications:** AM and FM radio broadcasting, broadcast and cable television, the first generation of mobile phones (each user a separate frequency), and analog telephone carrier systems. **OFDM** (orthogonal FDM), used in Wi-Fi and 4G, packs many closely spaced subcarriers without guard bands.
 
-**Advantages:** simple; all signals are sent at the same time; no synchronization is needed between sender and receiver.
+**Advantages:**
 
-**Disadvantages:** crosstalk between channels; many modulators and filters are needed; bandwidth is wasted in guard bands.
+1. Simple.
+2. All signals are sent at the same time.
+3. No synchronization is needed between sender and receiver.
+
+**Disadvantages:**
+
+1. Crosstalk between channels.
+2. Many modulators and filters are needed.
+3. Bandwidth is wasted in guard bands.
 
 ### Wavelength-Division Multiplexing (WDM)
 

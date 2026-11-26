@@ -74,8 +74,12 @@ It is also called **brute-force search**. There are six uninformed search algori
 
 1. It uses a **FIFO queue** for the frontier.
 2. If there are several solutions, it finds the one with the fewest steps (the shallowest goal).
-3. **Advantages:** it always finds a solution if one exists; it finds the shallowest solution.
-4. **Disadvantages:** it needs a lot of memory, because every level must be stored to generate the next one; it takes a long time if the goal is far from the root.
+3. **Advantages:**
+   1. It always finds a solution if one exists.
+   2. It finds the shallowest solution.
+4. **Disadvantages:**
+   1. It needs a lot of memory, because every level must be stored to generate the next one.
+   2. It takes a long time if the goal is far from the root.
 
 The algorithm, an example and programs are given in [Breadth-First Search (BFS)](/topics/data-structures-algorithms/graphs-and-graph-traversal#breadth-first-search-bfs).
 
@@ -91,8 +95,12 @@ Example: with `b = 10` and `d = 5`, BFS may generate `1 + 10 + 100 + 1,000 + 10,
 
 1. It uses a **LIFO stack** (or recursion) for the frontier.
 2. It stores only the nodes on the current path and their unexpanded siblings, so its memory is linear: `O(b·m)`.
-3. **Advantages:** very little memory; it can reach a goal quickly if it happens to follow the right path.
-4. **Disadvantages:** it may go down an infinite path (or loop in a graph with cycles) and never return; it does not guarantee the shortest or cheapest solution.
+3. **Advantages:**
+   1. Very little memory.
+   2. It can reach a goal quickly if it happens to follow the right path.
+4. **Disadvantages:**
+   1. It may go down an infinite path (or loop in a graph with cycles) and never return.
+   2. It does not guarantee the shortest or cheapest solution.
 
 The algorithm and programs are given in [Depth-First Search (DFS)](/topics/data-structures-algorithms/graphs-and-graph-traversal#depth-first-search-dfs).
 
@@ -102,8 +110,12 @@ The algorithm and programs are given in [Depth-First Search (DFS)](/topics/data-
 
 1. It removes DFS's problem of infinite paths.
 2. It can fail in two ways: **standard failure** (the problem has no solution) and **cutoff failure** (there is no solution within the depth limit).
-3. **Advantages:** it uses little memory, like DFS.
-4. **Disadvantages:** it is incomplete if the shallowest goal is deeper than `ℓ` (`ℓ < d`), and it is not optimal.
+3. **Advantages:**
+   1. It uses little memory.
+   2. Like DFS.
+4. **Disadvantages:**
+   1. It is incomplete if the shallowest goal is deeper than `ℓ` (`ℓ < d`).
+   2. It is not optimal.
 5. Time `O(b^ℓ)`, space `O(b·ℓ)`.
 
 #### 4. Iterative Deepening Depth-First Search
@@ -141,7 +153,9 @@ IDDFS generates only about 11% more nodes than BFS, but needs memory `O(b·d)` i
 1. It uses a **priority queue** ordered by `g(n)`.
 2. It is equivalent to BFS when every step has the same cost.
 3. It is optimal and complete if every step cost is at least some positive constant `ε`.
-4. **Disadvantages:** it ignores the number of steps, so it may explore many long paths of cheap steps; it stores the whole frontier.
+4. **Disadvantages:**
+   1. It ignores the number of steps, so it may explore many long paths of cheap steps.
+   2. It stores the whole frontier.
 
 **Complexity.** Let `C*` be the cost of the optimal solution and `ε` the smallest step cost. The search can go `⌊C*/ε⌋` steps deep and one more level, so time and space are `O(b^(1 + ⌊C*/ε⌋))`.
 
@@ -153,8 +167,11 @@ Example: `C* = 8`, `ε = 1`, `b = 3`: `⌊8/1⌋ + 1 = 9`, so the bound is `3⁹
 
 1. The solution is the forward path joined to the reverse of the backward path.
 2. Each search needs to go only half the depth, so time and space are `O(b^(d/2))`.
-3. **Advantages:** much faster and needs less memory than a single search.
-4. **Disadvantages:** the goal state must be known in advance and the actions must be reversible; implementation is harder, because each new node must be checked against the other search.
+3. **Advantages:**
+   1. Much faster and needs less memory than a single search.
+4. **Disadvantages:**
+   1. The goal state must be known in advance and the actions must be reversible.
+   2. Implementation is harder, because each new node must be checked against the other search.
 
 Example: with `b = 10` and `d = 6`, BFS from the start generates about `1 + 10 + … + 10⁶ = 1,111,111` nodes, while two searches of depth 3 generate about `2 × (1 + 10 + 100 + 1,000) = 2,222` nodes.
 
@@ -213,8 +230,12 @@ Both heuristics are admissible, because each misplaced tile needs at least one m
 **Greedy best-first search** is an informed search that always expands the node that appears closest to the goal, using only the heuristic: `f(n) = h(n)`.
 
 1. It uses a priority queue ordered by `h(n)`.
-2. **Advantages:** it is often fast with a good heuristic; it is simple to implement.
-3. **Disadvantages:** it ignores the cost already paid (`g(n)`), so it is **not optimal**; the tree-search version is **not complete**, because it can get stuck in loops.
+2. **Advantages:**
+   1. It is often fast with a good heuristic.
+   2. It is simple to implement.
+3. **Disadvantages:**
+   1. It ignores the cost already paid (`g(n)`), so it is **not optimal**.
+   2. The tree-search version is **not complete**, because it can get stuck in loops.
 4. Worst-case time and space: `O(b^m)`.
 
 #### A* Search

@@ -60,8 +60,12 @@ Here:
 
 In a fixed-length record, **every record has the same size**, and each field has a fixed length and position. For example, Name (30 bytes) + NID (9) + Salary (4) + Job_Code (4) + Department (20) = **67 bytes** per record, and each field is always found at the same offset (Salary starts after the first 39 bytes).
 
-1. **Advantages:** simple to design, store and access; the address of the i-th record can be calculated directly.
-2. **Disadvantages:** space is wasted when values are shorter than the field size or optional fields are empty; when a record is deleted, its space must be filled (by moving the last record into it, or by keeping a **free list** of deleted slots).
+1. **Advantages:**
+   1. Simple to design, store and access.
+   2. The address of the i-th record can be calculated directly.
+2. **Disadvantages:**
+   1. Space is wasted when values are shorter than the field size or optional fields are empty.
+   2. When a record is deleted, its space must be filled (by moving the last record into it, or by keeping a **free list** of deleted slots).
 
 #### Variable-Length Records
 

@@ -195,8 +195,16 @@ These problems are solved by process synchronization (see [Process Synchronizati
 
 ### Advantages and Disadvantages
 
-- **Advantages:** several applications run at the same time; better resource utilization; better average response time; better performance, because CPU work and I/O work overlap.
-- **Disadvantages:** applications must be protected from one another; extra mechanisms are needed to coordinate them; context switching adds overhead; running too many processes reduces performance.
+- **Advantages:**
+  1. Several applications run at the same time.
+  2. Better resource utilization.
+  3. Better average response time.
+  4. Better performance, because CPU work and I/O work overlap.
+- **Disadvantages:**
+  1. Applications must be protected from one another.
+  2. Extra mechanisms are needed to coordinate them.
+  3. Context switching adds overhead.
+  4. Running too many processes reduces performance.
 
 ## Process Control Block (PCB) {#process-control-block-pcb}
 

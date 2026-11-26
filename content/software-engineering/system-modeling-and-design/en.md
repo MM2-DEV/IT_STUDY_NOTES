@@ -278,9 +278,16 @@ The elements of a CLI are:
 2. **Cursor** — a small blinking line or rectangle that shows the position where the next character will be typed.
 3. **Command** — an executable instruction, possibly with parameters (options and arguments).
 
-**Advantages:** it uses few computer resources, gives many options and fine control, and repetitive tasks can be automated with scripts and macros.
+**Advantages:**
 
-**Disadvantages:** the user must **remember** the commands and their syntax (recall rather than recognition), so it is hard for new users, and early CLIs handled user errors poorly.
+1. It uses few computer resources.
+2. Gives many options and fine control.
+3. Repetitive tasks can be automated with scripts and macros.
+
+**Disadvantages:**
+
+1. The user must **remember** the commands and their syntax (recall rather than recognition), so it is hard for new users.
+2. Early CLIs handled user errors poorly.
 
 #### 2. Graphical User Interface (GUI)
 
@@ -295,9 +302,16 @@ The elements of a GUI are:
 5. **Cursor (pointer)** — shows the position of the mouse, touchpad or pen.
 6. **Application-specific components** — dialog boxes, text boxes, buttons, radio buttons (one choice), check boxes (several choices), list boxes, sliders, combo boxes and drop-down lists.
 
-**Advantages:** it is easy to learn and use without expert knowledge (recognition rather than recall), it gives quick switching between tasks, and it can show several kinds of information at once.
+**Advantages:**
 
-**Disadvantages:** it needs more computer resources (memory and processing power), and it is less flexible and less customizable for expert users.
+1. It is easy to learn and use without expert knowledge (recognition rather than recall).
+2. It gives quick switching between tasks.
+3. It can show several kinds of information at once.
+
+**Disadvantages:**
+
+1. It needs more computer resources (memory and processing power).
+2. It is less flexible and less customizable for expert users.
 
 #### CLI vs GUI
 
@@ -711,7 +725,10 @@ The 23 GoF design patterns are of three types:
 5. They help less-experienced developers learn good design quickly.
 6. They are independent of the programming language.
 
-**Disadvantages:** using a pattern where it is not needed makes a simple design complex (over-engineering), and patterns take time to learn.
+**Disadvantages:**
+
+1. Using a pattern where it is not needed makes a simple design complex (over-engineering).
+2. Patterns take time to learn.
 
 ### Architectural Patterns
 
@@ -721,17 +738,74 @@ The 23 GoF design patterns are of three types:
 
 #### Common Architectural Patterns
 
-1. **Layered (n-tier) pattern:** the system is divided into horizontal **layers**, each with one responsibility; each layer serves the layer above it and uses the layer below. Typical layers are presentation, business logic, data access (persistence) and database; a **three-tier** system has presentation, application and data tiers. Used for enterprise and web applications (banking, e-commerce). *Advantages:* separation of concerns, easy maintenance, layers can be replaced. *Disadvantages:* every request passes through several layers, which adds overhead.
-2. **Client–server pattern:** **servers** provide resources or services, and **clients** send requests and receive responses. A **thin client** only presents data (the server does the processing); a **thick (fat) client** also does application processing. Used for the web, e-mail and online banking. *Advantages:* data and security are managed centrally. *Disadvantages:* the server is a single point of failure and can become a bottleneck.
-3. **Model–View–Controller (MVC):** the **model** holds the data and business logic, the **view** presents it, and the **controller** handles input and updates the model and view. Used for interactive and web applications. *Advantages:* separation of concerns, several views of the same data, parallel development. *Disadvantages:* more complex; a change to the model can affect many views.
-4. **Microservices pattern:** the application is built as a set of **small, independent services**, each for one business capability, deployed independently, usually with its own database, and communicating through APIs or messages. Used for large cloud applications (Netflix, Amazon). *Advantages:* independent deployment and scaling, a different technology for each service, fault isolation. *Disadvantages:* the complexity of a distributed system — monitoring, network latency and data consistency.
-5. **Event-driven pattern:** components **produce, detect and react to events** asynchronously, through an event channel (broker). Used for stock trading, IoT, fraud detection and real-time notifications. *Advantages:* loose coupling, scalability, real-time response. *Disadvantages:* hard to test and debug.
-6. **Pipe-and-filter pattern:** data flows through a chain of independent processing components (**filters**) connected by **pipes**. Used in compilers, UNIX shell pipelines (`ls | grep | sort`) and data processing (ETL). *Advantages:* filters are reusable and easy to add or replace. *Disadvantages:* unsuitable for interactive systems; data may need conversion between filters.
-7. **Broker pattern:** a **broker** coordinates communication between clients and servers in a distributed system; servers register their services, and the broker routes client requests to them. Examples: CORBA, message brokers such as RabbitMQ and Kafka. *Advantages:* location transparency. *Disadvantages:* the broker can be a single point of failure and adds overhead.
-8. **Peer-to-peer (P2P) pattern:** every node (**peer**) acts as both client and server; there is no central server. Used for BitTorrent and blockchain. *Advantages:* no single point of failure; scales as peers join. *Disadvantages:* security and consistency are difficult.
-9. **Master–slave (primary–secondary) pattern:** a **master** divides the work among identical **slaves** and combines their results. Used for database replication (the master handles writes and the replicas handle reads) and parallel computing. *Advantages:* parallelism and fault tolerance. *Disadvantages:* the master is a single point of failure.
-10. **Microkernel (plug-in) pattern:** a minimal **core system** provides the basic functions, and **plug-in modules** add features. Used in operating systems, IDEs (Eclipse) and browsers with extensions. *Advantages:* easy to extend. *Disadvantages:* the interface between the core and the plug-ins must be designed carefully.
-11. **Service-oriented architecture (SOA):** business functions are provided as **reusable, loosely coupled services** with standard published interfaces, communicating over a network with standard protocols (SOAP or REST). Used for enterprise integration. *Advantages:* reuse and interoperability across platforms. *Disadvantages:* complex service management and overhead.
+1. **Layered (n-tier) pattern:** the system is divided into horizontal **layers**, each with one responsibility; each layer serves the layer above it and uses the layer below. Typical layers are presentation, business logic, data access (persistence) and database; a **three-tier** system has presentation, application and data tiers. Used for enterprise and web applications (banking, e-commerce).
+   - **Advantages:**
+     1. Separation of concerns.
+     2. Easy maintenance.
+     3. Layers can be replaced.
+   - **Disadvantages:**
+     1. Every request passes through several layers, which adds overhead.
+2. **Client–server pattern:** **servers** provide resources or services, and **clients** send requests and receive responses. A **thin client** only presents data (the server does the processing); a **thick (fat) client** also does application processing. Used for the web, e-mail and online banking.
+   - **Advantages:**
+     1. Data and security are managed centrally.
+   - **Disadvantages:**
+     1. The server is a single point of failure and can become a bottleneck.
+3. **Model–View–Controller (MVC):** the **model** holds the data and business logic, the **view** presents it, and the **controller** handles input and updates the model and view. Used for interactive and web applications.
+   - **Advantages:**
+     1. Separation of concerns.
+     2. Several views of the same data.
+     3. Parallel development.
+   - **Disadvantages:**
+     1. More complex.
+     2. A change to the model can affect many views.
+4. **Microservices pattern:** the application is built as a set of **small, independent services**, each for one business capability, deployed independently, usually with its own database, and communicating through APIs or messages. Used for large cloud applications (Netflix, Amazon).
+   - **Advantages:**
+     1. Independent deployment and scaling.
+     2. A different technology for each service.
+     3. Fault isolation.
+   - **Disadvantages:**
+     1. The complexity of a distributed system — monitoring.
+     2. Network latency.
+     3. Data consistency.
+5. **Event-driven pattern:** components **produce, detect and react to events** asynchronously, through an event channel (broker). Used for stock trading, IoT, fraud detection and real-time notifications.
+   - **Advantages:**
+     1. Loose coupling.
+     2. Scalability.
+     3. Real-time response.
+   - **Disadvantages:**
+     1. Hard to test and debug.
+6. **Pipe-and-filter pattern:** data flows through a chain of independent processing components (**filters**) connected by **pipes**. Used in compilers, UNIX shell pipelines (`ls | grep | sort`) and data processing (ETL).
+   - **Advantages:**
+     1. Filters are reusable and easy to add or replace.
+   - **Disadvantages:**
+     1. Unsuitable for interactive systems.
+     2. Data may need conversion between filters.
+7. **Broker pattern:** a **broker** coordinates communication between clients and servers in a distributed system; servers register their services, and the broker routes client requests to them. Examples: CORBA, message brokers such as RabbitMQ and Kafka.
+   - **Advantages:**
+     1. Location transparency.
+   - **Disadvantages:**
+     1. The broker can be a single point of failure and adds overhead.
+8. **Peer-to-peer (P2P) pattern:** every node (**peer**) acts as both client and server; there is no central server. Used for BitTorrent and blockchain.
+   - **Advantages:**
+     1. No single point of failure.
+     2. Scales as peers join.
+   - **Disadvantages:**
+     1. Security and consistency are difficult.
+9. **Master–slave (primary–secondary) pattern:** a **master** divides the work among identical **slaves** and combines their results. Used for database replication (the master handles writes and the replicas handle reads) and parallel computing.
+   - **Advantages:**
+     1. Parallelism and fault tolerance.
+   - **Disadvantages:**
+     1. The master is a single point of failure.
+10. **Microkernel (plug-in) pattern:** a minimal **core system** provides the basic functions, and **plug-in modules** add features. Used in operating systems, IDEs (Eclipse) and browsers with extensions.
+    - **Advantages:**
+      1. Easy to extend.
+    - **Disadvantages:**
+      1. The interface between the core and the plug-ins must be designed carefully.
+11. **Service-oriented architecture (SOA):** business functions are provided as **reusable, loosely coupled services** with standard published interfaces, communicating over a network with standard protocols (SOAP or REST). Used for enterprise integration.
+    - **Advantages:**
+      1. Reuse and interoperability across platforms.
+    - **Disadvantages:**
+      1. Complex service management and overhead.
 
 ### Differences Between Architectural Patterns and Design Patterns
 

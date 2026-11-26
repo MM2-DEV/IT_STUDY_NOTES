@@ -82,8 +82,12 @@ Head movement = 45 + 85 + 146 + 85 + 108 + 110 + 59 + 2 = **640 cylinders**
 
 ![FCFS head movement chart starting at cylinder 53](/diagrams/operating-systems/disk-fcfs.svg)
 
-- **Advantages:** simplest; fair — every request is served in turn, no starvation.
-- **Disadvantages:** does not try to reduce seek time, so total head movement is usually the largest; wild swings of the head (for example, 122 → 14 → 124).
+- **Advantages:**
+  1. Simplest.
+  2. Fair — every request is served in turn, no starvation.
+- **Disadvantages:**
+  1. Does not try to reduce seek time, so total head movement is usually the largest.
+  2. Wild swings of the head (for example, 122 → 14 → 124).
 
 ### 2. SSTF (Shortest Seek Time First)
 
@@ -95,8 +99,14 @@ Head movement = 12 + 2 + 30 + 23 + 84 + 24 + 2 + 59 = **236 cylinders**
 
 ![SSTF head movement chart starting at cylinder 53](/diagrams/operating-systems/disk-sstf.svg)
 
-- **Advantages:** much less head movement than FCFS; better throughput and average response time.
-- **Disadvantages:** can cause **starvation** of requests far from the head (if new requests keep arriving near the head); high variance of response time; not optimal (for example, 53 → 37 → 14 → 65 → 67 → 98 → 122 → 124 → 183 would need only 208); it is like SJF scheduling.
+- **Advantages:**
+  1. Much less head movement than FCFS.
+  2. Better throughput and average response time.
+- **Disadvantages:**
+  1. Can cause **starvation** of requests far from the head (if new requests keep arriving near the head).
+  2. High variance of response time.
+  3. Not optimal (for example, 53 → 37 → 14 → 65 → 67 → 98 → 122 → 124 → 183 would need only 208).
+  4. It is like SJF scheduling.
 
 ### 3. SCAN (Elevator Algorithm)
 
@@ -114,8 +124,13 @@ Head movement = 16 + 23 + 14 + 65 + 2 + 31 + 24 + 2 + 59 = **236 cylinders**
 
 If the head were moving towards 199 instead: 53 → 65 → 67 → 98 → 122 → 124 → 183 → **199** → 37 → 14 = (199 − 53) + (199 − 14) = 146 + 185 = **331 cylinders**.
 
-- **Advantages:** no starvation; high throughput; low variance of response time.
-- **Disadvantages:** the head goes all the way to the end of the disk even if there are no requests there; requests just behind the head (and at the ends) wait a long time.
+- **Advantages:**
+  1. No starvation.
+  2. High throughput.
+  3. Low variance of response time.
+- **Disadvantages:**
+  1. The head goes all the way to the end of the disk even if there are no requests there.
+  2. Requests just behind the head (and at the ends) wait a long time.
 
 ### 4. C-SCAN (Circular SCAN)
 
@@ -133,8 +148,12 @@ Head movement = 12 + 2 + 31 + 24 + 2 + 59 + 16 + **199** + 14 + 23 = **382 cylin
 
 If the return seek is not counted (some books treat it as a fast jump), the movement is 382 − 199 = **183 cylinders** — always state which convention is used.
 
-- **Advantages:** more uniform waiting time than SCAN; fair to the requests at both ends.
-- **Disadvantages:** extra movement to the end and back; more head movement than SCAN.
+- **Advantages:**
+  1. More uniform waiting time than SCAN.
+  2. Fair to the requests at both ends.
+- **Disadvantages:**
+  1. Extra movement to the end and back.
+  2. More head movement than SCAN.
 
 ### 5. LOOK
 
@@ -150,8 +169,12 @@ Head movement = 16 + 23 + 51 + 2 + 31 + 24 + 2 + 59 = **208 cylinders**
 
 ![LOOK head movement chart moving towards 0 first](/diagrams/operating-systems/disk-look.svg)
 
-- **Advantages:** avoids the useless travel to the disk ends, so less head movement than SCAN; no starvation.
-- **Disadvantages:** requests just behind the head can still wait long; the scheduler must know the pending requests in each direction.
+- **Advantages:**
+  1. Avoids the useless travel to the disk ends, so less head movement than SCAN.
+  2. No starvation.
+- **Disadvantages:**
+  1. Requests just behind the head can still wait long.
+  2. The scheduler must know the pending requests in each direction.
 
 ### 6. C-LOOK (Circular LOOK)
 
@@ -167,8 +190,12 @@ Head movement = 12 + 2 + 31 + 24 + 2 + 59 + **169** + 23 = **322 cylinders** (co
 
 ![C-LOOK head movement chart moving towards 199 and jumping back to 14](/diagrams/operating-systems/disk-clook.svg)
 
-- **Advantages:** less head movement than C-SCAN; uniform waiting time.
-- **Disadvantages:** the long return jump; new requests arriving behind the head wait for a full cycle.
+- **Advantages:**
+  1. Less head movement than C-SCAN.
+  2. Uniform waiting time.
+- **Disadvantages:**
+  1. The long return jump.
+  2. New requests arriving behind the head wait for a full cycle.
 
 ### Summary of the Example
 

@@ -1204,7 +1204,7 @@ Some subjects appear in more than one place because different syllabi cover them
 
 ### 9.1 Introduction to Computer Networks — `School-2` `College` `PSC-IT` `AP` `Bank`
 
-**Slug:** `introduction-to-computer-networks` · **Status:** In progress
+**Slug:** `introduction-to-computer-networks` · **Status:** English done
 
 - Overview of the Internet — `College`
 - Overview of Networking Protocols — `School-2` `College` `PSC-IT` `AP` `Bank`
@@ -1229,7 +1229,7 @@ Some subjects appear in more than one place because different syllabi cover them
 
 ### 9.4 Network Devices and Internetworking — `School-2` `PSC-IT` `AP` `Bank`
 
-**Slug:** `network-devices-and-internetworking` · **Status:** In progress
+**Slug:** `network-devices-and-internetworking` · **Status:** English done
 
 - Network Devices Used at Each Layer — `School-2` `Bank`
 - Bridges and Routers — `PSC-IT` `AP` `Bank`
@@ -1305,7 +1305,7 @@ Some subjects appear in more than one place because different syllabi cover them
 
 ### 9.13 Application Layer — `College` `PSC-IT` `AP` `Bank`
 
-**Slug:** `application-layer` · **Status:** In progress
+**Slug:** `application-layer` · **Status:** English done
 
 - Principles of Network Applications — `College` `Bank`
 - Web and HTTP — `College` `PSC-IT` `AP` `Bank`
@@ -1329,7 +1329,7 @@ Some subjects appear in more than one place because different syllabi cover them
 
 ### 9.15 Network Layer and IP — `College` `PSC-IT` `AP` `Bank`
 
-**Slug:** `network-layer-and-ip` · **Status:** In progress
+**Slug:** `network-layer-and-ip` · **Status:** English done
 
 - Datagram Networks — `College`
 - Inside a Router — `College`

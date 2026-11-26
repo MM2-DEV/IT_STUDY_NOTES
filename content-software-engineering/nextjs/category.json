@@ -1,0 +1,370 @@
+{
+  "title": "Next.js",
+  "order": 7,
+  "topics": [
+    {
+      "slug": "what-next-js-is-and-why-use-it",
+      "title": "What Next.js Is and Why Use It",
+      "order": 1,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "app-router-and-pages-router",
+      "title": "App Router and Pages Router",
+      "order": 2,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "file-based-routing-and-project-structure",
+      "title": "File-Based Routing and Project Structure",
+      "order": 3,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "special-files",
+      "title": "Special Files",
+      "order": 4,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "dynamic-routes-and-route-segments",
+      "title": "Dynamic Routes and Route Segments",
+      "order": 5,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "route-groups-parallel-and-intercepting-routes",
+      "title": "Route Groups, Parallel and Intercepting Routes",
+      "order": 6,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "server-components-and-client-components",
+      "title": "Server Components and Client Components",
+      "order": 7,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "the-use-client-directive",
+      "title": "The use client Directive",
+      "order": 8,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "composition-and-serialization-rules",
+      "title": "Composition and Serialization Rules",
+      "order": 9,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "component-boundary-scenarios",
+      "title": "Component Boundary Scenarios",
+      "order": 10,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "ssr-ssg-isr-and-csr",
+      "title": "SSR, SSG, ISR and CSR",
+      "order": 11,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "static-and-dynamic-rendering",
+      "title": "Static and Dynamic Rendering",
+      "order": 12,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "hydration",
+      "title": "Hydration",
+      "order": 13,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "streaming-and-suspense",
+      "title": "Streaming and Suspense",
+      "order": 14,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "rendering-scenarios",
+      "title": "Rendering Scenarios",
+      "order": 15,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "fetching-data-on-the-server-and-the-client",
+      "title": "Fetching Data on the Server and the Client",
+      "order": 16,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "parallel-and-sequential-fetching",
+      "title": "Parallel and Sequential Fetching",
+      "order": 17,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "caching-layers",
+      "title": "Caching Layers",
+      "order": 18,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "revalidation",
+      "title": "Revalidation",
+      "order": 19,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "freshness-and-failure-scenarios",
+      "title": "Freshness and Failure Scenarios",
+      "order": 20,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "route-handlers",
+      "title": "Route Handlers",
+      "order": 21,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "validation-errors-and-cookies",
+      "title": "Validation, Errors and Cookies",
+      "order": 22,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "server-actions",
+      "title": "Server Actions",
+      "order": 23,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "authentication-basics-and-tokens",
+      "title": "Authentication Basics and Tokens",
+      "order": 24,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "protecting-routes-and-data",
+      "title": "Protecting Routes and Data",
+      "order": 25,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "sessions-refresh-and-logout",
+      "title": "Sessions, Refresh and Logout",
+      "order": 26,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "authentication-architecture-scenarios",
+      "title": "Authentication Architecture Scenarios",
+      "order": 27,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "common-web-attacks",
+      "title": "Common Web Attacks",
+      "order": 28,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "secrets-and-environment-variables",
+      "title": "Secrets and Environment Variables",
+      "order": 29,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "server-side-authorization",
+      "title": "Server-Side Authorization",
+      "order": 30,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "middleware-and-proxy",
+      "title": "Middleware and Proxy",
+      "order": 31,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "navigation",
+      "title": "Navigation",
+      "order": 32,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "route-and-query-parameters",
+      "title": "Route and Query Parameters",
+      "order": 33,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "advanced-routing-patterns",
+      "title": "Advanced Routing Patterns",
+      "order": 34,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "optimization-overview",
+      "title": "Optimization Overview",
+      "order": 35,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "code-splitting-and-lazy-loading",
+      "title": "Code Splitting and Lazy Loading",
+      "order": 36,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "images-fonts-and-scripts",
+      "title": "Images, Fonts and Scripts",
+      "order": 37,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "bundle-size-and-large-data",
+      "title": "Bundle Size and Large Data",
+      "order": 38,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "configuration-and-tooling",
+      "title": "Configuration and Tooling",
+      "order": 39,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "styling",
+      "title": "Styling",
+      "order": 40,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "metadata-and-seo",
+      "title": "Metadata and SEO",
+      "order": 41,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "internationalization",
+      "title": "Internationalization",
+      "order": 42,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "static-export-and-legacy-features",
+      "title": "Static Export and Legacy Features",
+      "order": 43,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "deployment",
+      "title": "Deployment",
+      "order": 44,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "custom-app-document-and-error-pages",
+      "title": "Custom App, Document and Error Pages",
+      "order": 45,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "data-fetching-functions",
+      "title": "Data Fetching Functions",
+      "order": 46,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "pages-router-features",
+      "title": "Pages Router Features",
+      "order": 47,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "typescript-setup",
+      "title": "TypeScript Setup",
+      "order": 48,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "typing-next-js-code",
+      "title": "Typing Next.js Code",
+      "order": 49,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "state-management",
+      "title": "State Management",
+      "order": 50,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "architecture-and-maintainability",
+      "title": "Architecture and Maintainability",
+      "order": 51,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "testing",
+      "title": "Testing",
+      "order": 52,
+      "exams": [],
+      "subtopics": []
+    }
+  ]
+}

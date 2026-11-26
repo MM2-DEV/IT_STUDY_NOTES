@@ -1,6 +1,6 @@
 ---
-description: Application layer - principles of network applications (client-server and P2P, processes, sockets, port numbers, transport services), the Web and HTTP (persistent and non-persistent connections, messages, methods, status codes, cookies, web caching), FTP, e-mail (SMTP, POP3, IMAP, MIME) and DNS.
-updated: 2026-11-06
+description: Application layer - principles of network applications (client-server and P2P, processes, sockets, port numbers, transport services), the Web and HTTP (persistent and non-persistent connections, messages, methods, status codes, cookies, web caching), FTP, e-mail (SMTP, POP3, IMAP, MIME) and DNS, important protocols and port numbers, DNS record types, web and application servers, and forward and reverse proxy servers.
+updated: 2026-11-08
 ---
 
 ## Principles of Network Applications {#principles-of-network-applications}
@@ -57,6 +57,8 @@ There are two main application architectures:
 | IMAP | 143 (993 with SSL/TLS) | TCP |
 | SNMP | 161 | UDP |
 | HTTPS | 443 | TCP |
+
+A full table of protocols and port numbers is given in [Important Protocols and Port Numbers](#important-protocols-and-port-numbers).
 
 ### Transport Services Needed by Applications
 
@@ -166,6 +168,8 @@ Cookies have four parts: a **Set-cookie** header line in the HTTP response, a **
 **Web cache** (proxy server) is a **server that stores copies of recently requested objects and answers requests on behalf of the origin server**.
 
 The browser sends its request to the cache. If the cache has a fresh copy (a **hit**), it returns it at once; otherwise (a **miss**) it fetches the object from the origin server, keeps a copy and returns it. Caches **reduce the response time** for clients and **reduce traffic** on an organization's access link. A cache checks that its copy is up to date with a **conditional GET** (an `If-Modified-Since` header); if the object has not changed, the server replies **304 Not Modified** with no body.
+
+Proxy servers and reverse proxies are explained in [Proxy Server and Reverse Proxy](#proxy-server-and-reverse-proxy).
 
 ### HTTP vs HTTPS
 
@@ -389,11 +393,207 @@ DNS servers store **resource records (RRs)** of the form **(Name, Value, Type, T
 
 DNS query and reply messages have the **same format**: a header (with an identification number and flags, such as "recursion desired"), followed by question, answer, authority and additional sections.
 
+## Important Protocols and Port Numbers {#important-protocols-and-port-numbers}
+
+### Port Number
+
+**A port number** is a 16-bit number that identifies a particular process or service on a host, so that the transport layer can deliver each arriving segment to the right application.
+
+An IP address identifies the computer, and the port number identifies the application on it — like a building's address and a flat number. A port number is 16 bits long, so its values range from **0 to 65,535**. The pair (IP address, port number) is called a **socket address**.
+
+#### Ranges of Port Numbers
+
+Port numbers are divided into three ranges by IANA (the Internet Assigned Numbers Authority):
+
+1. **Well-known (system) ports, 0–1023:** these 1,024 ports are assigned to standard services such as HTTP (80) and DNS (53); servers listen on them.
+2. **Registered (user) ports, 1024–49151:** these 48,128 ports are registered with IANA for particular applications, such as MySQL (3306).
+3. **Dynamic (private or ephemeral) ports, 49152–65535:** these 16,384 ports are not assigned to any service; a client's operating system picks one temporarily for each connection.
+
+### Common Protocols and Their Port Numbers
+
+The table gives the transport protocol that each service actually uses.
+
+| Protocol | Port | Transport | Purpose |
+| --- | --- | --- | --- |
+| FTP (data / control) | 20 / 21 | TCP | File transfer: port 21 carries commands, port 20 carries data |
+| SSH (also SCP, SFTP) | 22 | TCP | Secure (encrypted) remote login and file transfer |
+| Telnet | 23 | TCP | Remote login without encryption |
+| SMTP | 25 | TCP | Sending e-mail between mail servers |
+| DNS | 53 | UDP (TCP for zone transfers and large replies) | Converting domain names to IP addresses |
+| DHCP (server / client) | 67 / 68 | UDP | Giving IP addresses to hosts automatically |
+| TFTP | 69 | UDP | Simple file transfer without login |
+| HTTP | 80 | TCP | The World Wide Web |
+| Kerberos | 88 | UDP and TCP | Network authentication |
+| POP3 | 110 | TCP | Downloading e-mail from a mail server |
+| NTP | 123 | UDP | Synchronising computer clocks |
+| NetBIOS | 137–139 | UDP / TCP | Old Windows name and file-sharing services |
+| IMAP | 143 | TCP | Reading e-mail while it stays on the server |
+| SNMP / SNMP trap | 161 / 162 | UDP | Managing and monitoring network devices |
+| BGP | 179 | TCP | Routing between autonomous systems |
+| LDAP | 389 | TCP | Directory services |
+| HTTPS | 443 | TCP (UDP for HTTP/3) | Secure web (HTTP over TLS) |
+| SMB | 445 | TCP | Windows file and printer sharing |
+| SMTPS | 465 | TCP | Submitting e-mail over TLS |
+| IKE (ISAKMP) | 500 | UDP | Key exchange for IPsec VPNs |
+| Syslog | 514 | UDP | Sending system log messages |
+| RIP | 520 | UDP | Distance-vector routing |
+| SMTP submission | 587 | TCP | Submitting e-mail from a client to a mail server |
+| LDAPS | 636 | TCP | LDAP over TLS |
+| IMAPS | 993 | TCP | IMAP over TLS |
+| POP3S | 995 | TCP | POP3 over TLS |
+| Microsoft SQL Server | 1433 | TCP | Database |
+| MySQL | 3306 | TCP | Database |
+| RDP | 3389 | TCP | Windows Remote Desktop |
+| SIP | 5060 | UDP or TCP | Setting up VoIP calls |
+| PostgreSQL | 5432 | TCP | Database |
+| HTTP alternate | 8080 | TCP | Alternative web port, often used by proxies and test servers |
+
+**Points to remember:**
+
+1. **OSPF has no port number.** It runs directly on IP with **IP protocol number 89**, not on TCP or UDP.
+2. **Kerberos uses port 88**, while **EIGRP uses IP protocol number 88**. These are different number spaces, and they should not be confused.
+3. The short list of ports needed for the basic Internet services is also given in [Principles of Network Applications](#principles-of-network-applications).
+
+### DNS Record Types
+
+The basic DNS records (A, AAAA, NS, CNAME, MX, PTR) are explained in [DNS](#dns). The full list of common record types is:
+
+| Record | Meaning |
+| --- | --- |
+| A | An A record maps a host name to its IPv4 address. |
+| AAAA | An AAAA record maps a host name to its IPv6 (128-bit) address. |
+| CNAME | A CNAME record makes one name an alias of another (canonical) name; it must point to a name, not to an IP address. |
+| MX | An MX record names the mail server of a domain, with a priority number; the server with the lowest number is tried first. |
+| NS | An NS record names an authoritative name server of the domain. |
+| PTR | A PTR record maps an IP address back to a host name, for reverse lookup. |
+| TXT | A TXT record holds free text; it is used for e-mail security (SPF, DKIM) and to prove ownership of a domain. |
+| SOA | An SOA (Start of Authority) record is the first record of a zone; it names the primary name server and the administrator's e-mail and holds the zone's serial number and refresh timers. |
+| SRV | An SRV record gives the host and port of a particular service, such as SIP. |
+| CAA | A CAA record names the certificate authorities that may issue certificates for the domain. |
+
+### Web Server and Application Server
+
+**A web server** is a program (or computer) that accepts HTTP requests from browsers and returns web content, mainly static content such as HTML pages, CSS files and images.
+
+**An application server** is a program that runs the business logic of an application and generates dynamic content, and provides services such as transactions, security, database connection pooling and persistence.
+
+In a typical web application, the browser sends a request to the **web server**. The web server returns static files itself and passes requests for dynamic content to the **application server**, which runs the program (for example, to show a bank account balance), uses the database, and returns the result through the web server. Most application servers also include a web server.
+
+1. **Examples of web servers:** Apache HTTP Server, Nginx and Microsoft IIS (Apache Tomcat is a web server with a servlet container).
+2. **Examples of application servers:** WildFly (JBoss), GlassFish, Oracle WebLogic and IBM WebSphere.
+
+| Basis | Web server | Application server |
+| --- | --- | --- |
+| Main job | A web server delivers web content over HTTP. | An application server runs the application's business logic. |
+| Content | A web server mainly serves static content. | An application server produces dynamic content. |
+| Protocols | A web server uses HTTP and HTTPS. | An application server can use HTTP and other protocols, such as RPC and RMI. |
+| Services | A web server does not provide transactions or database connection pooling. | An application server provides transactions, connection pooling, security and persistence. |
+| Containers (Java) | A web server has only a web (servlet) container. | An application server has a web container and an EJB container. |
+| Resource use | A web server uses fewer resources. | An application server uses more resources. |
+| Examples | Apache HTTP Server, Nginx and IIS are web servers. | WildFly, GlassFish, WebLogic and WebSphere are application servers. |
+
+## Proxy Server and Reverse Proxy {#proxy-server-and-reverse-proxy}
+
+### Proxy Server
+
+**A proxy server** is an intermediary server that sits between clients and other servers: it receives the clients' requests, forwards them to the destination servers with its own IP address, and returns the responses to the clients.
+
+The word "proxy" means "acting on behalf of another". A proxy server acts on behalf of the users of a network. The web cache described in [Web and HTTP](#web-and-http) is one kind of proxy server.
+
+#### How a Proxy Server Works
+
+1. The client sends its request (for example, for a web page) to the proxy server instead of to the website.
+2. The proxy checks its **cache**; if it has a fresh copy of the page, it returns the copy at once.
+3. Otherwise, the proxy forwards the request to the website, **using its own IP address**.
+4. The website sends its response to the proxy.
+5. The proxy checks or filters the response, may keep a copy in its cache, and sends it to the client.
+
+#### Functions of a Proxy Server
+
+1. It **caches** frequently requested pages, so pages load faster and less Internet bandwidth is used.
+2. It **filters content**, so an organisation can block unwanted or harmful websites.
+3. It **controls access**, so only permitted users can reach the Internet or particular sites.
+4. It gives **anonymity**, because the website sees the proxy's IP address, not the client's.
+5. It **monitors and logs** the users' web activity.
+6. It lets many users **share one Internet connection**.
+
+**Note:** an ordinary proxy server **does not encrypt** the traffic; a VPN is needed for that.
+
+#### Types of Proxy Servers
+
+By their role, there are two types of proxies:
+
+1. **Forward proxy:** works on behalf of the **clients** (explained above).
+2. **Reverse proxy:** works on behalf of the **servers** (explained below).
+
+By how much they hide the client, forward proxies are of four types:
+
+1. **Transparent proxy:** intercepts the traffic without any setting on the client and does **not hide** the client's IP address; organisations use it for caching and filtering.
+2. **Anonymous proxy:** hides the client's IP address but tells the server that a proxy is being used.
+3. **High-anonymity (elite) proxy:** hides both the client's IP address and the fact that a proxy is being used.
+4. **Distorting proxy:** says that it is a proxy but gives the server a false client IP address.
+
+Other names used for proxies include the **HTTP (web) proxy**, which handles only web traffic, the **SOCKS proxy**, which can carry any protocol, and the **public (open) proxy**, which anyone can use.
+
+### Reverse Proxy
+
+**A reverse proxy** is a server that sits in front of one or more web servers, receives the clients' requests on their behalf and forwards each request to a suitable server, so that the clients never talk to the servers directly.
+
+To the client, the reverse proxy looks like the real website. For example, a large website may have many servers behind one reverse proxy; every user connects to the proxy's address, and the proxy decides which server handles each request.
+
+#### Functions of a Reverse Proxy
+
+1. It does **load balancing**, sharing the requests among several servers so that no server is overloaded.
+2. It does **SSL/TLS termination**: it decrypts HTTPS traffic itself, so the servers behind it need not, and the certificates are managed in one place.
+3. It **caches and compresses** responses, so the servers do less work and the site responds faster.
+4. It gives **security**, because it hides the servers' IP addresses and structure, and it can filter attacks, limit request rates and act as a web application firewall.
+5. It **routes requests** by host name or URL path, so several websites can share one public IP address.
+
+**Examples:** Nginx, HAProxy, Apache (mod_proxy), Varnish and Traefik. (Squid is best known as a forward caching proxy, but it can also work as a reverse proxy.)
+
+![A forward proxy stands between clients and the Internet; a reverse proxy stands between the Internet and a group of servers](/diagrams/computer-networks/forward-reverse-proxy.svg)
+
+### Differences Between a Forward Proxy and a Reverse Proxy
+
+| Basis | Forward proxy | Reverse proxy |
+| --- | --- | --- |
+| Acts for | A forward proxy acts on behalf of the clients. | A reverse proxy acts on behalf of the servers. |
+| Position | A forward proxy sits between the clients and the Internet. | A reverse proxy sits between the Internet and the servers. |
+| Configured by | A forward proxy is set up by the clients' organisation. | A reverse proxy is set up by the website's owner. |
+| What it hides | A forward proxy hides the clients' IP addresses from the servers. | A reverse proxy hides the servers' IP addresses from the clients. |
+| Main purpose | A forward proxy is used for access control, filtering, caching and anonymity. | A reverse proxy is used for load balancing, TLS termination, caching and protecting the servers. |
+| Traffic | A forward proxy handles outgoing requests from the clients. | A reverse proxy handles incoming requests to the servers. |
+| Examples | Squid and company web proxies are forward proxies. | Nginx, HAProxy and Varnish are commonly used as reverse proxies. |
+
+### Differences Between a Proxy Server and a VPN
+
+| Basis | Proxy server | VPN |
+| --- | --- | --- |
+| Encryption | A proxy server usually does not encrypt the traffic. | A VPN encrypts all the traffic in a tunnel. |
+| Scope | A proxy server works for one application, such as the browser. | A VPN works for all the traffic of the device. |
+| Speed | A proxy server is usually faster, because it does not encrypt. | A VPN can be slower, because of the encryption. |
+| Security | A proxy server gives low security. | A VPN gives high security. |
+| Protocols | A proxy server uses HTTP, HTTPS or SOCKS. | A VPN uses IPsec, L2TP, OpenVPN or similar protocols. |
+
+### Differences Between a Firewall and a Proxy Server
+
+| Basis | Firewall | Proxy server |
+| --- | --- | --- |
+| Purpose | A firewall allows or blocks traffic according to security rules. | A proxy server forwards the clients' requests, with caching, filtering and anonymity. |
+| Layer | A firewall usually works at the network and transport layers, using IP addresses, ports and protocols. | A proxy server works at the application layer, with protocols such as HTTP and FTP. |
+| Main function | A firewall blocks unauthorised connections. | A proxy server forwards and caches requests. |
+| Overlap | A proxy firewall (application-level gateway) is a firewall that works as a proxy. | A proxy server can apply security rules, like a firewall. |
+
 ## References {#references}
 
 **TutorialsPoint**
 
 - [Application Layer](https://www.tutorialspoint.com/data_communication_computer_network/application_layer_introduction.htm), [Client-Server Model](https://www.tutorialspoint.com/data_communication_computer_network/client_server_model.htm), [Application Protocols](https://www.tutorialspoint.com/data_communication_computer_network/application_protocols.htm), [Network Services](https://www.tutorialspoint.com/data_communication_computer_network/network_services.htm), [HTTP](https://www.tutorialspoint.com/data_communication_computer_network/computer_network_http.htm), [File Transfer Protocol](https://www.tutorialspoint.com/data_communication_computer_network/file_transfer_protocol.htm) and [E-Mail Format](https://www.tutorialspoint.com/data_communication_computer_network/e_mail_format.htm) — accessed 2026-11-06 (functions of the application layer; DNS on UDP port 53; SMTP on ports 25 and 587; POP3 on port 110 and its delete and keep modes; FTP control and data connections and its stream, block and compressed modes; RFC 822 header fields). Issues: the *Application Protocols* page reverses the FTP ports ("port 20 for exchanging controlling information and the actual data is sent over TCP port 21"); its own FTP page gives the correct ports (control 21, data 20). The HTTP page calls HTTP "connectionless"; HTTP runs over a TCP connection and is **stateless**. The e-mail page writes "Return Patch" for Return-Path.
+- [50 Common Ports You Should Know](https://www.tutorialspoint.com/50-common-ports-you-should-know) — accessed 2026-11-08
+- [DNS Resource Records](https://tutorialspoint.com/dns-resource-records) — accessed 2026-11-08
+- [Difference between Web Server and Application Server](https://www.tutorialspoint.com/article/difference-between-web-server-and-application-server) — accessed 2026-11-08
+- [Proxy Server](https://www.tutorialspoint.com/internet_technologies/proxy_servers.htm) and [What are the types of Proxy Server?](https://www.tutorialspoint.com/what-are-the-types-of-proxy-server) — accessed 2026-11-08
+- [What are the differences between Firewall and Proxy Server?](https://www.tutorialspoint.com/article/what-are-the-differences-between-firewall-and-proxy-server) — accessed 2026-11-08
 
 **GeeksforGeeks**
 
@@ -401,12 +601,23 @@ DNS query and reply messages have the **same format**: a header (with an identif
 - [File Transfer Protocol (FTP) in Application Layer](https://www.geeksforgeeks.org/computer-networks/file-transfer-protocol-ftp-in-application-layer/) — accessed 2026-11-06 (control port 21, data port 20, out-of-band control, active and passive modes, data types, commands and replies, anonymous FTP)
 - [Simple Mail Transfer Protocol (SMTP)](https://www.geeksforgeeks.org/computer-networks/simple-mail-transfer-protocol-smtp/) and [Differences between POP3 and IMAP](https://www.geeksforgeeks.org/computer-networks/differences-between-pop3-and-imap/) — accessed 2026-11-06. Its IMAP section says that after messages are downloaded "they are immediately deleted from the email service"; that describes POP3 in its default mode, not IMAP, which keeps mail on the server.
 - [Domain Name System (DNS)](https://www.geeksforgeeks.org/computer-networks/domain-name-system-dns-in-application-layer/), [Working of DNS Server](https://www.geeksforgeeks.org/computer-networks/working-of-domain-name-system-dns-server/), [Client-Server Model](https://www.geeksforgeeks.org/computer-networks/client-server-model/) and [P2P File Sharing](https://www.geeksforgeeks.org/computer-networks/p2p-peer-to-peer-file-sharing/) — accessed 2026-11-06 (resolution steps, root, TLD and authoritative servers, generic, country and reverse domains, record types; client-server and P2P)
+- [50 Common Ports You Should Know](https://www.geeksforgeeks.org/computer-networks/50-common-ports-you-should-know/) — accessed 2026-11-08
+- [Records in DNS](https://www.geeksforgeeks.org/computer-networks/details-on-dns/) — accessed 2026-11-08
+- [Difference Between Web server and Application server](https://www.geeksforgeeks.org/computer-networks/difference-between-web-server-and-application-server/) — accessed 2026-11-08
+- [What is Proxy Server?](https://www.geeksforgeeks.org/what-is-proxy-server/) — accessed 2026-11-08
+- [What Is a Reverse Proxy?](https://www.geeksforgeeks.org/computer-networks/what-is-a-reverse-proxy/) — accessed 2026-11-08
+- [Difference between Forward Proxy and Reverse Proxy](https://www.geeksforgeeks.org/system-design/difference-between-forward-proxy-and-reverse-proxy/) — accessed 2026-11-08
+- [Proxy vs VPN](https://www.geeksforgeeks.org/computer-networks/proxy-vs-vpn-difference/) and [Difference Between Firewall and Proxy Server](https://www.geeksforgeeks.org/computer-networks/difference-between-firewall-and-proxy-server/) — accessed 2026-11-08
 
 **TpointTech**
 
 - [Principles of Network Applications](https://www.tpointtech.com/principles-of-network-applications), [Application Layer](https://www.tpointtech.com/computer-network-application-layer) and [Client and Server Model](https://www.tpointtech.com/computer-network-client-and-server-model) — accessed 2026-11-06 (application architectures, processes communicating, transport services available to applications). The *Principles* page also lists three-tier and microservices architectures, which are software-design architectures rather than the client-server and P2P application architectures of networking; it also says the link layer determines "the best route" for data, which is the job of the network layer.
 - [HTTP](https://www.tpointtech.com/computer-network-http), [HTTP Status Codes](https://www.tpointtech.com/http-status-codes) and [HTTP vs HTTPS](https://www.tpointtech.com/http-vs-https) — accessed 2026-11-06 (cookies, HTTP versions, status-code classes, ports 80 and 443). It also calls HTTP "connectionless" (see above).
 - [FTP](https://www.tpointtech.com/computer-network-ftp), [SMTP](https://www.tpointtech.com/simple-mail-transfer-protocol), [POP Protocol](https://www.tpointtech.com/pop-protocol), [IMAP Protocol](https://www.tpointtech.com/imap-protocol), [IMAP vs POP3](https://www.tpointtech.com/imap-vs-pop3), [MIME Protocol](https://www.tpointtech.com/mime-protocol) and [DNS](https://www.tpointtech.com/computer-network-dns) — accessed 2026-11-06 (user agent and mail transfer agent, SMTP on port 25, MIME headers, generic and country domains, inverse domain, resolution steps)
+- [Port Number](https://www.tpointtech.com/port-number) — accessed 2026-11-08
+- [DNS Lookup](https://www.tpointtech.com/dns-lookup) — accessed 2026-11-08
+- [Web Server vs. Application Server](https://www.tpointtech.com/server-web-vs-application) — accessed 2026-11-08
+- [What is a proxy server and how does it work](https://www.tpointtech.com/what-is-a-proxy-server-and-how-does-it-work) and [Difference between VPN and Proxy Server](https://www.tpointtech.com/vpn-vs-proxy-server) — accessed 2026-11-08
 
 **Programiz**
 
@@ -415,3 +626,16 @@ DNS query and reply messages have the **same format**: a header (with an identif
 **Additional source** (used for the principles of network applications — sockets, the four transport-service needs, elastic and loss-tolerant applications — the HTTP response-time calculations, the four parts of cookies, conditional GET, the three phases of POP3, the services of DNS and the resource-record format)
 
 - James F. Kurose and Keith W. Ross, *Computer Networking: A Top-Down Approach*, 8th edition, Pearson, chapter 2 (sections 2.1–2.4). All response-time calculations above were checked by script.
+
+**Additional sources**
+
+- IANA: [Service Name and Transport Protocol Port Number Registry](https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml) and [Assigned Internet Protocol Numbers](https://www.iana.org/assignments/protocol-numbers/protocol-numbers.xhtml) — every port number and the OSPF protocol number were checked — accessed 2026-11-08
+
+Issues found on the reference websites (ports and proxies) and how they were resolved:
+
+1. GeeksforGeeks' "50 Common Ports" table lists IMAP, SSH and POP3S as using UDP; they run over TCP (IANA registers IMAP 143 and IMAPS 993 for TCP only).
+2. TpointTech gives the dynamic port range as 49152–65536; the largest port number is 65,535 (TutorialsPoint, GeeksforGeeks, IANA).
+3. Syslog (514) and RIP (520) are not in any reference website's port table, and OSPF uses IP protocol number 89 rather than a port; these were checked in the IANA registries.
+4. GeeksforGeeks and TutorialsPoint contradict each other on which kind of server is multithreaded; both claims are wrong as general statements, so that row was left out of the web-server-vs-application-server table.
+5. GeeksforGeeks' proxy page says proxies encrypt web requests; an ordinary proxy does not encrypt traffic (TpointTech, GeeksforGeeks' proxy-vs-VPN page).
+6. One GeeksforGeeks Q&A page says forward proxies work for servers and reverse proxies for clients; it is the other way round, as all the other pages say.

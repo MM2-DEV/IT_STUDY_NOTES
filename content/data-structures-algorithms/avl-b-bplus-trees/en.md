@@ -205,9 +205,17 @@ The height of a B-tree is O(log_m n), so with a large order (hundreds of keys pe
 
 ### Advantages, Disadvantages and Applications
 
-**Advantages:** always balanced; guaranteed O(log n) operations; very **few disk accesses** because the tree is short; good use of storage blocks.
+**Advantages:**
 
-**Disadvantages:** complex to implement; for small in-memory data it can be slower than a binary search tree, because each node holds many keys.
+1. Always balanced.
+2. Guaranteed O(log n) operations.
+3. Very **few disk accesses** because the tree is short.
+4. Good use of storage blocks.
+
+**Disadvantages:**
+
+1. Complex to implement.
+2. For small in-memory data it can be slower than a binary search tree, because each node holds many keys.
 
 **Applications:**
 
@@ -250,7 +258,11 @@ Start at the root and follow the child pointer for the range in which the key li
 
 ### Advantages and Applications
 
-**Advantages:** fast **sequential access** and range queries through the linked leaves; internal nodes hold only keys, so more keys fit in a node and the tree is **shorter**; simpler insertion and deletion, since all data is in the leaves.
+**Advantages:**
+
+1. Fast **sequential access** and range queries through the linked leaves.
+2. Internal nodes hold only keys, so more keys fit in a node and the tree is **shorter**.
+3. Simpler insertion and deletion, since all data is in the leaves.
 
 **Applications:** **database indexing** (most relational databases use B+ trees for their indexes) and **multilevel indexing** in file systems.
 

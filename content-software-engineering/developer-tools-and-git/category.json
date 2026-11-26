@@ -1,6 +1,6 @@
 {
   "title": "Developer Tools and Git",
-  "order": 5,
+  "order": 15,
   "topics": [
     {
       "slug": "browser-developer-tools",

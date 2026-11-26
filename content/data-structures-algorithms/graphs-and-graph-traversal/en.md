@@ -99,7 +99,14 @@ adj[i][j] = 0   otherwise
 3. For a **weighted** graph, the weight is stored instead of 1.
 4. The degree of vertex i in an undirected graph = the number of 1s in row i.
 
-**Advantages:** checking whether an edge (i, j) exists takes **O(1)**; simple to implement. **Disadvantage:** needs **O(V²)** memory even if there are few edges.
+**Advantages:**
+
+1. Checking whether an edge (i, j) exists takes **O(1)**.
+2. Simple to implement.
+
+**Disadvantage:**
+
+1. Needs **O(V²)** memory even if there are few edges.
 
 #### 2. Adjacency List
 
@@ -108,7 +115,14 @@ An **array of lists**: entry i holds a (linked) list of the vertices adjacent to
 1. For an undirected graph, each edge (u, v) appears in both lists (u's and v's).
 2. For a weighted graph, each list item stores (neighbour, weight).
 
-**Advantages:** needs only **O(V + E)** memory; finding all neighbours of a vertex is fast. **Disadvantage:** checking whether a particular edge exists takes O(degree) time.
+**Advantages:**
+
+1. Needs only **O(V + E)** memory.
+2. Finding all neighbours of a vertex is fast.
+
+**Disadvantage:**
+
+1. Checking whether a particular edge exists takes O(degree) time.
 
 ### Adjacency Matrix vs Adjacency List
 

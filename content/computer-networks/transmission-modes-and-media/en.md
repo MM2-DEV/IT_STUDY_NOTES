@@ -400,7 +400,17 @@ It is a form of unguided (microwave, line-of-sight) transmission. The full expla
 
 A satellite in **geostationary orbit** (about 35 786 km above the equator) moves with the earth's rotation, so it appears fixed in the sky; three such satellites can cover almost the whole earth.
 
-**Advantages:** very wide coverage, including remote and rural areas; the cost does not depend on distance; suitable for broadcasting. **Disadvantages:** high launch and setup cost; a long **propagation delay** (about 0.24 s for one hop up and down to a geostationary satellite); signals are affected by rain at high frequencies.
+**Advantages:**
+
+1. Very wide coverage, including remote and rural areas.
+2. The cost does not depend on distance.
+3. Suitable for broadcasting.
+
+**Disadvantages:**
+
+1. High launch and setup cost.
+2. A long **propagation delay** (about 0.24 s for one hop up and down to a geostationary satellite).
+3. Signals are affected by rain at high frequencies.
 
 ## Null Modem Configuration {#null-modem-configuration}
 

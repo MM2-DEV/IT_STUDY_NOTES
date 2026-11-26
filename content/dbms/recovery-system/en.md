@@ -60,7 +60,10 @@ Shadow paging keeps **two page tables** during a transaction:
 
 **Commit:** (1) write all modified pages to disk, (2) write the current page table to disk, (3) **change the fixed pointer on disk** so that the current page table becomes the new shadow page table — this single write is the commit point. **Crash before commit:** the current page table is discarded and the shadow page table still describes the old consistent database, so **no undo or redo** is needed.
 
-**Advantages:** no log and no undo/redo; very fast recovery.
+**Advantages:**
+
+1. No log and no undo/redo.
+2. Very fast recovery.
 
 **Disadvantages:**
 

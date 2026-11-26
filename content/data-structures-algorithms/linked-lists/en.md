@@ -21,7 +21,16 @@ It separates the **logical behaviour** (the interface) from the **physical imple
 2. **Encapsulation:** the data and the operations on it are bundled together.
 3. **Data independence:** the implementation can be changed (for example, from an array to a linked list) without changing the programs that use the ADT.
 
-**Advantages:** modularity (a large system is divided into manageable parts), security of the data (no unintended changes), and reusability. **Disadvantages:** the extra layer of abstraction adds some overhead, and designing a good ADT needs planning.
+**Advantages:**
+
+1. Modularity (a large system is divided into manageable parts).
+2. Security of the data (no unintended changes).
+3. Reusability.
+
+**Disadvantages:**
+
+1. The extra layer of abstraction adds some overhead.
+2. Designing a good ADT needs planning.
 
 **ADT vs data structure:** an ADT is the **specification** (what is done); a **data structure** is a concrete **implementation** of it (how it is done). For example, the List ADT can be implemented by an **array** or by a **linked list**.
 
@@ -331,7 +340,10 @@ Backward: 40 30 10
 2. **Deletion of a given node in O(1)**, and insertion **before** a given node, because the previous node is directly available.
 3. Suitable for implementing **deques**, browser history and undo/redo.
 
-**Disadvantages:** **more memory** (an extra pointer in every node), and every insertion and deletion must update **more pointers**, so the code is more complex.
+**Disadvantages:**
+
+1. **More memory** (an extra pointer in every node).
+2. Every insertion and deletion must update **more pointers**, so the code is more complex.
 
 ### Differences Between Singly and Doubly Linked Lists
 
@@ -418,7 +430,11 @@ After 40 comes 10
 3. Insertion at the beginning and end in **O(1)** with a pointer to the last node.
 4. Natural for **repeating (round) tasks**.
 
-**Disadvantages:** traversal needs care: a wrong stopping condition causes an **infinite loop**; implementation and debugging are harder; reversing and deletion are more complex.
+**Disadvantages:**
+
+1. Traversal needs care: a wrong stopping condition causes an **infinite loop**.
+2. Implementation and debugging are harder.
+3. Reversing and deletion are more complex.
 
 **Applications of circular linked lists:**
 

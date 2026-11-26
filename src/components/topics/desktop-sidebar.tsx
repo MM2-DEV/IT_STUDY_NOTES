@@ -58,7 +58,7 @@ export function DesktopSidebar({
         </Button>
       </div>
 
-      <div id="topics-sidebar-nav" className="flex-1 overflow-y-auto px-3 pb-6 sidebar-closed:hidden">
+      <div id="topics-sidebar-nav" className="flex min-h-0 flex-1 flex-col px-3 sidebar-closed:hidden">
         <TopicsSidebar categories={categories} section={section} />
       </div>
 

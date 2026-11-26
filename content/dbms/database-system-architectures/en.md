@@ -14,13 +14,28 @@ Earlier, mainframes did all the processing and users worked on **terminals** wit
 1. **Single-user system** — used by one user at a time (for example, a desktop database); it has little concurrency control and simple recovery.
 2. **Multi-user system** — serves many users, connected through terminals or a network, from one central computer.
 
-**Advantages:** easy to manage, secure and consistent (one copy of data), simple backup. **Disadvantages:** a single point of failure, a performance bottleneck as users grow, and slow access for distant users.
+**Advantages:**
+
+1. Easy to manage.
+2. Secure and consistent (one copy of data).
+3. Simple backup.
+
+**Disadvantages:**
+
+1. A single point of failure.
+2. A performance bottleneck as users grow.
+3. Slow access for distant users.
 
 ### Client-Server System
 
 In a client-server system, the work is divided between **server systems**, which store the database and **process requests**, and **client systems**, usually PCs or workstations, which provide the **user interface** and send requests to the server over a network. The DBMS functions are split into a **front end** (forms, report writers, GUI on the client) and a **back end** (query evaluation, optimization, concurrency control and recovery on the server); they communicate through an interface such as **SQL** with **ODBC** or **JDBC**.
 
-**Advantages:** central control of data, better functionality for the cost, flexibility in expanding the system, and easier maintenance of the user interface.
+**Advantages:**
+
+1. Central control of data.
+2. Better functionality for the cost.
+3. Flexibility in expanding the system.
+4. Easier maintenance of the user interface.
 
 ### Tiers of Client-Server Architecture
 

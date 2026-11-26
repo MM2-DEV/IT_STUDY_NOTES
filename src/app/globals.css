@@ -503,6 +503,109 @@
   padding: 0.25rem 1.25rem 1rem;
 }
 
+/* Card-title icons on `layout: concepts` pages (src/lib/rehype-section-cards.ts). */
+.notes .card-title-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 1.9em;
+  height: 1.9em;
+  margin-right: 0.6em;
+  border-radius: 0.5em;
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+  vertical-align: middle;
+}
+
+.notes .card-title-icon svg {
+  width: 1.1em;
+  height: 1.1em;
+}
+
+.notes .subtopic-card-header h2 .card-title-icon {
+  margin-right: 0;
+}
+
+.notes .references-summary h2 {
+  display: flex;
+  align-items: center;
+}
+
+.notes .subtopic-card > h3:first-child {
+  display: flex;
+  align-items: center;
+}
+
+/* Numbered sub-headings inside a concept card (`####` above the Interview Questions section). */
+.notes .subtopic-card > h4 {
+  margin-top: 2em;
+  font-size: 1.15em;
+  color: var(--primary);
+}
+
+/* Interview questions on `layout: concepts` pages (src/lib/rehype-question-details.ts):
+   each question is a card that opens to show its answer. */
+.notes .question-card {
+  margin-block: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background-color: var(--card);
+}
+
+.notes .question-summary {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  cursor: pointer;
+  border-radius: 0.75rem;
+  padding: 0.7rem 1rem;
+  list-style: none;
+}
+
+.notes .question-summary::-webkit-details-marker {
+  display: none;
+}
+
+.notes .question-summary::before {
+  content: "";
+  flex-shrink: 0;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-right: 2px solid var(--primary);
+  border-bottom: 2px solid var(--primary);
+  transform: rotate(-45deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .notes .question-summary::before {
+    transition: transform 150ms ease;
+  }
+}
+
+.notes .question-card[open] > .question-summary::before {
+  transform: rotate(45deg);
+}
+
+.notes .question-summary:hover {
+  background-color: var(--accent);
+}
+
+.notes .question-summary:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.notes .question-summary h4 {
+  margin: 0;
+  font-size: 1em;
+}
+
+.notes .question-body {
+  border-top: 1px solid var(--border);
+  padding: 0.25rem 1rem 0.75rem;
+}
+
 /* Code blocks in notes: a light tinted background with a border. */
 .notes pre {
   border: 1px solid var(--code-border);

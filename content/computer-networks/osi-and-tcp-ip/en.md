@@ -169,8 +169,15 @@ The TCP/IP model has four layers (some books split the lowest into two, giving f
 
 ### Advantages and Disadvantages of TCP/IP
 
-1. **Advantages:** an open standard, independent of hardware and operating system; scalable and reliable; the basis of the Internet; supports many routing protocols.
-2. **Disadvantages:** the layers and services are not clearly separated; it is not a good general model for other networks; built-in security is weak (added later with protocols such as TLS and IPsec).
+1. **Advantages:**
+   1. An open standard, independent of hardware and operating system.
+   2. Scalable and reliable.
+   3. The basis of the Internet.
+   4. Supports many routing protocols.
+2. **Disadvantages:**
+   1. The layers and services are not clearly separated.
+   2. It is not a good general model for other networks.
+   3. Built-in security is weak (added later with protocols such as TLS and IPsec).
 
 ### OSI Model vs TCP/IP Model
 

@@ -226,8 +226,11 @@ A weak input of 1% of the full range is raised to about 23% of the range, so it 
 
 In **binary ASK (BASK)**, one amplitude represents 1 and another represents 0. In its simplest form, **on–off keying (OOK)**, bit 1 sends the carrier and bit 0 sends nothing.
 
-1. **Advantages:** simple and cheap; needs low bandwidth.
-2. **Disadvantage:** very **sensitive to noise**, because noise mainly affects amplitude.
+1. **Advantages:**
+   1. Simple and cheap.
+   2. Needs low bandwidth.
+2. **Disadvantage:**
+   1. Very **sensitive to noise**, because noise mainly affects amplitude.
 3. **Use:** optical-fibre transmission (light on/off).
 
 ### Frequency Shift Keying (FSK)
@@ -236,8 +239,10 @@ In **binary ASK (BASK)**, one amplitude represents 1 and another represents 0. I
 
 In **binary FSK (BFSK)**, one frequency (f₁) represents 1 and another (f₂) represents 0.
 
-1. **Advantage:** **less affected by noise** than ASK.
-2. **Disadvantage:** needs **more bandwidth** than ASK, because it uses two carrier frequencies.
+1. **Advantage:**
+   1. **Less affected by noise** than ASK.
+2. **Disadvantage:**
+   1. Needs **more bandwidth** than ASK, because it uses two carrier frequencies.
 3. **Use:** early low-speed modems, caller ID, radio teleprinters.
 
 ### Phase Shift Keying (PSK)
@@ -246,8 +251,11 @@ In **binary FSK (BFSK)**, one frequency (f₁) represents 1 and another (f₂) r
 
 In **binary PSK (BPSK)**, two phases **180° apart** are used: for example, phase 0° for 1 and 180° for 0.
 
-1. **Advantages:** less affected by noise than ASK; needs less bandwidth than FSK.
-2. **Disadvantage:** the receiver needs the carrier phase (coherent detection), so it is more complex.
+1. **Advantages:**
+   1. Less affected by noise than ASK.
+   2. Needs less bandwidth than FSK.
+2. **Disadvantage:**
+   1. The receiver needs the carrier phase (coherent detection), so it is more complex.
 3. **Use:** Wi-Fi, Bluetooth, satellite links, RFID.
 
 ### Quadrature Phase Shift Keying (QPSK)
@@ -271,8 +279,10 @@ Two carriers of the same frequency, 90° out of phase (the in-phase and quadratu
 | 64-QAM | 64 | 6 |
 | 256-QAM | 256 | 8 |
 
-1. **Advantage:** the **highest bit rate** for a given bandwidth (baud rate).
-2. **Disadvantage:** points are closer together as M grows, so it is more affected by noise and needs a good channel.
+1. **Advantage:**
+   1. The **highest bit rate** for a given bandwidth (baud rate).
+2. **Disadvantage:**
+   1. Points are closer together as M grows, so it is more affected by noise and needs a good channel.
 3. **Use:** cable modems, DSL, Wi-Fi, 4G and 5G, digital TV.
 
 ### Comparison of Digital Modulation Techniques
@@ -415,8 +425,14 @@ Here:
 
 ### Advantages and Disadvantages of PCM
 
-1. **Advantages:** high noise immunity (signals can be regenerated); easy to encrypt, multiplex (TDM) and store; uniform format for voice, video and data.
-2. **Disadvantages:** needs much more bandwidth than the analog signal; quantization noise; complex encoder and decoder.
+1. **Advantages:**
+   1. High noise immunity (signals can be regenerated).
+   2. Easy to encrypt, multiplex (TDM) and store.
+   3. Uniform format for voice, video and data.
+2. **Disadvantages:**
+   1. Needs much more bandwidth than the analog signal.
+   2. Quantization noise.
+   3. Complex encoder and decoder.
 
 ## References {#references}
 

@@ -15,7 +15,11 @@ import type { BlockContent, Heading, Paragraph, Parent, Root, RootContent } from
 //      or is a block quote written wholly in bold that says what something is
 //      ("> **A process is a program in execution.**");
 //   6. it begins with a bold "Term:" label followed by the definition
-//      ("**Class:** a class is a user-defined blueprint …", "**Sparse matrix:** a matrix in which …").
+//      ("**Class:** a class is a user-defined blueprint …", "**Sparse matrix:** a matrix in which …");
+//   7. on interview-question pages: it is the first paragraph after a question heading (level 3 or
+//      lower, ending with "?") and it begins with bold text — the short answer to give first
+//      ("### What is a closure?" followed by "**A closure** …"). On pages with `layout: concepts`
+//      in the frontmatter, any level-3+ heading counts ("### Closures" followed by "**A closure** …").
 // Classifications ("X are of three types"), measurements ("X is measured by …") and labels such as
 // "Example:" or "Note:" are not treated as definitions. A definition paragraph that ends with ":"
 // keeps the list that follows it in the same box.
@@ -143,8 +147,22 @@ function box(children: Block[]): Block {
   };
 }
 
-function isDefinition(node: Block, previous: Block | undefined): boolean {
+/** Rule 7: a level-3+ heading that asks a question. */
+const QUESTION_HEADING = /\?$/;
+
+function isShortAnswer(node: Block, previous: Block | undefined, anyHeading: boolean): boolean {
+  return (
+    node.type === "paragraph" &&
+    node.children[0]?.type === "strong" &&
+    previous?.type === "heading" &&
+    previous.depth >= 3 &&
+    (anyHeading || isHeading(previous, (text) => QUESTION_HEADING.test(text)))
+  );
+}
+
+function isDefinition(node: Block, previous: Block | undefined, anyHeading: boolean): boolean {
   if (node.type !== "paragraph" && node.type !== "blockquote") return false;
+  if (isShortAnswer(node, previous, anyHeading)) return true;
   if (isHeading(previous, (text) => /^definitions?\b/i.test(text))) return true;
   if (startsWithDefinitionLabel(node)) return true;
   if (node.type === "paragraph" && isHeading(previous, (text) => CONCEPT_HEADING.test(text))) return true;
@@ -152,13 +170,13 @@ function isDefinition(node: Block, previous: Block | undefined): boolean {
   return startsWithBoldTerm(node);
 }
 
-function wrapDefinitions(parent: Parent) {
+function wrapDefinitions(parent: Parent, anyHeading: boolean) {
   const nodes = parent.children as Block[];
   const result: Block[] = [];
 
   for (let i = 0; i < nodes.length; i++) {
     const node = nodes[i];
-    if (!isDefinition(node, nodes[i - 1])) {
+    if (!isDefinition(node, nodes[i - 1], anyHeading)) {
       result.push(node);
       continue;
     }
@@ -175,6 +193,11 @@ function wrapDefinitions(parent: Parent) {
   parent.children = result as Parent["children"];
 }
 
-export function remarkDefinitionBoxes() {
-  return (tree: Root) => wrapDefinitions(tree);
+export type DefinitionBoxesOptions = {
+  /** Box the bold first paragraph after any level-3+ heading, not only after questions (rule 7). */
+  anyHeading?: boolean;
+};
+
+export function remarkDefinitionBoxes(options: DefinitionBoxesOptions = {}) {
+  return (tree: Root) => wrapDefinitions(tree, options.anyHeading ?? false);
 }

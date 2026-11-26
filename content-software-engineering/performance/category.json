@@ -1,6 +1,6 @@
 {
   "title": "Performance and Observability",
-  "order": 20,
+  "order": 21,
   "topics": [
     {
       "slug": "frontend-performance",

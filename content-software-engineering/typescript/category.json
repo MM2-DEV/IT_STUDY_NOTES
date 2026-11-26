@@ -1,135 +1,293 @@
 {
   "title": "TypeScript",
-  "order": 6,
+  "order": 5,
   "topics": [
     {
-      "slug": "typescript-basics",
-      "title": "TypeScript Basics",
+      "slug": "what-typescript-is-and-why-it-is-used",
+      "title": "What TypeScript Is and Why It Is Used",
       "order": 1,
       "exams": [],
-      "subtopics": [
-        {
-          "id": "why-typescript",
-          "title": "Why TypeScript",
-          "exams": []
-        },
-        {
-          "id": "type-annotations-and-type-inference",
-          "title": "Type Annotations and Type Inference",
-          "exams": []
-        },
-        {
-          "id": "primitive-array-and-tuple-types",
-          "title": "Primitive, Array and Tuple Types",
-          "exams": []
-        },
-        {
-          "id": "object-types",
-          "title": "Object Types",
-          "exams": []
-        },
-        {
-          "id": "type-aliases-and-interfaces",
-          "title": "Type Aliases and Interfaces",
-          "exams": []
-        },
-        {
-          "id": "function-types",
-          "title": "Function Types",
-          "exams": []
-        },
-        {
-          "id": "optional-and-readonly-properties",
-          "title": "Optional and Readonly Properties",
-          "exams": []
-        },
-        {
-          "id": "any-unknown-never-and-void",
-          "title": "any, unknown, never and void",
-          "exams": []
-        }
-      ]
+      "subtopics": []
     },
     {
-      "slug": "advanced-types",
-      "title": "Advanced Types",
+      "slug": "compilation-and-the-type-system",
+      "title": "Compilation and the Type System",
       "order": 2,
       "exams": [],
-      "subtopics": [
-        {
-          "id": "union-and-intersection-types",
-          "title": "Union and Intersection Types",
-          "exams": []
-        },
-        {
-          "id": "literal-types",
-          "title": "Literal Types",
-          "exams": []
-        },
-        {
-          "id": "enums-and-alternatives-to-enums",
-          "title": "Enums and Alternatives to Enums",
-          "exams": []
-        },
-        {
-          "id": "type-narrowing-and-type-guards",
-          "title": "Type Narrowing and Type Guards",
-          "exams": []
-        },
-        {
-          "id": "generics",
-          "title": "Generics",
-          "exams": []
-        },
-        {
-          "id": "utility-types",
-          "title": "Utility Types",
-          "exams": []
-        }
-      ]
+      "subtopics": []
     },
     {
-      "slug": "typescript-in-projects",
-      "title": "TypeScript in Projects",
+      "slug": "primitive-and-built-in-types",
+      "title": "Primitive and Built-in Types",
       "order": 3,
       "exams": [],
-      "subtopics": [
-        {
-          "id": "tsconfig-json-and-strict-mode",
-          "title": "tsconfig.json and Strict Mode",
-          "exams": []
-        },
-        {
-          "id": "typing-asynchronous-functions",
-          "title": "Typing Asynchronous Functions",
-          "exams": []
-        },
-        {
-          "id": "typing-and-validating-api-responses",
-          "title": "Typing and Validating API Responses",
-          "exams": []
-        },
-        {
-          "id": "declaration-files",
-          "title": "Declaration Files",
-          "exams": []
-        },
-        {
-          "id": "typescript-with-react",
-          "title": "TypeScript with React",
-          "exams": []
-        },
-        {
-          "id": "typescript-with-node-js",
-          "title": "TypeScript with Node.js",
-          "exams": []
-        },
-        {
-          "id": "migrating-a-javascript-project-to-typescript",
-          "title": "Migrating a JavaScript Project to TypeScript",
-          "exams": []
-        }
-      ]
+      "subtopics": []
+    },
+    {
+      "slug": "any-unknown-never-and-void",
+      "title": "any, unknown, never and void",
+      "order": 4,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "null-and-undefined",
+      "title": "null and undefined",
+      "order": 5,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "arrays-tuples-and-enums",
+      "title": "Arrays, Tuples and Enums",
+      "order": 6,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "interfaces-and-type-aliases",
+      "title": "Interfaces and Type Aliases",
+      "order": 7,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "extending-and-merging",
+      "title": "Extending and Merging",
+      "order": 8,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "property-modifiers",
+      "title": "Property Modifiers",
+      "order": 9,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "unions-intersections-and-literals",
+      "title": "Unions, Intersections and Literals",
+      "order": 10,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "narrowing-and-widening",
+      "title": "Narrowing and Widening",
+      "order": 11,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "typing-function-signatures",
+      "title": "Typing Function Signatures",
+      "order": 12,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "parameters",
+      "title": "Parameters",
+      "order": 13,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "callbacks-and-overloads",
+      "title": "Callbacks and Overloads",
+      "order": 14,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "generic-basics",
+      "title": "Generic Basics",
+      "order": 15,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "constraints-defaults-and-reuse",
+      "title": "Constraints, Defaults and Reuse",
+      "order": 16,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "object-shaping-utilities",
+      "title": "Object-Shaping Utilities",
+      "order": 17,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "union-and-function-utilities",
+      "title": "Union and Function Utilities",
+      "order": 18,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "type-operators",
+      "title": "Type Operators",
+      "order": 19,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "type-level-programming",
+      "title": "Type-Level Programming",
+      "order": 20,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "declarations-namespaces-and-augmentation",
+      "title": "Declarations, Namespaces and Augmentation",
+      "order": 21,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "const-assertions-and-satisfies",
+      "title": "Const Assertions and satisfies",
+      "order": 22,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "type-assertions",
+      "title": "Type Assertions",
+      "order": 23,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "user-defined-type-guards-and-safe-narrowing",
+      "title": "User-Defined Type Guards and Safe Narrowing",
+      "order": 24,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "exhaustiveness-checking",
+      "title": "Exhaustiveness Checking",
+      "order": 25,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "classes-and-members",
+      "title": "Classes and Members",
+      "order": 26,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "access-control-and-readonly",
+      "title": "Access Control and readonly",
+      "order": 27,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "inheritance-and-abstraction",
+      "title": "Inheritance and Abstraction",
+      "order": 28,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "classes-vs-interfaces",
+      "title": "Classes vs Interfaces",
+      "order": 29,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "oop-principles-decorators-and-mixins",
+      "title": "OOP Principles, Decorators and Mixins",
+      "order": 30,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "modules",
+      "title": "Modules",
+      "order": 31,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "tsconfig-and-compiler-options",
+      "title": "tsconfig and Compiler Options",
+      "order": 32,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "compiling-and-debugging",
+      "title": "Compiling and Debugging",
+      "order": 33,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "declaration-files-and-third-party-types",
+      "title": "Declaration Files and Third-Party Types",
+      "order": 34,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "typing-a-next-js-app",
+      "title": "Typing a Next.js App",
+      "order": 35,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "typing-data-from-apis",
+      "title": "Typing Data from APIs",
+      "order": 36,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "typing-data-shapes",
+      "title": "Typing Data Shapes",
+      "order": 37,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "typing-functions",
+      "title": "Typing Functions",
+      "order": 38,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "type-safe-logic-and-type-level-tasks",
+      "title": "Type-Safe Logic and Type-Level Tasks",
+      "order": 39,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "any-unknown-and-intersections",
+      "title": "any, unknown and Intersections",
+      "order": 40,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "merging-inference-and-widening",
+      "title": "Merging, Inference and Widening",
+      "order": 41,
+      "exams": [],
+      "subtopics": []
     }
   ]
 }

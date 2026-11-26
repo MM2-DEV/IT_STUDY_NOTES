@@ -21,6 +21,15 @@ const LANGUAGE_NAMES: Record<string, string> = {
   java: "Java",
   python: "Python",
   javascript: "JavaScript",
+  js: "JavaScript",
+  jsx: "JSX",
+  ts: "TypeScript",
+  typescript: "TypeScript",
+  tsx: "TSX",
+  json: "JSON",
+  bash: "Bash",
+  html: "HTML",
+  css: "CSS",
   text: "Output",
 };
 

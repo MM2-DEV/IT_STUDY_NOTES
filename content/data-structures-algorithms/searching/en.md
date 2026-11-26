@@ -85,7 +85,9 @@ Output:
 3. Works on any sequential structure, such as a **linked list**, where elements can only be visited one after another.
 4. Efficient for **small** data sets.
 
-**Disadvantage:** slow for large data sets, because in the worst case **every element** must be checked (O(n)).
+**Disadvantage:**
+
+1. Slow for large data sets, because in the worst case **every element** must be checked (O(n)).
 
 ## Binary Search {#binary-search}
 

@@ -74,8 +74,15 @@ It depends on the number of enabled interrupts, the time needed to save the regi
 
 ### Advantages and Disadvantages of Interrupts
 
-- **Advantages:** no CPU time is wasted on polling; fast response to events; computation and I/O overlap; supports multitasking.
-- **Disadvantages:** needs interrupt hardware; the design of ISRs is complex; very frequent interrupts add overhead.
+- **Advantages:**
+  1. No CPU time is wasted on polling.
+  2. Fast response to events.
+  3. Computation and I/O overlap.
+  4. Supports multitasking.
+- **Disadvantages:**
+  1. Needs interrupt hardware.
+  2. The design of ISRs is complex.
+  3. Very frequent interrupts add overhead.
 
 ## Operating System Organization {#operating-system-organization}
 
@@ -97,39 +104,61 @@ The main structures are:
 There is no well-defined structure; the interfaces and levels of functionality are not separated, and application programs can access the basic I/O routines and hardware directly.
 
 - **Example:** MS-DOS.
-- **Advantages:** easy to develop; good performance, because there are few layers between the application and the hardware.
-- **Disadvantages:** not protected or reliable — a failure in one user program can crash the whole system; hard to maintain and change.
+- **Advantages:**
+  1. Easy to develop.
+  2. Good performance, because there are few layers between the application and the hardware.
+- **Disadvantages:**
+  1. Not protected or reliable — a failure in one user program can crash the whole system.
+  2. Hard to maintain and change.
 
 ### 2. Monolithic Structure
 
 The **whole operating system runs as one large program in kernel mode**. All services — process management, memory management, file system and device drivers — are inside a single kernel and share one address space. Applications request services through system calls.
 
 - **Examples:** UNIX, Linux, OS/360.
-- **Advantages:** fast, because components call each other directly without message passing; simple to design.
-- **Disadvantages:** a bug in any part can crash the whole system; difficult to add or change services; large and hard to maintain.
+- **Advantages:**
+  1. Fast, because components call each other directly without message passing.
+  2. Simple to design.
+- **Disadvantages:**
+  1. A bug in any part can crash the whole system.
+  2. Difficult to add or change services.
+  3. Large and hard to maintain.
 
 ### 3. Layered Structure
 
 The OS is divided into a number of **layers (levels)**. The bottom layer (layer 0) is the **hardware** and the top layer is the **user interface**. Each layer uses only the services of the layer **below** it and provides services to the layer above.
 
 - **Examples:** THE operating system, MULTICS, UNIX (in a simple form).
-- **Advantages:** easy to debug and verify — each layer is tested before the next is added; a layer can be changed without affecting the others; information hiding.
-- **Disadvantages:** slower, because a request may pass through many layers; the layers must be carefully planned, since a layer can use only lower layers.
+- **Advantages:**
+  1. Easy to debug and verify — each layer is tested before the next is added.
+  2. A layer can be changed without affecting the others.
+  3. Information hiding.
+- **Disadvantages:**
+  1. Slower, because a request may pass through many layers.
+  2. The layers must be carefully planned, since a layer can use only lower layers.
 
 ### 4. Microkernel Structure
 
 Only the most essential functions are kept in the kernel — **low-level memory management, interprocess communication (IPC) and basic scheduling**. Other services (device drivers, file systems, networking) run as **user-level server processes**. Applications and servers communicate by **message passing** through the microkernel.
 
 - **Examples:** Mach, MINIX 3, L4.
-- **Advantages:** reliable and secure — a failed service does not crash the kernel; easy to extend (new services are added without changing the kernel); the small kernel is easy to port.
-- **Disadvantages:** slower, because of message passing and frequent user–kernel mode switches; harder to design.
+- **Advantages:**
+  1. Reliable and secure — a failed service does not crash the kernel.
+  2. Easy to extend (new services are added without changing the kernel).
+  3. The small kernel is easy to port.
+- **Disadvantages:**
+  1. Slower, because of message passing and frequent user–kernel mode switches.
+  2. Harder to design.
 
 ### 5. Modular Structure
 
 The kernel has a small set of core components, and other services are **loadable kernel modules**, added at boot time or while the system runs. Each module has a defined interface, and any module can call any other module.
 
 - **Examples:** Solaris, Linux (loadable kernel modules).
-- **Advantages:** flexible and customizable; new features can be added without rebuilding the kernel; faster than a microkernel, because modules do not need message passing.
+- **Advantages:**
+  1. Flexible and customizable.
+  2. New features can be added without rebuilding the kernel.
+  3. Faster than a microkernel, because modules do not need message passing.
 
 ### 6. Hybrid Structure
 
@@ -141,16 +170,25 @@ A **hybrid kernel** combines the monolithic and microkernel approaches: some ser
 
 Developed at **MIT**, the exokernel is a very small kernel that only **protects** hardware resources and leaves their **management** to the applications. Applications build their own abstractions through library operating systems.
 
-- **Advantages:** high performance and flexibility, because applications control the resources.
-- **Disadvantages:** complex design; less safe if applications are badly written.
+- **Advantages:**
+  1. High performance and flexibility, because applications control the resources.
+- **Disadvantages:**
+  1. Complex design.
+  2. Less safe if applications are badly written.
 
 ### 8. Virtual Machine Structure
 
 The hardware (CPU, memory, disks, network) is abstracted so that **several virtual machines** run on one physical machine. Each virtual machine behaves like a separate computer and can run its own operating system.
 
 - **Examples:** VirtualBox, VMware, IBM VM/370.
-- **Advantages:** complete isolation between machines; several operating systems run on one computer; useful for testing.
-- **Disadvantages:** lower performance than real hardware; uses a lot of resources; complex to implement.
+- **Advantages:**
+  1. Complete isolation between machines.
+  2. Several operating systems run on one computer.
+  3. Useful for testing.
+- **Disadvantages:**
+  1. Lower performance than real hardware.
+  2. Uses a lot of resources.
+  3. Complex to implement.
 
 ![Layered structure, monolithic kernel and microkernel compared](/diagrams/operating-systems/os-structures.svg)
 

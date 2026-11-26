@@ -154,9 +154,17 @@ The worst-case time is exponential (about O(N!)), but pruning makes it far faste
 
 ### Advantages and Disadvantages
 
-**Advantages:** simple and systematic; finds **all** solutions if required; **prunes** large parts of the search space, so it is much faster than brute force.
+**Advantages:**
 
-**Disadvantages:** the worst-case time is still **exponential**; it can be slow for large inputs when little can be pruned; for optimization problems, dynamic programming or branch and bound is usually better.
+1. Simple and systematic.
+2. Finds **all** solutions if required.
+3. **Prunes** large parts of the search space, so it is much faster than brute force.
+
+**Disadvantages:**
+
+1. The worst-case time is still **exponential**.
+2. It can be slow for large inputs when little can be pruned.
+3. For optimization problems, dynamic programming or branch and bound is usually better.
 
 ## Branch and Bound {#branch-and-bound}
 
@@ -210,9 +218,16 @@ Least-cost (best-first) search — the live node with the **largest upper bound*
 
 ### Advantages and Disadvantages
 
-**Advantages:** finds the **optimal** solution; pruning often avoids exploring most of the tree, so it is much faster than exhaustive search.
+**Advantages:**
 
-**Disadvantages:** in the worst case the tree is still **exponential** in size; computing good bounds can be difficult; it may need a lot of memory to store live nodes (especially FIFO / least-cost search).
+1. Finds the **optimal** solution.
+2. Pruning often avoids exploring most of the tree, so it is much faster than exhaustive search.
+
+**Disadvantages:**
+
+1. In the worst case the tree is still **exponential** in size.
+2. Computing good bounds can be difficult.
+3. It may need a lot of memory to store live nodes (especially FIFO / least-cost search).
 
 ### Differences Between Backtracking and Branch and Bound
 

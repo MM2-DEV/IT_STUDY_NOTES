@@ -118,7 +118,17 @@ Logical representation is a **knowledge representation technique that uses forma
 
 It has two main forms: **propositional logic** (whole statements joined by AND, OR, NOT, →) and **first-order (predicate) logic**, which adds objects, relations and the quantifiers ∀ and ∃ (see [First-Order Logic](/topics/artificial-intelligence/first-order-logic)).
 
-**Advantages:** precise and unambiguous; supports sound reasoning; the basis of logic programming. **Disadvantages:** reasoning can be slow, especially in first-order logic; poor at handling uncertainty; rigid and hard to use for large, changing knowledge.
+**Advantages:**
+
+1. Precise and unambiguous.
+2. Supports sound reasoning.
+3. The basis of logic programming.
+
+**Disadvantages:**
+
+1. Reasoning can be slow, especially in first-order logic.
+2. Poor at handling uncertainty.
+3. Rigid and hard to use for large, changing knowledge.
 
 ### 2. Semantic Networks
 
@@ -130,7 +140,17 @@ Two important relations are **is-a** (a class is a kind of another class; suppor
 
 **Example:** Tom is an instance of Cat; Cat is-a Mammal; Mammal is-a Animal; Cat has Fur. By following the arcs, the system concludes that Tom is an animal and has fur.
 
-**Advantages:** natural and easy to understand and visualize; easy to extend; supports inheritance. **Disadvantages:** searching a large network is slow; there are no standard names for links; it cannot easily express quantifiers, negation or disjunction.
+**Advantages:**
+
+1. Natural and easy to understand and visualize.
+2. Easy to extend.
+3. Supports inheritance.
+
+**Disadvantages:**
+
+1. Searching a large network is slow.
+2. There are no standard names for links.
+3. It cannot easily express quantifiers, negation or disjunction.
 
 ### 3. Frames
 
@@ -140,7 +160,17 @@ Frames were introduced by **Marvin Minsky** (1974). A slot can hold a value, a *
 
 ![A class frame and an instance frame](/diagrams/artificial-intelligence/frame-example.svg)
 
-**Advantages:** groups related knowledge together; easy to extend; supports defaults and inheritance; easy to visualize. **Disadvantages:** inference is not always efficient; hard to represent general rules and uncertain knowledge.
+**Advantages:**
+
+1. Groups related knowledge together.
+2. Easy to extend.
+3. Supports defaults and inheritance.
+4. Easy to visualize.
+
+**Disadvantages:**
+
+1. Inference is not always efficient.
+2. Hard to represent general rules and uncertain knowledge.
 
 ### 4. Production Rules
 
@@ -154,7 +184,17 @@ A **production system** has three parts:
 2. **Working memory** — the facts describing the current state of the problem.
 3. **Recognize–act cycle (inference engine)** — repeatedly matches rules against working memory, selects one (**conflict resolution**) and fires it.
 
-**Advantages:** natural, modular (rules can be added or removed independently), easy to explain. **Disadvantages:** large rule bases are inefficient to search; little learning; rules may conflict.
+**Advantages:**
+
+1. Natural.
+2. Modular (rules can be added or removed independently).
+3. Easy to explain.
+
+**Disadvantages:**
+
+1. Large rule bases are inefficient to search.
+2. Little learning.
+3. Rules may conflict.
 
 ### Scripts
 

@@ -717,6 +717,87 @@ files["dining-philosophers.svg"] = (() => {
   return svgDoc(580, 370, s + caption(580, 352, "Five philosophers (P0–P4) and five chopsticks; Pi needs Ci and C(i+1) mod 5"), "Dining philosophers problem");
 })();
 
+// ---------- Batch operating system ----------
+files["batch-os.svg"] = (() => {
+  let s = "";
+  // users with jobs
+  ["User 1: Job 1 (FORTRAN)", "User 2: Job 2 (COBOL)", "User 3: Job 3 (FORTRAN)", "User 4: Job 4 (COBOL)"].forEach((t, i) => (s += box(20, 30 + i * 52, 190, 40, t, { fill: COLORS[2], size: 12, weight: "normal" })));
+  s += text(115, 245, "jobs prepared offline", { size: 12, color: NOTE });
+  s += text(115, 261, "(punch cards / tape)", { size: 12, color: NOTE });
+  [0, 1, 2, 3].forEach((i) => (s += arrow(210, 50 + i * 52, 262, 132)));
+  s += box(265, 105, 130, 56, "Computer\noperator", { fill: COLORS[1], size: 13 });
+  s += text(330, 180, "groups similar jobs", { size: 12, color: NOTE });
+  s += arrow(395, 120, 440, 85) + arrow(395, 146, 440, 181);
+  s += box(442, 62, 160, 46, "Batch 1: Jobs 1, 3\n(FORTRAN)", { fill: COLORS[0], size: 12 });
+  s += box(442, 158, 160, 46, "Batch 2: Jobs 2, 4\n(COBOL)", { fill: COLORS[0], size: 12 });
+  s += arrow(602, 85, 650, 120) + arrow(602, 181, 650, 146);
+  s += box(652, 96, 150, 74, "Batch monitor\n(loads and runs one\njob after another)", { fill: COLORS[3], size: 12 });
+  s += arrow(802, 133, 842, 133);
+  s += box(844, 108, 110, 50, "CPU\n(executes)", { fill: "#ffffff", size: 13 });
+  s += arrow(899, 158, 899, 205);
+  s += box(834, 207, 130, 40, "Output to users", { fill: COLORS[4], size: 12 });
+  return svgDoc(980, 300, s + caption(980, 284, "Batch OS: the operator groups similar jobs into batches; the batch monitor runs them one after another"), "Batch operating system");
+})();
+
+// ---------- 6.1 part A: shell and kernel, multiprogramming memory, spooling, evolution ----------
+files["shell-kernel.svg"] = (() => {
+  let s = circle(60, 140, "User", { r: 36, fill: "#ffffff" });
+  s += box(190, 105, 170, 70, "Shell\n(CLI or GUI)", { fill: COLORS[2] });
+  s += box(480, 105, 170, 70, "Kernel\n(core of the OS)", { fill: COLORS[0] });
+  s += box(740, 105, 170, 70, "Hardware\n(CPU, memory, devices)", { fill: "#d5e0e0", size: 13 });
+  s += arrow(96, 128, 188, 128, { label: "command", ly: -12 }) + arrow(188, 152, 96, 152, { label: "output", ly: 12 });
+  s += arrow(360, 128, 478, 128, { label: "system call", ly: -12 }) + arrow(478, 152, 360, 152, { label: "result", ly: 12 });
+  s += arrow(650, 128, 738, 128) + arrow(738, 152, 650, 152);
+  s += rect(190, 40, 460, 30, { fill: "#ffffff", dash: "6 5" }) + text(420, 55, "Operating system = shell (outer layer) + kernel (inner core)", { size: 13, color: ACCENT, weight: "bold" });
+  s += text(275, 195, "user mode", { size: 12, color: NOTE }) + text(565, 195, "kernel mode", { size: 12, color: NOTE });
+  return svgDoc(930, 245, s + caption(930, 228, "The shell passes the user's command to the kernel, and the kernel controls the hardware"), "Shell and kernel");
+})();
+
+files["multiprogramming-memory.svg"] = (() => {
+  let s = "";
+  const parts = [["Job 4", COLORS[4]], ["Job 3", COLORS[3]], ["Job 2", COLORS[1]], ["Job 1", COLORS[2]], ["Operating system", COLORS[0]]];
+  parts.forEach(([t, f], i) => (s += box(60, 30 + i * 52, 220, 52, t, { fill: f, rx: 0 })));
+  s += box(380, 100, 120, 60, "CPU", { fill: "#ffffff", size: 16 });
+  s += arrow(282, 212, 378, 150, { label: "Job 1 running", lx: 18, ly: 16 });
+  s += text(292, 56, "ready", { size: 12, color: NOTE, anchor: "start" });
+  s += text(292, 108, "waiting for I/O", { size: 12, color: NOTE, anchor: "start" });
+  s += text(292, 160, "ready", { size: 12, color: NOTE, anchor: "start" });
+  return svgDoc(640, 330, s + caption(640, 310, "Multiprogramming: several jobs are in main memory together; the CPU runs one at a time"), "Multiprogramming memory layout");
+})();
+
+files["spooling.svg"] = (() => {
+  let s = "";
+  ["Process A", "Process B", "Process C"].forEach((t, i) => (s += box(20, 30 + i * 62, 130, 44, t, { fill: COLORS[2], size: 13 })));
+  [0, 1, 2].forEach((i) => (s += arrow(150, 52 + i * 62, 228, 114)));
+  s += text(190, 210, "print jobs", { size: 12, color: NOTE });
+  s += rect(230, 50, 260, 130, { fill: FILL }) + text(360, 68, "Spool (on the hard disk)", { size: 13, weight: "bold", color: ACCENT });
+  ["Job A", "Job B", "Job C"].forEach((t, i) => (s += box(248 + i * 78, 98, 70, 50, t, { fill: "#ffffff", size: 12 })));
+  s += text(360, 165, "FIFO queue: first in, first out", { size: 12, color: NOTE });
+  s += arrow(490, 114, 568, 114, { label: "one at a time", ly: -14 });
+  s += box(570, 84, 130, 60, "Spooler\n→ Printer", { fill: COLORS[4], size: 13 });
+  s += box(260, 230, 200, 44, "CPU continues other work", { fill: COLORS[0], size: 13 });
+  s += arrow(360, 228, 360, 182, { dash: "5 4", color: NOTE });
+  return svgDoc(720, 310, s + caption(720, 294, "Spooling: jobs wait in a disk queue while the CPU goes on; the slow printer takes them in FIFO order"), "Spooling");
+})();
+
+files["os-evolution.svg"] = (() => {
+  const gens = [
+    ["1st: 1945–1955", "No OS", "ENIAC, UNIVAC"],
+    ["2nd: 1955–1965", "Batch systems", "GM-NAA I/O (1956)"],
+    ["3rd: 1965–1980", "Multiprogramming,\ntime-sharing", "OS/360, CTSS, UNIX"],
+    ["4th: 1980–now", "PC, GUI, network,\nmobile OS", "MS-DOS, Windows,\nLinux, Android"],
+  ];
+  let s = line(30, 70, 930, 70, { color: ACCENT, width: 4 });
+  gens.forEach(([g, t, e], i) => {
+    const x = 40 + i * 225;
+    s += `<circle cx="${x + 100}" cy="70" r="9" fill="${ACCENT}"/>`;
+    s += text(x + 100, 40, g, { size: 14, weight: "bold", color: ACCENT });
+    s += box(x, 95, 200, 60, t, { fill: COLORS[i], size: 13 });
+    s += box(x, 168, 200, 52, e, { fill: "#ffffff", size: 12, weight: "normal" });
+  });
+  return svgDoc(960, 265, s + caption(960, 248, "The four generations of operating systems"), "Evolution of operating systems");
+})();
+
 mkdirSync(OUT, { recursive: true });
 for (const [name, svg] of Object.entries(files)) writeFileSync(path.join(OUT, name), svg);
 console.log(`Wrote ${Object.keys(files).length} diagrams to ${path.relative(process.cwd(), OUT)}`);

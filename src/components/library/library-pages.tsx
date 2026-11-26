@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { CategoryIcon } from "@/components/category-icon";
 import { Breadcrumbs } from "@/components/topics/breadcrumbs";
 import { DesktopSidebar } from "@/components/topics/desktop-sidebar";
+import { SiteFooter } from "@/components/site-footer";
 import { ExamBadges } from "@/components/topics/exam-badges";
 import { ExamFilterUrlSync } from "@/components/topics/exam-filter-url";
 import { MobileTopicsNav } from "@/components/topics/mobile-topics-nav";
@@ -51,11 +52,13 @@ export async function LibraryLayout({
       {section.examFilter && <ExamFilterUrlSync />}
       <DesktopSidebar categories={categories} section={section} />
 
-      <div className="min-w-0 flex-1">
+      {/* The footer sits in the content column only, so the sidebar runs the full page height. */}
+      <div className="flex min-w-0 flex-1 flex-col">
         <div className="sticky top-(--header-height) z-30 border-b border-border/70 bg-background/90 px-4 py-2 backdrop-blur-md sm:px-6 lg:hidden">
           <MobileTopicsNav categories={categories} section={section} />
         </div>
-        {children}
+        <div className="flex-1">{children}</div>
+        <SiteFooter />
       </div>
     </div>
   );
@@ -274,8 +277,12 @@ export async function LibraryTopicPage({
               )}
               {notes && (
                 <>
-                  <p className="text-lg leading-relaxed text-muted-foreground">{notes.description}</p>
-                  <p className="mt-2 text-xs text-muted-foreground">
+                  {libraries[library].showDescription && (
+                    <p className="mb-2 text-lg leading-relaxed text-muted-foreground">
+                      {notes.description}
+                    </p>
+                  )}
+                  <p className="text-xs text-muted-foreground">
                     Last updated <time dateTime={notes.updated}>{notes.updated}</time>
                   </p>
                 </>

@@ -235,7 +235,10 @@ The type is written in angle brackets when an object is created: `Box<int>`, `St
 3. **Easier maintenance:** a change is made in one place.
 4. **Efficiency:** the code for each type is generated at compile time, with no run-time cost.
 
-**Disadvantages:** compiler error messages can be long and hard to read, and each instantiation adds code to the program (larger executable).
+**Disadvantages:**
+
+1. Compiler error messages can be long and hard to read.
+2. Each instantiation adds code to the program (larger executable).
 
 ## Multithreading {#multithreading}
 
@@ -251,7 +254,11 @@ A process can have **several threads** that share its memory and resources but r
 2. **Responsiveness:** for example, a program can respond to the user while a long task runs in another thread.
 3. Threads **share memory**, so creating and switching threads costs less than processes.
 
-**Disadvantages:** programs are harder to design and debug; threads that use **shared data** at the same time can corrupt it (a **race condition**), so access must be **synchronised**; badly synchronised threads can **deadlock**. (Threads are also studied in [Operating Systems](/topics/operating-systems).)
+**Disadvantages:**
+
+1. Programs are harder to design and debug.
+2. Threads that use **shared data** at the same time can corrupt it (a **race condition**), so access must be **synchronised**.
+3. Badly synchronised threads can **deadlock**. (Threads are also studied in [Operating Systems](/topics/operating-systems).).
 
 ### Multithreading in Java
 

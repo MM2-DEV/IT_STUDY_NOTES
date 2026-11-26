@@ -230,7 +230,9 @@ A query usually contains several operations. The results of one operation are pa
 
 For example, in π name (σ cgpa>3.5 (Student)), each tuple selected by σ is passed immediately to π.
 
-1. **Advantages:** removes the cost of writing and reading temporary relations; the first results reach the user quickly.
+1. **Advantages:**
+   1. Removes the cost of writing and reading temporary relations.
+   2. The first results reach the user quickly.
 2. **Limitation:** not possible for **blocking operations** — those that need **all their input before producing output**, such as sorting, aggregation and the build phase of hash join.
 
 #### Types of Pipelining

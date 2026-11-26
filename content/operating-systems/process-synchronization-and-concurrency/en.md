@@ -165,8 +165,13 @@ disable interrupts
 enable interrupts
 ```
 
-- **Advantage:** very simple; works on a uniprocessor.
-- **Disadvantages:** does **not** work on **multiprocessors** (disabling interrupts on one CPU does not stop the others); it is dangerous to let user processes disable interrupts (a process might never enable them again); the clock and devices are not serviced while interrupts are off. It is used only inside the kernel for very short sections.
+- **Advantage:**
+  1. Very simple.
+  2. Works on a uniprocessor.
+- **Disadvantages:**
+  1. Does **not** work on **multiprocessors** (disabling interrupts on one CPU does not stop the others).
+  2. It is dangerous to let user processes disable interrupts (a process might never enable them again).
+  3. The clock and devices are not serviced while interrupts are off. It is used only inside the kernel for very short sections.
 
 #### 2. Test-and-Set Lock (TSL) Instruction
 

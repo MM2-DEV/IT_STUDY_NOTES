@@ -35,7 +35,7 @@ export function QuestionsSidebar({
   const [toggled, setToggled] = useState<Record<string, boolean>>({});
 
   return (
-    <nav aria-label="Previous questions" className="text-sm">
+    <nav aria-label="Previous questions" className="flex h-full min-h-0 flex-col text-sm">
       {/* Section card, as in the topics sidebar. */}
       <Link
         href="/previous-questions"
@@ -57,6 +57,8 @@ export function QuestionsSidebar({
         </span>
       </Link>
 
+      {/* Only the list scrolls; the section card above stays in place. */}
+      <div className="-mx-3 min-h-0 flex-1 overflow-y-auto px-3 pb-6">
       <p className="mb-1.5 px-1.5 pt-1 text-[0.6875rem] font-semibold tracking-wider text-muted-foreground uppercase">
         Exam groups
       </p>
@@ -147,6 +149,7 @@ export function QuestionsSidebar({
           );
         })}
       </div>
+      </div>
     </nav>
   );
 }
@@ -155,7 +158,7 @@ export function QuestionsSidebar({
 export function DesktopQuestionsSidebar({ groups }: { groups: NavQuestionGroup[] }) {
   return (
     <aside className="sticky top-(--header-height) hidden h-[calc(100svh-var(--header-height))] w-72 shrink-0 flex-col border-r border-sidebar-border bg-linear-to-b from-sidebar to-(--sidebar-to) text-sidebar-foreground lg:flex">
-      <div className="flex-1 overflow-y-auto px-3 py-4">
+      <div className="flex min-h-0 flex-1 flex-col px-3 pt-4">
         <QuestionsSidebar groups={groups} />
       </div>
     </aside>
@@ -177,7 +180,7 @@ export function MobileQuestionsNav({ groups }: { groups: NavQuestionGroup[] }) {
           <SheetTitle>Previous Questions</SheetTitle>
           <SheetDescription>Exam groups and papers</SheetDescription>
         </SheetHeader>
-        <div className="flex-1 overflow-y-auto p-3">
+        <div className="flex min-h-0 flex-1 flex-col px-3 pt-3">
           <QuestionsSidebar groups={groups} onNavigate={() => setOpen(false)} />
         </div>
       </SheetContent>

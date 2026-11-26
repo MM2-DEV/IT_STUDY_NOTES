@@ -81,9 +81,16 @@ Data fragmentation is **dividing a relation r into fragments r₁, r₂, …, r�
    Example: STUDENT(Roll, Name, Address, Fees, Marks) is split into STD_INFO(Roll, Name, Address) at the office and STD_FEES(Roll, Fees) at the accounts section.
 3. **Mixed (hybrid) fragmentation** — horizontal fragmentation followed by vertical fragmentation, or vice versa; the relation is reconstructed by the corresponding unions and joins.
 
-**Advantages of fragmentation:** data is stored where it is used most (**locality**), reducing communication; queries can run in **parallel** on fragments; sensitive attributes can be kept apart (**security**).
+**Advantages of fragmentation:**
 
-**Disadvantages:** queries needing data from several fragments are slower, and reconstructing the relation is costly.
+1. Data is stored where it is used most (**locality**), reducing communication.
+2. Queries can run in **parallel** on fragments.
+3. Sensitive attributes can be kept apart (**security**).
+
+**Disadvantages:**
+
+1. Queries needing data from several fragments are slower.
+2. Reconstructing the relation is costly.
 
 ### Data Transparency
 

@@ -75,9 +75,15 @@ Greedy cover = **{1, 2, 3}, {4, 5}** — 2 sets, which is also optimal here (no 
 
 ### Advantages and Disadvantages
 
-**Advantages:** run in polynomial time on problems that are otherwise impractical to solve exactly; give a **provable guarantee** on how far the result can be from the optimum.
+**Advantages:**
 
-**Disadvantages:** the result is usually **not optimal**; the guarantee (ratio) depends on the problem, and some problems have only weak guarantees (for example, the logarithmic ratio for set cover).
+1. Run in polynomial time on problems that are otherwise impractical to solve exactly.
+2. Give a **provable guarantee** on how far the result can be from the optimum.
+
+**Disadvantages:**
+
+1. The result is usually **not optimal**.
+2. The guarantee (ratio) depends on the problem, and some problems have only weak guarantees (for example, the logarithmic ratio for set cover).
 
 ## Parallel Algorithms {#parallel-algorithms}
 

@@ -157,7 +157,10 @@ Size-oriented metrics use the size of the software in **lines of code (LOC or KL
 3. Cost = $100,000 ÷ 20,000 LOC = **$5 per LOC**.
 4. Documentation = 300 ÷ 20 = **15 pages per KLOC**.
 
-**Advantages of LOC:** it is simple to count, and many estimation models use it.
+**Advantages of LOC:**
+
+1. It is simple to count.
+2. Many estimation models use it.
 
 **Disadvantages of LOC:**
 

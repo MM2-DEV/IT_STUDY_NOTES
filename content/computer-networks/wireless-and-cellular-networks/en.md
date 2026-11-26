@@ -203,7 +203,14 @@ An analog cellular system is a **first-generation (1G) mobile system in which vo
 
 The main example is **AMPS** (Advanced Mobile Phone System), developed by Bell Labs and Motorola and introduced in the United States in **1983**. AMPS used the **800 MHz** band (824–849 MHz from mobile to base station, 869–894 MHz from base station to mobile), with **30 kHz** channels and **FDMA** (frequency-division multiple access): each call has its own pair of frequencies. Other analog systems were NMT (Nordic countries) and TACS (United Kingdom).
 
-**Limitations:** poor voice quality affected by noise, **no security** (calls could be overheard with a scanner), low capacity, voice only (no data), large handsets with short battery life, and only limited roaming (for example, NMT across the Nordic countries; no worldwide roaming).
+**Limitations:**
+
+1. Poor voice quality, affected by noise.
+2. **No security** (calls could be overheard with a scanner).
+3. Low capacity.
+4. Voice only (no data).
+5. Large handsets with short battery life.
+6. Only limited roaming (for example, NMT across the Nordic countries; no worldwide roaming).
 
 ### Digital Cellular System
 
@@ -211,7 +218,14 @@ A digital cellular system is a **mobile system from the second generation (2G) o
 
 Examples are **GSM** (TDMA + FDMA; 900 and 1800 MHz; each 200 kHz carrier has 8 time slots), **IS-95 CDMA** (cdmaOne; code-division multiple access) and later 3G (UMTS, CDMA2000), 4G (LTE) and 5G (NR) systems.
 
-**Advantages over analog systems:** better voice quality (error correction), **encryption** for security, **more users** in the same spectrum (TDMA or CDMA), **data services** (SMS, GPRS, mobile Internet), smaller handsets with longer battery life, and international roaming (SIM cards in GSM).
+**Advantages over analog systems:**
+
+1. Better voice quality (error correction).
+2. **Encryption** for security.
+3. **More users** in the same spectrum (TDMA or CDMA).
+4. **Data services** (SMS, GPRS, mobile Internet).
+5. Smaller handsets with longer battery life.
+6. International roaming (SIM cards in GSM).
 
 **Example (capacity in 200 kHz):** AMPS uses 30 kHz per call, so 200 kHz holds only 200 ÷ 30 ≈ **6 calls**; a GSM 200 kHz carrier holds **8 calls** in its 8 time slots (and 16 with half-rate speech coding), and digital systems can also reuse frequencies more closely because digital signals tolerate more interference.
 

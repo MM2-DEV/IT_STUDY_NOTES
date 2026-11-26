@@ -3,6 +3,7 @@ import { Compass } from "lucide-react";
 import { ExploreFlow, type CategoryInfo } from "@/components/explore/explore-flow";
 import { ExploreTreeList } from "@/components/explore/explore-tree-list";
 import { HeroSection } from "@/components/hero-section";
+import { SiteFooter } from "@/components/site-footer";
 import { getCategories } from "@/lib/topics";
 
 export default async function Home() {
@@ -15,6 +16,7 @@ export default async function Home() {
   );
 
   return (
+    <>
     <main className="relative isolate flex-1 overflow-x-clip">
       {/* The dotted background comes from the root layout (src/app/layout.tsx). */}
       <HeroSection />
@@ -62,5 +64,7 @@ export default async function Home() {
         </div>
       </section>
     </main>
+    <SiteFooter />
+    </>
   );
 }

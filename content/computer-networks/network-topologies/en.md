@@ -143,7 +143,17 @@ Hybrid topology is a topology formed by **combining two or more different topolo
 
 Example: several star networks joined by a bus backbone, as in many universities and companies; the Internet is the largest hybrid network.
 
-**Advantages:** flexible, scalable, and reliable (faults stay in one part). **Disadvantages:** complex design, expensive and harder to manage.
+**Advantages:**
+
+1. Flexible.
+2. Scalable.
+3. Reliable (faults stay in one part).
+
+**Disadvantages:**
+
+1. Complex design.
+2. Expensive.
+3. Harder to manage.
 
 ### 7. Point-to-Point Topology
 

@@ -173,7 +173,12 @@ In either state, one transistor is OFF, so there is **no direct path from VDD to
 4. **Wide supply-voltage range** (for example 3.3 V or 5 V; older series accept a wider range).
 5. **High packing density**, so it is used for VLSI chips.
 6. **Symmetric rise and fall times** and very small input current (little loading of the driving circuit).
-7. **Disadvantages:** older CMOS series are **slower** than TTL (longer propagation delay); CMOS inputs are **sensitive to static electricity** (electrostatic discharge); fabrication is complex; it handles large currents less well than TTL; and very small CMOS transistors have **leakage current**, which adds some static power.
+7. **Disadvantages:**
+   1. Older CMOS series are **slower** than TTL (longer propagation delay).
+   2. CMOS inputs are **sensitive to static electricity** (electrostatic discharge).
+   3. Fabrication is complex.
+   4. It handles large currents less well than TTL.
+   5. Very small CMOS transistors have **leakage current**, which adds some static power.
 
 ### Comparison of Logic Families
 

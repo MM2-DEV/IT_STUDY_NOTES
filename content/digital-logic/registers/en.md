@@ -134,7 +134,14 @@ Besides general-purpose registers, a processor has special registers, for exampl
 10. **Stack pointer (SP):** holds the address of the top of the stack.
 11. **Floating-point registers:** hold real (floating-point) numbers for floating-point arithmetic.
 
-**Advantages of registers:** they are the **fastest** storage, being inside the CPU, so data in registers is processed without slower trips to main memory. **Disadvantages:** their **capacity is very small** (a register holds one word, typically 8 to 64 bits), and they are **costly**, because each bit needs a flip-flop.
+**Advantages of registers:**
+
+1. They are the **fastest** storage, being inside the CPU, so data in registers is processed without slower trips to main memory.
+
+**Disadvantages:**
+
+1. Their **capacity is very small** (a register holds one word, typically 8 to 64 bits).
+2. They are **costly**, because each bit needs a flip-flop.
 
 (These registers are studied further in [Computer Architecture](/topics/computer-architecture).)
 

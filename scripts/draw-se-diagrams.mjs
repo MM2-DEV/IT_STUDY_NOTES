@@ -762,6 +762,157 @@ files["devops-lifecycle.svg"] = (() => {
   return svgDoc(700, 290, s + caption(700, 278, "The DevOps lifecycle: a continuous loop of Plan, Code, Build, Test, Release, Deploy, Operate and Monitor"), "DevOps lifecycle");
 })();
 
+// ======================= Software Engineering section: JavaScript =======================
+files["js-event-loop.svg"] = (() => {
+  let s = "";
+  const X = 420; // left edge of the runtime column
+  // call stack
+  s += rect(30, 40, 200, 300, { fill: FILL }) + text(130, 60, "Call stack", { weight: "bold", color: ACCENT });
+  s += text(130, 82, "runs one frame at a time", { size: 12, color: NOTE });
+  ["main()", "handleClick()", "console.log()"].forEach((t, i) => (s += box(50, 280 - i * 50, 160, 40, t, { fill: COLORS[i], size: 13 })));
+  // web apis
+  s += rect(X, 40, 330, 120, { fill: "#ffffff" }) + text(X + 165, 60, "Web APIs / Node.js APIs (the runtime)", { weight: "bold", color: ACCENT, size: 14 });
+  ["setTimeout", "fetch", "DOM events"].forEach((t, i) => (s += box(X + 15 + i * 105, 85, 95, 50, t, { fill: COLORS[5], size: 12 })));
+  s += arrow(230, 110, X - 2, 110);
+  s += text(325, 98, "1. start async work", { size: 12, color: NOTE, weight: "bold" });
+  // microtask queue
+  s += rect(X, 200, 330, 60, { fill: "#ffffff" }) + text(X + 12, 215, "Microtask queue (higher priority)", { anchor: "start", size: 12, weight: "bold", color: RED });
+  ["then / catch", "after await", "queueMicrotask"].forEach((t, i) => (s += box(X + 15 + i * 105, 225, 95, 28, t, { fill: COLORS[3], size: 11 })));
+  // task queue
+  s += rect(X, 290, 330, 60, { fill: "#ffffff" }) + text(X + 12, 305, "Task (macrotask) queue", { anchor: "start", size: 12, weight: "bold", color: ACCENT });
+  ["timer callback", "click handler", "I/O callback"].forEach((t, i) => (s += box(X + 15 + i * 105, 315, 95, 28, t, { fill: COLORS[4], size: 11 })));
+  s += arrow(X + 165, 160, X + 165, 198);
+  s += text(X + 175, 180, "2. promise settles", { size: 12, color: NOTE, weight: "bold", anchor: "start" });
+  s += polyArrow([[X + 330, 120], [X + 360, 120], [X + 360, 320], [X + 332, 320]]);
+  s += text(X + 368, 215, "2. timer ends /", { size: 12, color: NOTE, weight: "bold", anchor: "start" });
+  s += text(X + 368, 231, "event fires", { size: 12, color: NOTE, weight: "bold", anchor: "start" });
+  // event loop
+  s += `<ellipse cx="300" cy="430" rx="100" ry="30" fill="${COLORS[2]}" stroke="${INK}" stroke-width="2"/>` + text(300, 430, "Event loop", { weight: "bold" });
+  s += arrow(X, 245, 340, 402);
+  s += text(395, 300, "3. run ALL", { size: 12, color: RED, weight: "bold", anchor: "end" });
+  s += text(395, 316, "microtasks", { size: 12, color: RED, weight: "bold", anchor: "end" });
+  s += arrow(X, 335, 385, 412);
+  s += text(X + 5, 385, "4. then run ONE task", { size: 12, color: ACCENT, weight: "bold", anchor: "start" });
+  s += polyArrow([[200, 430], [130, 430], [130, 342]]);
+  s += text(140, 364, "5. push the callback", { size: 12, color: NOTE, weight: "bold", anchor: "start" });
+  s += text(140, 380, "when the stack is empty", { size: 12, color: NOTE, weight: "bold", anchor: "start" });
+  return svgDoc(900, 500, s + caption(900, 485, "When the call stack is empty, the event loop runs every microtask, then one task, then repeats"), "JavaScript event loop");
+})();
+
+files["js-var-let-scope.svg"] = (() => {
+  // Where var, let and const can be used: function scope vs block scope (showScope example).
+  let s = "";
+  s += rect(40, 30, 520, 300, { fill: "#ffffff", rx: 10 });
+  s += text(60, 56, "function showScope() { … }   — function scope", { size: 14, weight: "bold", color: ACCENT, anchor: "start" });
+  s += rect(80, 80, 440, 150, { fill: FILL, rx: 10, dash: "6 4" });
+  s += text(100, 104, "if (true) { … }   — block scope", { size: 14, weight: "bold", color: ACCENT, anchor: "start" });
+  s += box(100, 125, 120, 40, "var a", { fill: COLORS[2], size: 14 });
+  s += box(240, 125, 120, 40, "let b", { fill: COLORS[0], size: 14 });
+  s += box(380, 125, 120, 40, "const c", { fill: COLORS[0], size: 14 });
+  s += text(310, 200, "b and c exist only inside this block", { size: 13, color: NOTE });
+  s += box(100, 262, 190, 44, "console.log(a) → \"var\"", { fill: "#ffffff", size: 13, weight: "normal" });
+  s += box(310, 262, 210, 44, "typeof b → \"undefined\"", { fill: "#ffffff", size: 13, weight: "normal", stroke: RED });
+  s += text(195, 252, "✓ visible", { size: 12, color: ACCENT, weight: "bold" });
+  s += text(415, 252, "✗ not visible here", { size: 12, color: RED, weight: "bold" });
+  s += arrow(160, 167, 160, 236, { color: ACCENT });
+  // legend
+  s += box(600, 70, 260, 70, "var\nbelongs to the whole function", { fill: COLORS[2], size: 13 });
+  s += box(600, 160, 260, 70, "let and const\nbelong to the nearest { } block", { fill: COLORS[0], size: 13 });
+  s += text(730, 268, "Outside the block, b and c", { size: 13, color: NOTE });
+  s += text(730, 286, "are not available.", { size: 13, color: NOTE });
+  return svgDoc(900, 360, s + caption(900, 350, "var is function-scoped; let and const are block-scoped"), "Function scope and block scope");
+})();
+
+files["js-primitive-vs-reference.svg"] = (() => {
+  // Copying a primitive copies the value; copying an object copies the reference (simplified model).
+  let s = "";
+  // left: primitives
+  s += text(215, 34, "Primitive: the value is copied", { size: 15, weight: "bold", color: ACCENT });
+  s += text(215, 56, "let a = 10;  let b = a;  b = 20;", { size: 13, color: NOTE });
+  s += rect(40, 80, 350, 190, { fill: "#ffffff", rx: 8 }) + text(215, 102, "Variables", { size: 13, weight: "bold", color: NOTE });
+  s += box(80, 125, 100, 44, "a", { fill: COLORS[0], size: 15 }) + box(210, 125, 130, 44, "10", { fill: FILL, size: 15 });
+  s += box(80, 195, 100, 44, "b", { fill: COLORS[0], size: 15 }) + box(210, 195, 130, 44, "20", { fill: FILL, size: 15 });
+  s += text(215, 292, "Two separate values: changing b does not change a.", { size: 13 });
+  // right: objects
+  const R = 470;
+  s += text(R + 205, 34, "Object: the reference is copied", { size: 15, weight: "bold", color: ACCENT });
+  s += text(R + 205, 56, "const user2 = user1;  user2.name = \"Karim\";", { size: 13, color: NOTE });
+  s += rect(R, 80, 150, 190, { fill: "#ffffff", rx: 8 }) + text(R + 75, 102, "Variables", { size: 13, weight: "bold", color: NOTE });
+  s += box(R + 25, 125, 100, 44, "user1", { fill: COLORS[1], size: 15 });
+  s += box(R + 25, 195, 100, 44, "user2", { fill: COLORS[1], size: 15 });
+  s += rect(R + 220, 80, 190, 190, { fill: "#ffffff", rx: 8 }) + text(R + 315, 102, "Heap (objects)", { size: 13, weight: "bold", color: NOTE });
+  s += box(R + 240, 150, 150, 64, "{ name: \"Karim\" }", { fill: COLORS[2], size: 14 });
+  s += arrow(R + 127, 147, R + 238, 172);
+  s += arrow(R + 127, 217, R + 238, 192);
+  s += text(R + 205, 292, "One object, two references: a change is seen by both.", { size: 13 });
+  return svgDoc(900, 330, s + caption(900, 320, "Simplified model: primitives hold the value itself; object variables hold a reference to one object"), "Copying primitives vs copying objects");
+})();
+
+files["js-engine-pipeline.svg"] = (() => {
+  // How a JavaScript engine (V8, simplified) turns source code into running code.
+  let s = "";
+  const Y = 70, H = 64;
+  const steps = [
+    [20, 140, "JavaScript\nsource code", "#ffffff"],
+    [200, 120, "Parser", COLORS[0]],
+    [360, 140, "AST\n(syntax tree)", COLORS[5]],
+    [540, 150, "Interpreter\n(Ignition)", COLORS[1]],
+    [730, 150, "Bytecode\nruns", COLORS[3]],
+  ];
+  steps.forEach(([x, w, label, fill], i) => {
+    s += box(x, Y, w, H, label, { fill, size: 14 });
+    if (i < steps.length - 1) s += arrow(x + w + 2, Y + H / 2, steps[i + 1][0] - 2, Y + H / 2);
+  });
+  s += text(270, Y - 12, "checks the syntax", { size: 12, color: NOTE });
+  s += text(615, Y - 12, "makes bytecode", { size: 12, color: NOTE });
+  // optimizing path: down from the running bytecode, left to machine code, back up on de-optimization
+  s += box(730, 240, 150, H, "Optimizing compiler\n(TurboFan)", { fill: COLORS[2], size: 13 });
+  s += box(540, 240, 150, H, "Optimized\nmachine code", { fill: COLORS[4], size: 14 });
+  s += arrow(805, Y + H + 2, 805, 238);
+  s += text(813, 190, "hot (often-run)", { size: 12, color: NOTE, anchor: "start", weight: "bold" });
+  s += text(813, 206, "code", { size: 12, color: NOTE, anchor: "start", weight: "bold" });
+  s += arrow(728, 240 + H / 2, 692, 240 + H / 2);
+  s += arrow(615, 238, 615, Y + H + 2, { dash: "6 4", color: RED });
+  s += text(607, 190, "de-optimize if an", { size: 12, color: RED, anchor: "end", weight: "bold" });
+  s += text(607, 206, "assumption breaks", { size: 12, color: RED, anchor: "end", weight: "bold" });
+  s += text(20, 250, "1. Parse: read the code, find syntax errors.", { size: 13, anchor: "start" });
+  s += text(20, 275, "2. Build the AST (the code as a tree).", { size: 13, anchor: "start" });
+  s += text(20, 300, "3. Interpret: make bytecode and run it.", { size: 13, anchor: "start" });
+  s += text(20, 325, "4. Compile hot code to machine code.", { size: 13, anchor: "start" });
+  return svgDoc(900, 380, s + caption(900, 368, "A JavaScript engine (V8, simplified): parse → AST → bytecode → optimized machine code for hot code"), "How a JavaScript engine runs code");
+})();
+
+files["js-execution-context.svg"] = (() => {
+  // The call stack over time for the calculate() / multiply() example on the page.
+  let s = "";
+  const W = 132, GAP = 14, X0 = 20, TOP = 66;
+  const steps = [
+    ["1. Parse", ["Code is read and", "syntax-checked.", "Nothing runs yet."], []],
+    ["2. Global context", ["Creation: x = undefined,", "multiply, calculate stored.", "Execution: x = 10"], ["Global"]],
+    ["3. calculate()", ["calculate() is called:", "its context is pushed."], ["Global", "calculate()"]],
+    ["4. multiply(5, 3)", ["multiply() is called:", "a = 5, b = 3,", "result = 15"], ["Global", "calculate()", "multiply()"]],
+    ["5. return 15", ["multiply() is popped;", "output = 15 is printed."], ["Global", "calculate()"]],
+    ["6. calculate ends", ["calculate() is popped;", "the global code ends."], ["Global"]],
+  ];
+  steps.forEach(([title, lines, stack], i) => {
+    const x = X0 + i * (W + GAP);
+    s += rect(x, TOP, W, 96, { fill: i === 0 ? "#ffffff" : FILL, rx: 6 });
+    s += text(x + W / 2, TOP + 22, title, { size: 13, weight: "bold" });
+    lines.forEach((t, j) => (s += text(x + W / 2, TOP + 45 + j * 17, t, { size: 11, color: NOTE })));
+    if (i < steps.length - 1) s += arrow(x + W + 1, TOP + 48, x + W + GAP - 1, TOP + 48);
+    const sy = 200, sh = 150;
+    s += line(x + 12, sy, x + 12, sy + sh, { color: NOTE }) + line(x + W - 12, sy, x + W - 12, sy + sh, { color: NOTE });
+    s += line(x + 12, sy + sh, x + W - 12, sy + sh, { color: NOTE });
+    stack.forEach((t, j) => (s += box(x + 18, sy + sh - 40 - j * 42, W - 36, 34, t, { fill: COLORS[j], size: 12 })));
+    if (stack.length === 0) s += text(x + W / 2, sy + sh - 18, "(empty)", { size: 12, color: NOTE });
+  });
+  s += text(450, 30, "What happens, and the call stack at each moment", { size: 15, weight: "bold", color: ACCENT });
+  s += text(X0, 190, "Call stack (top = running context):", { size: 12, weight: "bold", color: NOTE, anchor: "start" });
+  s += arrow(X0, 378, 880, 378, { color: ACCENT });
+  s += text(880, 396, "time", { size: 12, color: ACCENT, anchor: "end", weight: "bold" });
+  return svgDoc(900, 430, s + caption(900, 418, "Each function call pushes a new execution context; each return pops it (last in, first out)"), "The call stack over time for calculate() and multiply()");
+})();
+
 mkdirSync(OUT, { recursive: true });
 for (const [name, svg] of Object.entries(files)) writeFileSync(path.join(OUT, name), svg);
 console.log(`Wrote ${Object.keys(files).length} diagrams to ${path.relative(process.cwd(), OUT)}`);

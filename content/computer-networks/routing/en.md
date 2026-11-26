@@ -168,7 +168,17 @@ RIP (Routing Information Protocol) is an **intra-AS (interior) routing protocol 
 | RIPv2 | 1993 | Multicast (224.0.0.9) | Classless (subnet mask; supports VLSM, authentication) |
 | RIPng | 1997 | Multicast (FF02::9) | IPv6 |
 
-**Advantages:** simple to configure and understand; supported by all routers. **Disadvantages:** slow convergence, count to infinity, a 15-hop limit, and much traffic from periodic full-table updates.
+**Advantages:**
+
+1. Simple to configure and understand.
+2. Supported by all routers.
+
+**Disadvantages:**
+
+1. Slow convergence.
+2. Count to infinity.
+3. A 15-hop limit.
+4. Much traffic from periodic full-table updates.
 
 ### OSPF
 

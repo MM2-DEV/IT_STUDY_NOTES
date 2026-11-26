@@ -20,6 +20,9 @@ export type Library = {
   bengali: boolean;
   /** Sections a topic's notes may contain besides its subtopics. */
   extraSections: string[];
+  /** Whether the topic page shows the notes' description under the title (it is always used
+   *  for search engines); without it, the summary card shows only the update date. */
+  showDescription: boolean;
   /** Introduction on the section's index page. */
   intro: string;
   /** Text for search engines. */
@@ -36,6 +39,7 @@ export const libraries: Record<LibraryId, Library> = {
     examTags: true,
     bengali: true,
     extraSections: ["references"],
+    showDescription: true,
     intro: "Choose a category, or use the sidebar to jump straight to a topic or subtopic.",
     description: "All study note categories and topics, organized by subject.",
   },
@@ -47,7 +51,8 @@ export const libraries: Record<LibraryId, Library> = {
     sourceFile: "SOFTWARE_ENGINEERING.md",
     examTags: false,
     bengali: false,
-    extraSections: ["practice", "references"],
+    extraSections: ["interview-questions", "practice", "references"],
+    showDescription: false,
     intro:
       "Hands-on, interview-focused notes on professional software development, from HTML to cloud deployment and agentic development with AI. Every topic has working code, common mistakes, interview questions and a practice task.",
     description:

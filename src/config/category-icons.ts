@@ -1,10 +1,10 @@
 import {
   Atom,
+  Triangle,
   Binary,
   Blocks,
   Bot,
   Braces,
-  Briefcase,
   Cloud,
   Code,
   FileType,
@@ -18,7 +18,6 @@ import {
   Plug,
   Server,
   SquareTerminal,
-  Users,
   Waypoints,
   Zap,
   BookOpen,
@@ -75,6 +74,7 @@ const categoryIcons: Record<string, LucideIcon> = {
   "developer-tools-and-git": GitBranch,
   typescript: FileType,
   react: Atom,
+  nextjs: Triangle,
   "backend-fundamentals": Server,
   python: Code,
   django: Layers,
@@ -91,8 +91,6 @@ const categoryIcons: Record<string, LucideIcon> = {
   "linux-and-servers": SquareTerminal,
   "devops-and-cloud": Cloud,
   "ai-assisted-development": Bot,
-  "professional-practices": Users,
-  "projects-and-interviews": Briefcase,
 };
 
 export function categoryIcon(slug: string): LucideIcon {

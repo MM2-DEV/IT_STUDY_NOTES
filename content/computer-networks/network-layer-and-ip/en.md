@@ -1,6 +1,6 @@
 ---
-description: Network layer and IP - forwarding and routing, datagram networks, the inside of a router and longest prefix matching, IPv4 datagram format and fragmentation, IPv4 addresses (classful, classless, private, special), DHCP and NAT, subnetting and VLSM with worked examples, ARP and ICMP, and IPv6 with its header, addresses and transition.
-updated: 2026-11-06
+description: Network layer and IP - forwarding and routing, datagram networks, the inside of a router and longest prefix matching, IPv4 datagram format and fragmentation, IPv4 addresses (classful, classless, private, special), DHCP and NAT, subnetting and VLSM with worked examples, ARP and ICMP, and IPv6 with its header, addresses and transition, and NAT and PAT (types, address terms, translation tables) and quality of service (parameters, techniques, IntServ and DiffServ).
+updated: 2026-11-08
 ---
 
 ## Datagram Networks {#datagram-networks}
@@ -227,6 +227,8 @@ The NAT router keeps a **NAT translation table**. In the common form, **PAT (por
 
 NAT saves public IPv4 addresses and hides internal addresses, but it breaks the end-to-end principle (outside hosts cannot easily start connections to inside hosts).
 
+NAT, its types and PAT are explained in full in [NAT and PAT](#nat-and-pat).
+
 ## IP Subnetting {#ip-subnetting}
 
 ### Definition of Subnetting
@@ -438,11 +440,182 @@ Because the whole Internet cannot change at once, three methods are used:
 2. **Tunneling** — an IPv6 datagram is carried as the **payload of an IPv4 datagram** across an IPv4-only part of the network.
 3. **Header translation** — a translator (such as NAT64) converts IPv6 headers to IPv4 and back, when one side supports only IPv4.
 
+## NAT and PAT {#nat-and-pat}
+
+### Definition of NAT
+
+**NAT (Network Address Translation)** is a technique used by routers and firewalls to translate the private IP addresses of hosts inside a network into public IP addresses when packets go to the Internet, and to translate them back when the replies return.
+
+### Why NAT Is Needed
+
+1. **IPv4 addresses are too few.** An IPv4 address has 32 bits, so there are only 2³² ≈ 4.3 billion addresses — far fewer than the devices connected to the Internet.
+2. **Private addresses can be reused.** RFC 1918 reserves three private ranges that any organisation may use inside its own network: **10.0.0.0/8** (16,777,216 addresses), **172.16.0.0/12** (1,048,576 addresses) and **192.168.0.0/16** (65,536 addresses). These addresses are not routed on the Internet, so NAT must translate them.
+3. **Many hosts can share one public address**, so an organisation needs only one or a few public addresses.
+4. **Internal addresses are hidden** from the outside world. (This gives some privacy, but NAT is not a replacement for a firewall.)
+5. **Changing the ISP is easy**, because only the public address changes; the internal addresses stay the same.
+
+### How NAT Works
+
+1. A host inside the network sends a packet whose **source address is its private IP address**.
+2. The NAT router replaces the source address with its **public IP address** (and, in PAT, also replaces the source port), and records the change in its **NAT translation table**.
+3. The server on the Internet replies to the **public address**.
+4. The router looks up its translation table, changes the destination back to the **private address** (and port), and forwards the packet to the inside host.
+
+**Example:** an employee's computer 192.168.1.5 sends a request to the server 8.8.8.8. The router's public address is 203.0.113.10.
+
+1. Before NAT, the packet's source address is **192.168.1.5**.
+2. After NAT, the packet's source address is **203.0.113.10**.
+3. The reply comes to the destination **203.0.113.10**, and the router changes it back to **192.168.1.5**.
+
+A shorter introduction is given in [IP Addresses](#ip-addresses).
+
+### NAT Address Terms
+
+| Term | Meaning | Example |
+| --- | --- | --- |
+| Inside local | The inside local address is the address given to a host inside the network, usually a private address. | 192.168.1.10 |
+| Inside global | The inside global address is the public address that represents the inside host on the Internet. | 203.0.113.5 |
+| Outside local | The outside local address is the address of an outside host as it appears to the inside network. | 198.51.100.20 |
+| Outside global | The outside global address is the real public address of the outside host. | 198.51.100.20 |
+
+**Simple rule:** "inside" or "outside" tells **where the host is**; "local" or "global" tells **from which side the address is seen**. When only the source is translated, the outside local and outside global addresses are the same.
+
+### Types of NAT
+
+There are three types of NAT:
+
+1. **Static NAT:** one private address is **permanently** mapped to one public address (one-to-one). It is used for servers that must be reachable from the Internet, such as a web or mail server. Its drawback is that every such host needs its own public address. *Example:* 192.168.1.100 is always translated to 203.0.113.10.
+2. **Dynamic NAT:** private addresses are mapped, when needed, to addresses taken from a **pool** of public addresses, one-to-one while the connection lasts. If the pool is used up, other hosts cannot reach the Internet until an address is freed. *Example:* with a pool of 3 public addresses (203.0.113.10–203.0.113.12) and 5 inside hosts, at most 3 hosts can use the Internet at the same time.
+3. **PAT (Port Address Translation), also called NAT overload or NAPT:** many private addresses share **one public address**, and the router tells their connections apart by **port numbers** (many-to-one). It is the most common type, used in almost every home and office router.
+
+### PAT (Port Address Translation)
+
+**PAT (Port Address Translation)** is a form of NAT in which many private hosts share one public IP address, and the router translates both the IP address and the port number, giving each connection a different public port.
+
+**Example:** three hosts visit the web server 198.51.100.20 on port 80, and the router's only public address is 203.0.113.5.
+
+| Inside local (private IP:port) | Inside global (public IP:port) | Outside global (server) |
+| --- | --- | --- |
+| 192.168.1.10:1024 | 203.0.113.5:8001 | 198.51.100.20:80 |
+| 192.168.1.11:1025 | 203.0.113.5:8002 | 198.51.100.20:80 |
+| 192.168.1.12:1026 | 203.0.113.5:8003 | 198.51.100.20:80 |
+
+When the server's reply arrives for **203.0.113.5:8002**, the router finds that entry in the table and delivers the reply to **192.168.1.11:1025**. Because the public ports can range from 1024 to 65535, one public address can carry about **64,512** connections at the same time for each transport protocol.
+
+![Three private hosts share the router's public address 203.0.113.5; the PAT table maps each private address and port to a different public port](/diagrams/computer-networks/pat-translation.svg)
+
+### Advantages of NAT
+
+1. NAT **saves public IPv4 addresses**, because many hosts can share one address.
+2. NAT **hides the internal addresses** of the network from the outside.
+3. NAT lets an organisation **change its ISP** without renumbering its internal hosts.
+4. NAT lets the same private addresses be used in every organisation.
+
+### Disadvantages of NAT
+
+1. NAT **breaks end-to-end connectivity**: hosts outside cannot easily start a connection to a host inside.
+2. Some applications, such as VoIP, online games, peer-to-peer programs and IPsec VPNs, have **problems** with NAT and need special techniques (NAT traversal).
+3. Translating every packet adds **processing delay** at the router.
+4. NAT makes **troubleshooting and tracing** harder, because addresses change on the way.
+5. Two internal servers **cannot use the same public port** on the same public address.
+
+### Differences Between NAT and PAT
+
+| Basis | NAT (static or dynamic) | PAT (NAT overload) |
+| --- | --- | --- |
+| What is translated | NAT translates only the IP address. | PAT translates the IP address and the port number. |
+| Mapping | NAT maps one private address to one public address. | PAT maps many private addresses to one public address. |
+| Public addresses needed | NAT needs one public address for each host that is online at the same time. | PAT needs only one (or a few) public addresses for all hosts. |
+| Translation table | A NAT table stores private IP ↔ public IP. | A PAT table stores private IP:port ↔ public IP:port. |
+| Saving of addresses | NAT saves few public addresses. | PAT saves many public addresses. |
+| Access from outside | Static NAT lets outside hosts reach an inside server. | PAT allows outside access only for connections started inside, or with port forwarding. |
+| Relationship | NAT is the general technique. | PAT is one form of NAT. |
+| Typical use | NAT is used for servers that need a fixed public address. | PAT is used to share an Internet connection in homes and offices. |
+
+## Quality of Service (QoS) {#quality-of-service-qos}
+
+### Definition of QoS
+
+**Quality of Service (QoS)** is a set of techniques that manage network traffic so that important or time-sensitive applications get the bandwidth, delay, jitter and loss they need, by giving their packets priority over less important traffic.
+
+The Internet normally gives a **best-effort** service: every packet is treated the same, and there is no guarantee of delay or delivery. This is acceptable for e-mail and file transfer, but a voice call or a video conference becomes unusable when its packets are delayed or arrive unevenly. QoS lets the network treat such traffic specially.
+
+### QoS Parameters
+
+1. **Bandwidth:** the data rate an application needs.
+2. **Delay (latency):** the time a packet takes to reach the destination.
+3. **Jitter:** the variation in the delay of successive packets.
+4. **Packet loss:** the fraction of packets that never arrive.
+5. **Reliability:** how free the delivery is from errors and loss.
+
+Different applications need different parameters: **voice and video** need low delay and low jitter but can tolerate a little loss, while **file transfer and e-mail** need reliable delivery but are not sensitive to delay.
+
+**Example (jitter):** the delays of five successive packets are 100, 120, 90, 110 and 130 ms. The differences between successive delays are 20, 30, 20 and 20 ms, so the average jitter is (20 + 30 + 20 + 20) ÷ 4 = **22.5 ms**, and the average delay is 550 ÷ 5 = **110 ms**.
+
+### Why QoS Is Needed
+
+1. Real-time applications, such as voice over IP, video conferencing, live streaming and online games, need **low delay and jitter**.
+2. QoS stops one large flow (for example, a big download) from **taking all the bandwidth**.
+3. QoS **reduces packet loss** for important traffic during congestion.
+4. QoS helps a provider meet the targets promised in a **service-level agreement (SLA)**.
+
+### QoS Techniques
+
+1. **Classification and marking:** traffic is identified (by port, protocol, IP address or application) and **marked** with its class. At Layer 3 the mark is the **DSCP (Differentiated Services Code Point)**, the first 6 bits of the DS field in the IP header (which replaced the old Type of Service field), giving 2⁶ = 64 values. At Layer 2 the mark is the 3-bit **PCP** (IEEE 802.1p priority) in the 802.1Q VLAN tag, giving 8 levels.
+2. **Queuing and scheduling:** packets wait in separate queues and are sent by **priority queuing**, **round robin** or **weighted fair queuing** (see [Inside a Router](#inside-a-router)).
+3. **Traffic shaping:** extra packets are **stored and sent later** at a steady rate, so the traffic leaving an interface is smooth. The **leaky bucket** and **token bucket** algorithms, explained in [Principles of Congestion Control](/topics/computer-networks/transport-layer#principles-of-congestion-control), are used for shaping.
+4. **Traffic policing:** packets above the agreed rate are **dropped or re-marked** immediately, without being stored.
+5. **Resource reservation:** bandwidth and buffers are reserved for a flow before it starts (with RSVP).
+6. **Admission control:** a new flow is accepted only if the network has enough resources for it without harming existing flows.
+7. **Congestion avoidance:** some packets are dropped early, before the queue is full (RED, WRED), so that senders slow down in time.
+
+**Example (token bucket burst):** a token bucket holds **C = 16 Mbit**, tokens arrive at **r = 2 Mbps**, and the line can send at **M = 10 Mbps**. Starting with a full bucket, the host can send at the full line rate for
+
+> **S = C ÷ (M − r) = 16 ÷ (10 − 2) = 2 seconds**
+
+and sends M × S = 10 × 2 = **20 Mbit** in that burst (which equals C + r × S = 16 + 4).
+
+**Example (leaky bucket):** a host sends at 12 Mbps for 2 s (24 Mbit), and the leaky bucket sends out at 3 Mbps. The output lasts 24 ÷ 3 = **8 s**, and the bucket must hold at least 24 − 3 × 2 = **18 Mbit** to avoid losing data.
+
+### Differences Between Traffic Shaping and Traffic Policing
+
+| Basis | Traffic shaping | Traffic policing |
+| --- | --- | --- |
+| Excess packets | Traffic shaping stores the excess packets in a buffer and sends them later. | Traffic policing drops or re-marks the excess packets. |
+| Delay | Traffic shaping adds delay. | Traffic policing adds no delay. |
+| Packet loss | Traffic shaping reduces packet loss. | Traffic policing can cause packet loss. |
+| Output | Traffic shaping gives a smooth output rate. | Traffic policing gives a bursty output. |
+| Direction | Traffic shaping is applied to outgoing traffic. | Traffic policing can be applied to incoming or outgoing traffic. |
+
+### QoS Models
+
+There are three QoS models:
+
+1. **Best effort:** the default Internet service; all packets are treated the same and **nothing is guaranteed**.
+2. **Integrated Services (IntServ):** QoS is given **per flow**. Before sending, the application reserves resources along the whole path with the **RSVP (Resource Reservation Protocol)**: the sender sends **PATH** messages that record the route, and the receiver sends **RESV** messages back to reserve the resources. Every router keeps the state of every flow, so the guarantee is strict, but the model does not scale to large networks.
+3. **Differentiated Services (DiffServ):** QoS is given **per class**. Edge routers mark each packet with a **DSCP** value, and every router then treats the packet according to its class, called the **per-hop behaviour (PHB)**: **Expedited Forwarding (EF, DSCP 46)** for low-delay, low-jitter traffic such as voice, **Assured Forwarding (AF1–AF4)** for traffic with different drop priorities, and **Default (best effort, DSCP 0)**. No per-flow reservation is needed, so DiffServ scales well and is widely used.
+
+### Differences Between IntServ and DiffServ
+
+| Basis | IntServ | DiffServ |
+| --- | --- | --- |
+| Granularity | IntServ gives QoS to each individual flow. | DiffServ gives QoS to classes of traffic. |
+| Router state | In IntServ, every router keeps information about every flow. | In DiffServ, routers keep information only about the classes. |
+| Signalling | IntServ reserves resources end to end with RSVP. | DiffServ uses no reservation; packets are only marked with a DSCP. |
+| Guarantee | IntServ gives strict (absolute) guarantees. | DiffServ gives relative priority, not strict guarantees. |
+| Scalability | IntServ does not scale well to large networks. | DiffServ scales well to large networks. |
+| Complexity | IntServ is more complex. | DiffServ is simpler. |
+| Best suited to | IntServ suits small, controlled networks. | DiffServ suits large enterprise and backbone networks. |
+
 ## References {#references}
 
 **TutorialsPoint**
 
 - [Network Layer Introduction](https://www.tutorialspoint.com/data_communication_computer_network/network_layer_introduction.htm), [Network Addressing](https://www.tutorialspoint.com/data_communication_computer_network/network_addressing.htm), [Design Issues for the Network Layers](https://www.tutorialspoint.com/data_communication_computer_network/design_issues_for_the_network_layers.htm), [Network Layer Protocols](https://www.tutorialspoint.com/data_communication_computer_network/network_layer_protocols.htm) and [Address Resolution Protocol](https://www.tutorialspoint.com/data_communication_computer_network/address_resolution_protocol.htm) — accessed 2026-11-06 (functions of the network layer; unicast, multicast, broadcast and anycast; ARP broadcast and cache; RARP; ICMP echo; IPv4 classes; IPv6 auto-configuration). Issues: it describes class D as providing "flat IP addressing" (class D is for multicast), and states that a MAC address "never changes" (it can be changed in software).
+- [Types of Network Address Translation (NAT)](https://www.tutorialspoint.com/data_communication_computer_network/types_of_nat.htm) — accessed 2026-11-08
+- [Port Address Translation or PAT mapping to Private IPs](https://www.tutorialspoint.com/article/port-address-translation-or-pat-mapping-to-private-ips) — accessed 2026-11-08
+- [Mastering Quality of Service (QoS)](https://www.tutorialspoint.com/article/mastering-quality-of-service-qos-the-ultimate-guide-to-delivering-top-notch-service) and [General techniques to improve the quality of service](https://www.tutorialspoint.com/what-are-the-general-techniques-to-improve-the-quality-of-service) — accessed 2026-11-08
+- [Difference between Traffic Policing and Traffic Shaping](https://www.tutorialspoint.com/article/difference-between-traffic-policing-and-traffic-shaping) — accessed 2026-11-08
 
 **GeeksforGeeks**
 
@@ -450,11 +623,18 @@ Because the whole Internet cannot change at once, three methods are used:
 - [Introduction of Classful IP Addressing](https://www.geeksforgeeks.org/computer-networks/ip-addressing-introduction-and-classful-addressing/), [Classless Addressing](https://www.geeksforgeeks.org/ip-addressing-classless-addressing/), [Classful vs Classless Addressing](https://www.geeksforgeeks.org/computer-networks/classful-vs-classless-addressing/), [CIDR](https://www.geeksforgeeks.org/computer-networks/classless-inter-domain-routing-cidr/), [Introduction to Subnetting](https://www.geeksforgeeks.org/computer-networks/introduction-to-subnetting/) and [VLSM](https://www.geeksforgeeks.org/introduction-of-variable-length-subnet-mask-vlsm/) — accessed 2026-11-06 (classes and their ranges, masks and host counts; block rules of CIDR; subnet mask; dividing 193.1.2.0/24; VLSM allocation from the largest requirement). It gives the class A range as 0.0.0.0–127.255.255.255; the networks 0 and 127 are reserved, so usable class A networks are 1–126.
 - [Router in Computer Networks](https://www.geeksforgeeks.org/computer-networks/introduction-of-a-router/) — accessed 2026-11-06 (input port, switching fabric via memory, bus and interconnection network, output port, routing processor). It says EGP shares routing data "between internet hosts"; exterior gateway protocols exchange routes between autonomous systems.
 - [How ARP Works](https://www.geeksforgeeks.org/computer-networks/how-address-resolution-protocol-arp-works/), [ICMP](https://www.geeksforgeeks.org/computer-networks/internet-control-message-protocol-icmp/), [IPv6](https://www.geeksforgeeks.org/computer-networks/internet-protocol-version-6-ipv6/), [What is IPv6](https://www.geeksforgeeks.org/computer-networks/what-is-ipv6/) and [Differences between IPv4 and IPv6](https://www.geeksforgeeks.org/computer-networks/differences-between-ipv4-and-ipv6/) — accessed 2026-11-06 (ARP cache, broadcast request, unicast reply; ICMP types 0, 3, 5, 8, 11, 12; IPv6 notation, address types and comparison). Its ARP example asks "Who owns IP address 192.168.1.100?" while the replying host has 192.168.1.3; the request should name 192.168.1.3.
+- [Network Address Translation (NAT)](https://www.geeksforgeeks.org/computer-networks/network-address-translation-nat/) and [Types of NAT](https://www.geeksforgeeks.org/computer-networks/types-of-network-address-translation-nat/) — accessed 2026-11-08
+- [Configuring NAT For IP Address Conservation in Cisco](https://www.geeksforgeeks.org/computer-networks/configuring-nat-for-ip-address-conservation-in-cisco/) — accessed 2026-11-08
+- [Difference Between NAT and PAT](https://www.geeksforgeeks.org/difference-between-network-address-translation-nat-and-port-address-translation-pat/) — accessed 2026-11-08
+- [Quality of Service and Multimedia](https://www.geeksforgeeks.org/computer-networks/computer-network-quality-of-service-and-multimedia/) — accessed 2026-11-08 (QoS parameters, IntServ vs DiffServ)
+- [Differentiated Services (DiffServ)](https://www.geeksforgeeks.org/differentiated-services-diffserv-and-traffic-classification/) and [QoS Optimization Techniques](https://www.geeksforgeeks.org/computer-networks/techniques-for-achieving-good-quality-of-serviceqos/) — accessed 2026-11-08
+- [Difference between Traffic Policing and Traffic Shaping](https://www.geeksforgeeks.org/computer-networks/difference-between-traffic-policing-and-traffic-shaping/) — accessed 2026-11-08
 
 **TpointTech**
 
 - [Network Layer](https://www.tpointtech.com/network-layer), [Network Layer Protocols](https://www.tpointtech.com/network-layer-protocols), [Router](https://www.tpointtech.com/router) and [Virtual Circuits vs Datagram Networks](https://www.tpointtech.com/virtual-circuits-vs-datagram-networks) — accessed 2026-11-06 (forwarding and routing, datagram and virtual-circuit networks, router functions)
 - [IP Address](https://www.tpointtech.com/ip-address), [IPv4 Header](https://www.tpointtech.com/ipv4-header-in-computer-networks), [Subnetting in Computer Networks](https://www.tpointtech.com/subnetting-in-computer-networks), [Subnet Mask](https://www.tpointtech.com/subnet-mask), [Classful vs Classless Addressing](https://www.tpointtech.com/classful-vs-classless-addressing), [Private IP Address](https://www.tpointtech.com/private-ip-address), [Address Resolution Protocol](https://www.tpointtech.com/address-resolution-protocol), [ICMP Protocol](https://www.tpointtech.com/icmp-protocol) and [IPv4 vs IPv6](https://www.tpointtech.com/ipv4-vs-ipv6) — accessed 2026-11-06 (dotted-decimal notation, private ranges, subnet masks, ICMP messages, IPv4 and IPv6 comparison)
+- [Difference Between NAT and PAT](https://www.tpointtech.com/network-address-translation-vs-port-address-translation) — accessed 2026-11-08
 
 **Programiz**
 
@@ -462,5 +642,18 @@ Because the whole Internet cannot change at once, three methods are used:
 
 **Additional sources** (used for the inside of a router — fabrics, HOL blocking and scheduling — the fragmentation table, NAT and DHCP details, route aggregation, the private and special address ranges and IPv6 transition, which the reference websites cover only partly)
 
+- [Use Local and Global NAT Terms](https://www.cisco.com/c/en/us/support/docs/ip/network-address-translation-nat/4606-8.html) — Cisco (inside/outside, local/global addresses) — accessed 2026-11-08
+- [RFC 3022: Traditional IP Network Address Translator](https://www.rfc-editor.org/rfc/rfc3022) — basic NAT and NAPT — accessed 2026-11-08
+- [RFC 2474: Definition of the Differentiated Services Field](https://www.rfc-editor.org/rfc/rfc2474) and [RFC 3246: An Expedited Forwarding PHB](https://www.rfc-editor.org/rfc/rfc3246) — the 6-bit DSCP and EF (DSCP 46) — accessed 2026-11-08
 - James F. Kurose and Keith W. Ross, *Computer Networking: A Top-Down Approach*, 8th edition, Pearson, chapter 4 (sections 4.1–4.3).
 - IETF RFC 1918 (private address allocation) and RFC 4291 (IPv6 addressing architecture). All addresses, ranges, block sizes and fragment offsets above were checked with Python's ipaddress module.
+
+Issues found on the reference websites (NAT, PAT and QoS) and how they were resolved:
+
+1. GeeksforGeeks and TpointTech call NAT a "superset" of PAT and PAT a "dynamic NAT" while also listing static PAT; RFC 3022 describes PAT (NAPT) as one form of traditional NAT, which is how it is presented here.
+2. TutorialsPoint's static-NAT example uses a multicast address (225.20.120.11) as a public address; documentation addresses (RFC 5737) are used in the examples instead.
+3. Several reference pages present NAT as a security feature; it hides internal addresses but is not a replacement for a firewall.
+4. The inside local, inside global, outside local and outside global terms are fully defined only in Cisco's documentation, which was used.
+5. GeeksforGeeks' DiffServ page says each packet receives one of 64 per-hop behaviours; 64 is the number of DSCP values (6 bits), not the number of standard behaviours (RFC 2474).
+6. GeeksforGeeks' shaping-vs-policing table contradicts its own text on whether shaping queues packets; shaping buffers excess packets, and policing drops or re-marks them.
+7. TpointTech has no page on QoS, and TutorialsPoint has no page on IntServ and DiffServ; GeeksforGeeks is the only reference website that covers the QoS models.

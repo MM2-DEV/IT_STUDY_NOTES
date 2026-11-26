@@ -27,6 +27,36 @@ After the subtopics, each topic ends with:
 
 **Sources.** Prefer the official documentation of each technology (for example MDN Web Docs, web.dev, react.dev, the Next.js, TypeScript, Python, Django, Django REST Framework, FastAPI, Node.js, NestJS, Go, PostgreSQL, Git, Docker, Kubernetes and GitHub documentation, the OWASP project and the AI providers' documentation). Use the reference websites in `REFERENCES.md` (GeeksforGeeks, TutorialsPoint, TpointTech, Programiz) to check interview-oriented coverage. Version-specific facts (commands, APIs, defaults) must be checked against the current official documentation, and the version used must be stated.
 
+## Interview-Preparation Format (JavaScript, TypeScript, React and Next.js)
+
+From 2026-11-23 the categories **4. JavaScript**, **5. TypeScript**, **6. React** and **7. Next.js** are written as a complete **interview-preparation** section. They replace the format above for these four categories.
+
+- **Question banks.** The questions come from the question bank of each technology: `references/software_engineering/javascript.md`, `typescript.md`, `react.md` and `nextjs.md`. The banks are compiled from the owner's list (`references/software_engineering/content.md`), the owner's notes (`Su_ToolKIT.pdf`) and the interview websites listed in `content.md`.
+- **Which questions (owner's rule):** include only **conceptual questions and the questions that are important in interviews**, each with a complete answer. Always keep the owner's own `content.md` questions. Leave out low-priority trivia, legacy or obsolete APIs, opinion questions and questions that belong to another technology (link to that technology's page instead).
+- **Pages.** One page (topic) per group of related questions. Each `##` subtopic is a cluster of closely related questions; each question is a `###` heading written as the question itself.
+- **JavaScript layout (owner's request, 2026-11-24).** JavaScript has no group level: every topic sits directly under the category, with no subtopics in the sidebar. A topic page has `layout: concepts` in its frontmatter and contains:
+  1. **Concept notes:** one `### Concept {#id}` heading per concept (a larger concept may use numbered `#### 1. Part` sub-headings, each with a definition, numbered points, a small example with real output and a step-by-step flow, ending with key points — the model is "How JavaScript Works" on `what-javascript-is-and-how-it-runs`) (written as a concept, not a question), its short definition as the first bold paragraph (boxed automatically), the explanation and one example with its real output. Each concept is shown as its own card. No "how the code was run" introduction.
+  2. **`## Interview Questions {#interview-questions}`:** the topic's interview questions, each a `#### Question?` heading with its short answer and a link to the concept above; each question is a collapsible card, closed initially.
+  3. **`## References {#references}`.** No Practice section.
+- **Concept explanations teach (owner's rule, 2026-11-24; replaces the earlier 15–25-line limit for concept notes):** the Software Engineering section is a separate learning track, not the government-exam notes, so the concept part of each topic is written like a teacher explains it:
+  1. First name the concepts the topic covers (a short numbered list), then explain them one by one.
+  2. For each concept: what it is (one-sentence definition), why it exists or what problem it solves, and how it works as numbered steps — explain every term before using it.
+  3. One small example per idea with its real output, followed by a numbered step-by-step flow of what happens.
+  4. A diagram whenever a picture explains it better (pipelines, stacks, flows, memory).
+  5. A "How everything works together" example when the parts combine, and an "Important points to remember" list at the end.
+  6. Plain, simple sentences; cover only the topic's main concepts, without side topics.
+  The model page is "How JavaScript Works" on `javascript/what-javascript-is-and-how-it-runs`.
+- **Code is formatted like a code editor (owner's rule, 2026-11-24):** one statement per line; never several statements on one line; function bodies, callbacks and object literals with more than one property go on their own indented lines (`setTimeout(() => {` … `}, 0);`, not `setTimeout(() => console.log(…), 0);`); blank lines separate the steps of an example.
+- **Interview answers stay short (owner's rule, 2026-11-23): in the `## Interview Questions` section, each answer is the main point only:**
+  1. **Short answer:** one or two sentences to say first in the interview, shown in the answer box (the first bold paragraph after the `###` question).
+  2. **Key points:** three to five numbered points that explain how it works and why.
+  3. **One example:** a small snippet with its **real output** (every snippet is run before publishing: JavaScript with Node.js, TypeScript with `tsc --strict`, React in a browser, Next.js in a test project). State the version when behaviour is version-specific.
+  4. **Interview tip or pitfall** in one line, when useful.
+  A "difference between" question gets one comparison table of three to five rows.
+- **No third-party packages in examples (owner's rule, 2026-11-24):** code examples use only React, Next.js and plain JavaScript/TypeScript. Questions about libraries that are in the owner's list (Redux Toolkit, RTK Query, Zustand, React Hook Form, Zod, Axios) are answered conceptually, without library code.
+- **Question kinds.** Concept questions, comparison questions (with a comparison table), output-based questions (the snippet, the output, and why), coding challenges (a working solution, its complexity and its tests) and scenario questions (the approach as steps, the trade-offs, and code).
+- Each page ends with `## Practice {#practice}` (at most three short tasks) and `## References {#references}` (official documentation first: MDN Web Docs, the ECMAScript specification, the TypeScript Handbook, react.dev and nextjs.org).
+
 ## Topic Status
 
 | Status         | Meaning                                  |
@@ -41,29 +71,28 @@ Some subjects are needed in several places. Write the full explanation once, in 
 
 | Subject                          | Main home                                  | Other places (link to the main home)                    |
 | -------------------------------- | ------------------------------------------ | ------------------------------------------------------- |
-| HTTP methods and status codes    | 1.2 HTTP and HTTPS                         | 14.1 REST API Design (API-design angle only)            |
-| Cookies and sessions             | 1.2 HTTP and HTTPS                         | 19.2 Authentication Security (security attributes)      |
-| CORS and same-origin policy      | 19.4 Browser and Transport Security        | 4.6 Browser and Web APIs; 14.3 API Integration          |
-| Command line basics              | 1.3 Command Line Basics                    | 21.1 Linux for Developers (server administration angle) |
-| DNS and domains                  | 1.1 How the Web Works                      | 21.3 Web Servers, Reverse Proxies and Domains           |
-| API versioning and documentation | 14.1 REST API Design                       | 8.1 Backend Architecture                                |
-| Backups and restore              | 15.4 Database Technologies and ORMs        | 22.4 Deployment                                         |
-| N+1 query problem                | 15.3 Indexes, Transactions and Performance | 10.2 Django Models and ORM; 20.2 Backend Performance    |
-| Testing tools per language       | 18.2 Frontend Testing; 18.3 Backend Testing | Each language and framework topic (link only)          |
-| Caching                          | 15.5 NoSQL and Caching                     | 17.1 System Design Fundamentals; 20.2 Backend Performance |
+| HTTP methods and status codes    | 1.2 HTTP and HTTPS                         | 16.1 REST API Design (API-design angle only)            |
+| Cookies and sessions             | 1.2 HTTP and HTTPS                         | 20.2 Authentication Security (security attributes)      |
+| CORS and same-origin policy      | 20.4 Browser and Transport Security        | 4.6 Browser and Web APIs; 16.3 API Integration          |
+| Command line basics              | 1.3 Command Line Basics                    | 22.1 Linux for Developers (server administration angle) |
+| DNS and domains                  | 1.1 How the Web Works                      | 22.3 Web Servers, Reverse Proxies and Domains           |
+| API versioning and documentation | 16.1 REST API Design                       | 8.1 Backend Architecture                                |
+| Backups and restore              | 14.4 Database Technologies and ORMs        | 23.4 Deployment                                         |
+| N+1 query problem                | 14.3 Indexes, Transactions and Performance | 10.2 Django Models and ORM; 21.2 Backend Performance    |
+| Testing tools per language       | 19.2 Frontend Testing; 19.3 Backend Testing | Each language and framework topic (link only)          |
+| Caching                          | 14.5 NoSQL and Caching                     | 18.1 System Design Fundamentals; 21.2 Backend Performance |
 
 ## Suggested Learning Order
 
-1. Web fundamentals → HTML → CSS → JavaScript
-2. Git and developer tools → TypeScript
-3. React → frontend architecture → Next.js
-4. Backend fundamentals → one language and framework in depth (Python with Django or FastAPI, Node.js with NestJS, or Go)
-5. SQL → PostgreSQL → data modeling → caching
+1. Web fundamentals → HTML → CSS → JavaScript → TypeScript
+2. React → frontend architecture → Next.js
+3. Backend fundamentals → one language and framework in depth (Python with Django or FastAPI, Node.js with NestJS, or Go)
+4. SQL → PostgreSQL → data modeling → caching
+5. Git and developer tools
 6. API design → authentication → frontend and backend integration
 7. Software design → system design → testing → security
 8. Linux and networking → Docker → CI/CD → cloud deployment
 9. AI-assisted and agentic development → building AI features
-10. Portfolio projects → interview preparation
 
 Choose one primary frontend stack and one primary backend stack and learn them deeply; study the other languages and frameworks for comparison and when a project needs them.
 
@@ -210,251 +239,919 @@ Choose one primary frontend stack and one primary backend stack and learn them d
 
 ## 4. JavaScript — `javascript`
 
-### 4.1 JavaScript Basics
+### 4.1 What JavaScript Is and How It Runs
 
-**Slug:** `javascript-basics` · **Status:** Not started
+**Slug:** `what-javascript-is-and-how-it-runs` · **Status:** Done
 
-- JavaScript Runtimes: Browser and Node.js
-- Variables: var, let and const
-- Data Types and Type Conversion
-- Primitive vs Reference Values
-- Operators and Equality
-- Conditions and Switch Statements
-- Loops
-- Functions, Parameters and Return Values
+### 4.2 Data Types
 
-### 4.2 Arrays, Objects and Modern Syntax
+**Slug:** `data-types` · **Status:** Done
 
-**Slug:** `arrays-objects-and-modern-syntax` · **Status:** Not started
+### 4.3 Variables, undefined and null
 
-- Arrays and Array Methods
-- Objects and Object Methods
-- Destructuring
-- Spread and Rest Syntax
-- Template Literals
-- Optional Chaining and Nullish Coalescing
-- Modules: import and export
-- JSON
-- Regular Expressions
-- Dates and Times
+**Slug:** `variables-undefined-and-null` · **Status:** Done
 
-### 4.3 Scope, Closures and Objects in Depth
+### 4.4 Strict Mode
 
-**Slug:** `scope-closures-and-objects` · **Status:** Not started
+**Slug:** `strict-mode` · **Status:** Done
 
-- Execution Context and the Call Stack
-- Scope and Lexical Scope
-- Hoisting and the Temporal Dead Zone
-- Closures
-- The this Keyword
-- Prototypes and Inheritance
-- Classes and Constructors
+### 4.5 Statements, Loops and Automatic Semicolon Insertion
 
-### 4.4 Asynchronous JavaScript
+**Slug:** `statements-loops-and-automatic-semicolon-insertion` · **Status:** Done
 
-**Slug:** `asynchronous-javascript` · **Status:** Not started
+### 4.6 Equality and Type Coercion
 
-- Synchronous vs Asynchronous Execution
-- The Event Loop, Tasks and Microtasks
-- Callbacks
-- Promises
-- async and await
-- Error Handling: try, catch and finally
-- Fetch API
+**Slug:** `equality-and-type-coercion` · **Status:** Done
 
-### 4.5 DOM and Events
+### 4.7 NaN, Infinity and Numbers
 
-**Slug:** `dom-and-events` · **Status:** Not started
+**Slug:** `nan-infinity-and-numbers` · **Status:** Done
 
-- DOM Tree and DOM Manipulation
-- Event Handling
-- Event Bubbling, Capturing and Delegation
-- Form Handling and Validation
-- Browser Storage: localStorage, sessionStorage and Cookies
+### 4.8 Operators
 
-### 4.6 Browser and Web APIs
+**Slug:** `operators` · **Status:** Done
 
-**Slug:** `browser-and-web-apis` · **Status:** Not started
+### 4.9 Object Immutability with freeze, seal and preventExtensions
 
-- Browser Rendering Basics
-- DOM and BOM
-- File API and File Uploads
-- Clipboard API
-- Geolocation API
-- WebSockets in the Browser
+**Slug:** `object-immutability-with-freeze-seal-and-preventextensions` · **Status:** Done
 
-## 5. Developer Tools and Git — `developer-tools-and-git`
+### 4.10 Scope and the Scope Chain
 
-### 5.1 Browser Developer Tools
+**Slug:** `scope-and-the-scope-chain` · **Status:** Done
 
-**Slug:** `browser-developer-tools` · **Status:** Not started
+### 4.11 Hoisting and the Temporal Dead Zone
 
-- Inspecting Elements and Styles
-- Console
-- Debugging JavaScript with Breakpoints
-- Network Tab and Request Inspection
-- Performance and Lighthouse
+**Slug:** `hoisting-and-the-temporal-dead-zone` · **Status:** Done
 
-### 5.2 Package Managers
+### 4.12 Closures and IIFE
 
-**Slug:** `package-managers` · **Status:** Not started
+**Slug:** `closures-and-iife` · **Status:** Done
 
-- npm, pnpm and yarn
-- package.json and Scripts
-- Dependencies and devDependencies
-- Semantic Version Ranges
-- Lock Files
+### 4.13 Declaring and Calling Functions
 
-### 5.3 Git Fundamentals
+**Slug:** `declaring-and-calling-functions` · **Status:** Done
 
-**Slug:** `git-fundamentals` · **Status:** Not started
+### 4.14 Callbacks and Higher-Order Functions
 
-- Repository, Working Tree, Staging Area and Commits
-- init, clone, status, add, commit and log
-- .gitignore
-- Remotes: push, fetch and pull
-- Undoing Changes: restore, revert and reset
-- Writing Good Commit Messages
+**Slug:** `callbacks-and-higher-order-functions` · **Status:** Done
 
-### 5.4 Branching, Merging and Rebasing
+### 4.15 Pure Functions and Functional Techniques
 
-**Slug:** `branching-merging-and-rebasing` · **Status:** Not started
+**Slug:** `pure-functions-and-functional-techniques` · **Status:** Done
 
-- Branches
-- Merging and Merge Conflicts
-- Rebasing
-- stash and cherry-pick
-- Git Workflows: Feature Branches and Trunk-Based Development
+### 4.16 Parameters, Rest and Spread
 
-### 5.5 Collaboration on GitHub
+**Slug:** `parameters-rest-and-spread` · **Status:** Done
 
-**Slug:** `collaboration-on-github` · **Status:** Not started
+### 4.17 How the Value of this Is Decided
 
-- GitHub Repository Management
-- Pull Requests
-- Code Reviews on Pull Requests
-- Issues and Project Boards
-- README and Project Documentation
+**Slug:** `how-the-value-of-this-is-decided` · **Status:** Done
 
-## 6. TypeScript — `typescript`
+### 4.18 call, apply and bind
 
-### 6.1 TypeScript Basics
+**Slug:** `call-apply-and-bind` · **Status:** Done
 
-**Slug:** `typescript-basics` · **Status:** Not started
+### 4.19 Explicit Binding and Lost this
 
-- Why TypeScript
-- Type Annotations and Type Inference
-- Primitive, Array and Tuple Types
-- Object Types
-- Type Aliases and Interfaces
-- Function Types
-- Optional and Readonly Properties
-- any, unknown, never and void
+**Slug:** `explicit-binding-and-lost-this` · **Status:** Done
 
-### 6.2 Advanced Types
+### 4.20 this Output Questions
 
-**Slug:** `advanced-types` · **Status:** Not started
+**Slug:** `this-output-questions` · **Status:** Done
 
-- Union and Intersection Types
-- Literal Types
-- Enums and Alternatives to Enums
-- Type Narrowing and Type Guards
-- Generics
-- Utility Types
+### 4.21 Creating Objects and Working with Properties
 
-### 6.3 TypeScript in Projects
+**Slug:** `creating-objects-and-working-with-properties` · **Status:** Done
 
-**Slug:** `typescript-in-projects` · **Status:** Not started
+### 4.22 JSON
 
-- tsconfig.json and Strict Mode
-- Typing Asynchronous Functions
-- Typing and Validating API Responses
-- Declaration Files
-- TypeScript with React
-- TypeScript with Node.js
-- Migrating a JavaScript Project to TypeScript
+**Slug:** `json` · **Status:** Done
 
-## 7. React and Next.js — `react`
+### 4.23 References, Copying and Comparison
 
-### 7.1 React Fundamentals
+**Slug:** `references-copying-and-comparison` · **Status:** Done
 
-**Slug:** `react-fundamentals` · **Status:** Not started
+### 4.24 Destructuring, Optional Chaining and Nullish Coalescing
 
-- Why Component-Based UI Development
-- React Project Setup
-- JSX
-- Function Components and Props
-- State
-- Event Handling
-- Conditional Rendering
-- Rendering Lists and Keys
-- Component Composition and Lifting State Up
-- Thinking in Components
+**Slug:** `destructuring-optional-chaining-and-nullish-coalescing` · **Status:** Done
 
-### 7.2 React Hooks
+### 4.25 Prototypes and Inheritance
 
-**Slug:** `react-hooks` · **Status:** Not started
+**Slug:** `prototypes-and-inheritance` · **Status:** Done
 
-- useState
-- useEffect, Cleanup and Dependency Arrays
-- useRef
-- useMemo and useCallback
-- useContext
-- Custom Hooks
-- Rules of Hooks
-- Avoiding Unnecessary Effects
+### 4.26 Classes
 
-### 7.3 State Management and Data Fetching
+**Slug:** `classes` · **Status:** Done
 
-**Slug:** `state-management-and-data-fetching` · **Status:** Not started
+### 4.27 Object-Oriented Programming and Patterns
 
-- State Management Concepts
-- Context API
-- Redux Toolkit
-- Server State vs Client State
-- Data Fetching and Caching
-- TanStack Query and RTK Query
+**Slug:** `object-oriented-programming-and-patterns` · **Status:** Done
 
-### 7.4 Routing, Forms and Application Architecture
+### 4.28 Array Methods
 
-**Slug:** `routing-forms-and-architecture` · **Status:** Not started
+**Slug:** `array-methods` · **Status:** Done
 
-- Component Design and Folder Structure
-- Routing with React Router
-- Protected Routes and Authentication Flows
-- Forms with React Hook Form
-- Schema Validation with Zod
-- Tables, Pagination, Sorting and Filtering
-- File Upload UI
-- Error Boundaries
-- Lazy Loading and Code Splitting
-- Environment Variables in Frontend Apps
-- Component Libraries, Design Systems and Storybook
+### 4.29 String Basics and Immutability
 
-### 7.5 Next.js and Rendering Strategies
+**Slug:** `string-basics-and-immutability` · **Status:** Done
 
-**Slug:** `nextjs-and-rendering` · **Status:** Not started
+### 4.30 Searching, Extracting and Changing Strings
 
-- Rendering Strategies: CSR, SSR, SSG and ISR
-- Hydration
-- Next.js Fundamentals
-- App Router, Pages and Layouts
-- Server and Client Components
-- Data Fetching and Route Handlers
-- Caching and Revalidation
-- Metadata and SEO
-- Middleware
+**Slug:** `searching-extracting-and-changing-strings` · **Status:** Done
 
-### 7.6 Frontend Quality
+### 4.31 Regular Expressions and URL Encoding
 
-**Slug:** `frontend-quality` · **Status:** Not started
+**Slug:** `regular-expressions-and-url-encoding` · **Status:** Done
 
-- Accessibility and Keyboard Navigation
-- Responsive UI Implementation
-- Loading and Error States
-- Internationalization (i18n)
-- Frontend Security Basics
-- Cross-Browser Testing
+### 4.32 Synchronous vs Asynchronous and the Single Thread
+
+**Slug:** `synchronous-vs-asynchronous-and-the-single-thread` · **Status:** Done
+
+### 4.33 Runtime, Engine and Web APIs
+
+**Slug:** `runtime-engine-and-web-apis` · **Status:** Done
+
+### 4.34 Event Loop, Call Stack and Queues
+
+**Slug:** `event-loop-call-stack-and-queues` · **Status:** Done
+
+### 4.35 Callbacks and Promises
+
+**Slug:** `callbacks-and-promises` · **Status:** Done
+
+### 4.36 async and await
+
+**Slug:** `async-and-await` · **Status:** Done
+
+### 4.37 Timers
+
+**Slug:** `timers` · **Status:** Done
+
+### 4.38 DOM and BOM
+
+**Slug:** `dom-and-bom` · **Status:** Done
+
+### 4.39 Events and Propagation
+
+**Slug:** `events-and-propagation` · **Status:** Done
+
+### 4.40 Loading Scripts
+
+**Slug:** `loading-scripts` · **Status:** Done
+
+### 4.41 window, location, history and navigator
+
+**Slug:** `window-location-history-and-navigator` · **Status:** Done
+
+### 4.42 Forms
+
+**Slug:** `forms` · **Status:** Done
+
+### 4.43 Cookies and Web Storage
+
+**Slug:** `cookies-and-web-storage` · **Status:** Done
+
+### 4.44 HTTP from JavaScript
+
+**Slug:** `http-from-javascript` · **Status:** Done
+
+### 4.45 Workers and Progressive Web Apps
+
+**Slug:** `workers-and-progressive-web-apps` · **Status:** Done
+
+### 4.46 ES6 and Later Editions
+
+**Slug:** `es6-and-later-editions` · **Status:** Done
+
+### 4.47 Modules
+
+**Slug:** `modules` · **Status:** Done
+
+### 4.48 Symbols, Iterators and Generators
+
+**Slug:** `symbols-iterators-and-generators` · **Status:** Done
+
+### 4.49 Set, Map, WeakSet and WeakMap
+
+**Slug:** `set-map-weakset-and-weakmap` · **Status:** Done
+
+### 4.50 Newer Language Features
+
+**Slug:** `newer-language-features` · **Status:** Done
+
+### 4.51 Tooling, Runtimes and Other Questions
+
+**Slug:** `tooling-runtimes-and-other-questions` · **Status:** Done
+
+### 4.52 Handling Errors
+
+**Slug:** `handling-errors` · **Status:** Done
+
+### 4.53 Debugging and the Console
+
+**Slug:** `debugging-and-the-console` · **Status:** Done
+
+### 4.54 Security
+
+**Slug:** `security` · **Status:** Done
+
+### 4.55 Memory and Garbage Collection
+
+**Slug:** `memory-and-garbage-collection` · **Status:** Done
+
+### 4.56 Debouncing, Throttling and Optimization Techniques
+
+**Slug:** `debouncing-throttling-and-optimization-techniques` · **Status:** Done
+
+### 4.57 Bundle Size and Loading
+
+**Slug:** `bundle-size-and-loading` · **Status:** Done
+
+### 4.58 String Problems
+
+**Slug:** `string-problems` · **Status:** Done
+
+### 4.59 Array Problems
+
+**Slug:** `array-problems` · **Status:** Done
+
+### 4.60 Implement a Utility
+
+**Slug:** `implement-a-utility` · **Status:** Done
+
+### 4.61 Data Loading and User Input
+
+**Slug:** `data-loading-and-user-input` · **Status:** Done
+
+### 4.62 Reliability and Coordination of Async Work
+
+**Slug:** `reliability-and-coordination-of-async-work` · **Status:** Done
+
+## 5. TypeScript — `typescript`
+
+### 5.1 What TypeScript Is and Why It Is Used
+
+**Slug:** `what-typescript-is-and-why-it-is-used` · **Status:** Done
+
+### 5.2 Compilation and the Type System
+
+**Slug:** `compilation-and-the-type-system` · **Status:** Done
+
+### 5.3 Primitive and Built-in Types
+
+**Slug:** `primitive-and-built-in-types` · **Status:** Done
+
+### 5.4 any, unknown, never and void
+
+**Slug:** `any-unknown-never-and-void` · **Status:** Done
+
+### 5.5 null and undefined
+
+**Slug:** `null-and-undefined` · **Status:** Done
+
+### 5.6 Arrays, Tuples and Enums
+
+**Slug:** `arrays-tuples-and-enums` · **Status:** Done
+
+### 5.7 Interfaces and Type Aliases
+
+**Slug:** `interfaces-and-type-aliases` · **Status:** Done
+
+### 5.8 Extending and Merging
+
+**Slug:** `extending-and-merging` · **Status:** Done
+
+### 5.9 Property Modifiers
+
+**Slug:** `property-modifiers` · **Status:** Done
+
+### 5.10 Unions, Intersections and Literals
+
+**Slug:** `unions-intersections-and-literals` · **Status:** Done
+
+### 5.11 Narrowing and Widening
+
+**Slug:** `narrowing-and-widening` · **Status:** Done
+
+### 5.12 Typing Function Signatures
+
+**Slug:** `typing-function-signatures` · **Status:** Done
+
+### 5.13 Parameters
+
+**Slug:** `parameters` · **Status:** Done
+
+### 5.14 Callbacks and Overloads
+
+**Slug:** `callbacks-and-overloads` · **Status:** Done
+
+### 5.15 Generic Basics
+
+**Slug:** `generic-basics` · **Status:** Done
+
+### 5.16 Constraints, Defaults and Reuse
+
+**Slug:** `constraints-defaults-and-reuse` · **Status:** Done
+
+### 5.17 Object-Shaping Utilities
+
+**Slug:** `object-shaping-utilities` · **Status:** Done
+
+### 5.18 Union and Function Utilities
+
+**Slug:** `union-and-function-utilities` · **Status:** Done
+
+### 5.19 Type Operators
+
+**Slug:** `type-operators` · **Status:** Done
+
+### 5.20 Type-Level Programming
+
+**Slug:** `type-level-programming` · **Status:** Done
+
+### 5.21 Declarations, Namespaces and Augmentation
+
+**Slug:** `declarations-namespaces-and-augmentation` · **Status:** Done
+
+### 5.22 Const Assertions and satisfies
+
+**Slug:** `const-assertions-and-satisfies` · **Status:** Done
+
+### 5.23 Type Assertions
+
+**Slug:** `type-assertions` · **Status:** Done
+
+### 5.24 User-Defined Type Guards and Safe Narrowing
+
+**Slug:** `user-defined-type-guards-and-safe-narrowing` · **Status:** Done
+
+### 5.25 Exhaustiveness Checking
+
+**Slug:** `exhaustiveness-checking` · **Status:** Done
+
+### 5.26 Classes and Members
+
+**Slug:** `classes-and-members` · **Status:** Done
+
+### 5.27 Access Control and readonly
+
+**Slug:** `access-control-and-readonly` · **Status:** Done
+
+### 5.28 Inheritance and Abstraction
+
+**Slug:** `inheritance-and-abstraction` · **Status:** Done
+
+### 5.29 Classes vs Interfaces
+
+**Slug:** `classes-vs-interfaces` · **Status:** Done
+
+### 5.30 OOP Principles, Decorators and Mixins
+
+**Slug:** `oop-principles-decorators-and-mixins` · **Status:** Done
+
+### 5.31 Modules
+
+**Slug:** `modules` · **Status:** Done
+
+### 5.32 tsconfig and Compiler Options
+
+**Slug:** `tsconfig-and-compiler-options` · **Status:** Done
+
+### 5.33 Compiling and Debugging
+
+**Slug:** `compiling-and-debugging` · **Status:** Done
+
+### 5.34 Declaration Files and Third-Party Types
+
+**Slug:** `declaration-files-and-third-party-types` · **Status:** Done
+
+### 5.35 Typing a Next.js App
+
+**Slug:** `typing-a-next-js-app` · **Status:** Done
+
+### 5.36 Typing Data from APIs
+
+**Slug:** `typing-data-from-apis` · **Status:** Done
+
+### 5.37 Typing Data Shapes
+
+**Slug:** `typing-data-shapes` · **Status:** Done
+
+### 5.38 Typing Functions
+
+**Slug:** `typing-functions` · **Status:** Done
+
+### 5.39 Type-Safe Logic and Type-Level Tasks
+
+**Slug:** `type-safe-logic-and-type-level-tasks` · **Status:** Done
+
+### 5.40 any, unknown and Intersections
+
+**Slug:** `any-unknown-and-intersections` · **Status:** Done
+
+### 5.41 Merging, Inference and Widening
+
+**Slug:** `merging-inference-and-widening` · **Status:** Done
+
+## 6. React — `react`
+
+### 6.1 What React Is and Why It Is Used
+
+**Slug:** `what-react-is-and-why-it-is-used` · **Status:** Done
+
+### 6.2 JSX
+
+**Slug:** `jsx` · **Status:** Done
+
+### 6.3 Elements, Components and the React Packages
+
+**Slug:** `elements-components-and-the-react-packages` · **Status:** Done
+
+### 6.4 Prop Type Checking
+
+**Slug:** `prop-type-checking` · **Status:** Done
+
+### 6.5 Props and Data Flow
+
+**Slug:** `props-and-data-flow` · **Status:** Done
+
+### 6.6 State Basics
+
+**Slug:** `state-basics` · **Status:** Done
+
+### 6.7 Events
+
+**Slug:** `events` · **Status:** Done
+
+### 6.8 Conditional Rendering, Lists and Keys
+
+**Slug:** `conditional-rendering-lists-and-keys` · **Status:** Done
+
+### 6.9 Fragments and Portals
+
+**Slug:** `fragments-and-portals` · **Status:** Done
+
+### 6.10 Controlled and Uncontrolled Components
+
+**Slug:** `controlled-and-uncontrolled-components` · **Status:** Done
+
+### 6.11 Virtual DOM
+
+**Slug:** `virtual-dom` · **Status:** Done
+
+### 6.12 Reconciliation and the Diffing Algorithm
+
+**Slug:** `reconciliation-and-the-diffing-algorithm` · **Status:** Done
+
+### 6.13 React Fiber
+
+**Slug:** `react-fiber` · **Status:** Done
+
+### 6.14 What Triggers a Re-render
+
+**Slug:** `what-triggers-a-re-render` · **Status:** Done
+
+### 6.15 Batching
+
+**Slug:** `batching` · **Status:** Done
+
+### 6.16 Pure Components and React memo
+
+**Slug:** `pure-components-and-react-memo` · **Status:** Done
+
+### 6.17 Finding and Preventing Unnecessary Re-renders
+
+**Slug:** `finding-and-preventing-unnecessary-re-renders` · **Status:** Done
+
+### 6.18 Hooks Basics and Rules
+
+**Slug:** `hooks-basics-and-rules` · **Status:** Done
+
+### 6.19 useState
+
+**Slug:** `usestate` · **Status:** Done
+
+### 6.20 useEffect
+
+**Slug:** `useeffect` · **Status:** Done
+
+### 6.21 useRef, forwardRef and useImperativeHandle
+
+**Slug:** `useref-forwardref-and-useimperativehandle` · **Status:** Done
+
+### 6.22 useContext
+
+**Slug:** `usecontext` · **Status:** Done
+
+### 6.23 useMemo, useCallback and React memo
+
+**Slug:** `usememo-usecallback-and-react-memo` · **Status:** Done
+
+### 6.24 useReducer
+
+**Slug:** `usereducer` · **Status:** Done
+
+### 6.25 useTransition, useDeferredValue, useId and Other Hooks
+
+**Slug:** `usetransition-usedeferredvalue-useid-and-other-hooks` · **Status:** Done
+
+### 6.26 Custom Hooks
+
+**Slug:** `custom-hooks` · **Status:** Done
+
+### 6.27 Kinds of State and Choosing a Tool
+
+**Slug:** `kinds-of-state-and-choosing-a-tool` · **Status:** Done
+
+### 6.28 Prop Drilling and the Context API
+
+**Slug:** `prop-drilling-and-the-context-api` · **Status:** Done
+
+### 6.29 Flux, MobX, Zustand and Other Alternatives
+
+**Slug:** `flux-mobx-zustand-and-other-alternatives` · **Status:** Done
+
+### 6.30 Redux Core
+
+**Slug:** `redux-core` · **Status:** Done
+
+### 6.31 Redux Toolkit, Selectors and DevTools
+
+**Slug:** `redux-toolkit-selectors-and-devtools` · **Status:** Done
+
+### 6.32 Redux Middleware and Async Logic
+
+**Slug:** `redux-middleware-and-async-logic` · **Status:** Done
+
+### 6.33 RTK Query
+
+**Slug:** `rtk-query` · **Status:** Done
+
+### 6.34 General Optimization Techniques
+
+**Slug:** `general-optimization-techniques` · **Status:** Done
+
+### 6.35 Code Splitting, Lazy Loading and Bundle Size
+
+**Slug:** `code-splitting-lazy-loading-and-bundle-size` · **Status:** Done
+
+### 6.36 Large Lists and Tables
+
+**Slug:** `large-lists-and-tables` · **Status:** Done
+
+### 6.37 Memory, Images, Forms and Requests
+
+**Slug:** `memory-images-forms-and-requests` · **Status:** Done
+
+### 6.38 Components and Composition
+
+**Slug:** `components-and-composition` · **Status:** Done
+
+### 6.39 Higher-Order Components
+
+**Slug:** `higher-order-components` · **Status:** Done
+
+### 6.40 Render Props
+
+**Slug:** `render-props` · **Status:** Done
+
+### 6.41 Other Design Patterns
+
+**Slug:** `other-design-patterns` · **Status:** Done
+
+### 6.42 Structuring Large Applications and Component Libraries
+
+**Slug:** `structuring-large-applications-and-component-libraries` · **Status:** Done
+
+### 6.43 Form Basics
+
+**Slug:** `form-basics` · **Status:** Done
+
+### 6.44 Form Libraries
+
+**Slug:** `form-libraries` · **Status:** Done
+
+### 6.45 Complex Forms
+
+**Slug:** `complex-forms` · **Status:** Done
+
+### 6.46 Fetching Data and Request States
+
+**Slug:** `fetching-data-and-request-states` · **Status:** Done
+
+### 6.47 Cancellation and Race Conditions
+
+**Slug:** `cancellation-and-race-conditions` · **Status:** Done
+
+### 6.48 Pagination and Infinite Scrolling
+
+**Slug:** `pagination-and-infinite-scrolling` · **Status:** Done
+
+### 6.49 Retries, Authentication and Synchronization
+
+**Slug:** `retries-authentication-and-synchronization` · **Status:** Done
+
+### 6.50 Lifecycle Phases and Methods
+
+**Slug:** `lifecycle-phases-and-methods` · **Status:** Done
+
+### 6.51 setState in Class Components
+
+**Slug:** `setstate-in-class-components` · **Status:** Done
+
+### 6.52 Error Boundaries
+
+**Slug:** `error-boundaries` · **Status:** Done
+
+### 6.53 Error Handling in Function Components
+
+**Slug:** `error-handling-in-function-components` · **Status:** Done
+
+### 6.54 Strict Mode
+
+**Slug:** `strict-mode` · **Status:** Done
+
+### 6.55 Client-Side Routing
+
+**Slug:** `client-side-routing` · **Status:** Done
+
+### 6.56 Protected Routes and Redirects
+
+**Slug:** `protected-routes-and-redirects` · **Status:** Done
+
+### 6.57 XSS and Rendering Untrusted Content
+
+**Slug:** `xss-and-rendering-untrusted-content` · **Status:** Done
+
+### 6.58 Authentication, Authorization and Data Protection
+
+**Slug:** `authentication-authorization-and-data-protection` · **Status:** Done
+
+### 6.59 Test Types and Tools
+
+**Slug:** `test-types-and-tools` · **Status:** Done
+
+### 6.60 React Testing Library
+
+**Slug:** `react-testing-library` · **Status:** Done
+
+### 6.61 Testing Async Code, Hooks, Context and Redux
+
+**Slug:** `testing-async-code-hooks-context-and-redux` · **Status:** Done
+
+### 6.62 Snapshot and Shallow Rendering
+
+**Slug:** `snapshot-and-shallow-rendering` · **Status:** Done
+
+### 6.63 Concurrent Rendering
+
+**Slug:** `concurrent-rendering` · **Status:** Done
+
+### 6.64 Server-Side Rendering and Hydration
+
+**Slug:** `server-side-rendering-and-hydration` · **Status:** Done
+
+### 6.65 Server Components
+
+**Slug:** `server-components` · **Status:** Done
+
+### 6.66 React 19 Features
+
+**Slug:** `react-19-features` · **Status:** Done
+
+### 6.67 Styling
+
+**Slug:** `styling` · **Status:** Done
+
+### 6.68 React DevTools
+
+**Slug:** `react-devtools` · **Status:** Done
+
+### 6.69 Internationalization
+
+**Slug:** `internationalization` · **Status:** Done
+
+### 6.70 Output Questions
+
+**Slug:** `output-questions` · **Status:** Done
+
+### 6.71 Coding Challenges
+
+**Slug:** `coding-challenges` · **Status:** Done
+
+### 6.72 Real-World Scenarios
+
+**Slug:** `real-world-scenarios` · **Status:** Done
+
+## 7. Next.js — `nextjs`
+
+### 7.1 What Next.js Is and Why Use It
+
+**Slug:** `what-next-js-is-and-why-use-it` · **Status:** Done
+
+### 7.2 App Router and Pages Router
+
+**Slug:** `app-router-and-pages-router` · **Status:** Done
+
+### 7.3 File-Based Routing and Project Structure
+
+**Slug:** `file-based-routing-and-project-structure` · **Status:** Done
+
+### 7.4 Special Files
+
+**Slug:** `special-files` · **Status:** Done
+
+### 7.5 Dynamic Routes and Route Segments
+
+**Slug:** `dynamic-routes-and-route-segments` · **Status:** Done
+
+### 7.6 Route Groups, Parallel and Intercepting Routes
+
+**Slug:** `route-groups-parallel-and-intercepting-routes` · **Status:** Done
+
+### 7.7 Server Components and Client Components
+
+**Slug:** `server-components-and-client-components` · **Status:** Done
+
+### 7.8 The use client Directive
+
+**Slug:** `the-use-client-directive` · **Status:** Done
+
+### 7.9 Composition and Serialization Rules
+
+**Slug:** `composition-and-serialization-rules` · **Status:** Done
+
+### 7.10 Component Boundary Scenarios
+
+**Slug:** `component-boundary-scenarios` · **Status:** Done
+
+### 7.11 SSR, SSG, ISR and CSR
+
+**Slug:** `ssr-ssg-isr-and-csr` · **Status:** Done
+
+### 7.12 Static and Dynamic Rendering
+
+**Slug:** `static-and-dynamic-rendering` · **Status:** Done
+
+### 7.13 Hydration
+
+**Slug:** `hydration` · **Status:** Done
+
+### 7.14 Streaming and Suspense
+
+**Slug:** `streaming-and-suspense` · **Status:** Done
+
+### 7.15 Rendering Scenarios
+
+**Slug:** `rendering-scenarios` · **Status:** Done
+
+### 7.16 Fetching Data on the Server and the Client
+
+**Slug:** `fetching-data-on-the-server-and-the-client` · **Status:** Done
+
+### 7.17 Parallel and Sequential Fetching
+
+**Slug:** `parallel-and-sequential-fetching` · **Status:** Done
+
+### 7.18 Caching Layers
+
+**Slug:** `caching-layers` · **Status:** Done
+
+### 7.19 Revalidation
+
+**Slug:** `revalidation` · **Status:** Done
+
+### 7.20 Freshness and Failure Scenarios
+
+**Slug:** `freshness-and-failure-scenarios` · **Status:** Done
+
+### 7.21 Route Handlers
+
+**Slug:** `route-handlers` · **Status:** Done
+
+### 7.22 Validation, Errors and Cookies
+
+**Slug:** `validation-errors-and-cookies` · **Status:** Done
+
+### 7.23 Server Actions
+
+**Slug:** `server-actions` · **Status:** Done
+
+### 7.24 Authentication Basics and Tokens
+
+**Slug:** `authentication-basics-and-tokens` · **Status:** Done
+
+### 7.25 Protecting Routes and Data
+
+**Slug:** `protecting-routes-and-data` · **Status:** Done
+
+### 7.26 Sessions, Refresh and Logout
+
+**Slug:** `sessions-refresh-and-logout` · **Status:** Done
+
+### 7.27 Authentication Architecture Scenarios
+
+**Slug:** `authentication-architecture-scenarios` · **Status:** Done
+
+### 7.28 Common Web Attacks
+
+**Slug:** `common-web-attacks` · **Status:** Done
+
+### 7.29 Secrets and Environment Variables
+
+**Slug:** `secrets-and-environment-variables` · **Status:** Done
+
+### 7.30 Server-Side Authorization
+
+**Slug:** `server-side-authorization` · **Status:** Done
+
+### 7.31 Middleware and Proxy
+
+**Slug:** `middleware-and-proxy` · **Status:** Done
+
+### 7.32 Navigation
+
+**Slug:** `navigation` · **Status:** Done
+
+### 7.33 Route and Query Parameters
+
+**Slug:** `route-and-query-parameters` · **Status:** Done
+
+### 7.34 Advanced Routing Patterns
+
+**Slug:** `advanced-routing-patterns` · **Status:** Done
+
+### 7.35 Optimization Overview
+
+**Slug:** `optimization-overview` · **Status:** Done
+
+### 7.36 Code Splitting and Lazy Loading
+
+**Slug:** `code-splitting-and-lazy-loading` · **Status:** Done
+
+### 7.37 Images, Fonts and Scripts
+
+**Slug:** `images-fonts-and-scripts` · **Status:** Done
+
+### 7.38 Bundle Size and Large Data
+
+**Slug:** `bundle-size-and-large-data` · **Status:** Done
+
+### 7.39 Configuration and Tooling
+
+**Slug:** `configuration-and-tooling` · **Status:** Done
+
+### 7.40 Styling
+
+**Slug:** `styling` · **Status:** Done
+
+### 7.41 Metadata and SEO
+
+**Slug:** `metadata-and-seo` · **Status:** Done
+
+### 7.42 Internationalization
+
+**Slug:** `internationalization` · **Status:** Done
+
+### 7.43 Static Export and Legacy Features
+
+**Slug:** `static-export-and-legacy-features` · **Status:** Done
+
+### 7.44 Deployment
+
+**Slug:** `deployment` · **Status:** Done
+
+### 7.45 Custom App, Document and Error Pages
+
+**Slug:** `custom-app-document-and-error-pages` · **Status:** Done
+
+### 7.46 Data Fetching Functions
+
+**Slug:** `data-fetching-functions` · **Status:** Done
+
+### 7.47 Pages Router Features
+
+**Slug:** `pages-router-features` · **Status:** Done
+
+### 7.48 TypeScript Setup
+
+**Slug:** `typescript-setup` · **Status:** Done
+
+### 7.49 Typing Next.js Code
+
+**Slug:** `typing-next-js-code` · **Status:** Done
+
+### 7.50 State Management
+
+**Slug:** `state-management` · **Status:** Done
+
+### 7.51 Architecture and Maintainability
+
+**Slug:** `architecture-and-maintainability` · **Status:** Done
+
+### 7.52 Testing
+
+**Slug:** `testing` · **Status:** Done
 
 ## 8. Backend Fundamentals — `backend-fundamentals`
 
@@ -704,9 +1401,121 @@ Choose one primary frontend stack and one primary backend stack and learn them d
 - Configuration and Graceful Shutdown
 - Testing Go Code
 
-## 14. API Design and Integration — `api-design`
+## 14. Databases — `databases`
 
-### 14.1 REST API Design
+### 14.1 Relational Data Modeling
+
+**Slug:** `relational-data-modeling` · **Status:** Not started
+
+- Tables, Rows, Columns and Constraints
+- Primary and Foreign Keys
+- Relationships: One-to-One, One-to-Many and Many-to-Many
+- ER Diagrams
+- Normalization in Practice
+- Designing a Schema for an Application
+
+### 14.2 SQL Hands-On
+
+**Slug:** `sql-hands-on` · **Status:** Not started
+
+- SELECT, INSERT, UPDATE and DELETE
+- WHERE, ORDER BY and LIMIT
+- Aggregate Functions, GROUP BY and HAVING
+- JOINs
+- Subqueries and CTEs
+- Window Functions
+- Views
+- Stored Procedures and Functions
+
+### 14.3 Indexes, Transactions and Performance
+
+**Slug:** `indexes-transactions-and-performance` · **Status:** Not started
+
+- Indexes
+- Query Plans with EXPLAIN
+- Transactions and ACID
+- Isolation Levels and Locking
+- N+1 Query Problem
+- Connection Pooling
+
+### 14.4 Database Technologies and ORMs
+
+**Slug:** `database-technologies-and-orms` · **Status:** Not started
+
+- PostgreSQL, MySQL and SQLite
+- Choosing a Database for an Application
+- ORM Concepts
+- SQLAlchemy, Prisma and Other ORMs
+- Database Migrations
+- Backups and Restore
+
+### 14.5 NoSQL and Caching
+
+**Slug:** `nosql-and-caching` · **Status:** Not started
+
+- Relational vs NoSQL Databases
+- Document Databases and MongoDB
+- Redis Fundamentals
+- Caching Patterns: Cache-Aside, Write-Through and Write-Behind
+- Cache Invalidation and Expiry
+- When Not to Cache
+
+## 15. Developer Tools and Git — `developer-tools-and-git`
+
+### 15.1 Browser Developer Tools
+
+**Slug:** `browser-developer-tools` · **Status:** Not started
+
+- Inspecting Elements and Styles
+- Console
+- Debugging JavaScript with Breakpoints
+- Network Tab and Request Inspection
+- Performance and Lighthouse
+
+### 15.2 Package Managers
+
+**Slug:** `package-managers` · **Status:** Not started
+
+- npm, pnpm and yarn
+- package.json and Scripts
+- Dependencies and devDependencies
+- Semantic Version Ranges
+- Lock Files
+
+### 15.3 Git Fundamentals
+
+**Slug:** `git-fundamentals` · **Status:** Not started
+
+- Repository, Working Tree, Staging Area and Commits
+- init, clone, status, add, commit and log
+- .gitignore
+- Remotes: push, fetch and pull
+- Undoing Changes: restore, revert and reset
+- Writing Good Commit Messages
+
+### 15.4 Branching, Merging and Rebasing
+
+**Slug:** `branching-merging-and-rebasing` · **Status:** Not started
+
+- Branches
+- Merging and Merge Conflicts
+- Rebasing
+- stash and cherry-pick
+- Git Workflows: Feature Branches and Trunk-Based Development
+
+### 15.5 Collaboration on GitHub
+
+**Slug:** `collaboration-on-github` · **Status:** Not started
+
+- GitHub Repository Management
+- Pull Requests
+- Code Reviews on Pull Requests
+- Issues and Project Boards
+- README and Project Documentation
+
+## 16. API Design and Integration — `api-design`
+
+### 16.1 REST API Design
 
 **Slug:** `rest-api-design` · **Status:** Not started
 
@@ -722,7 +1531,7 @@ Choose one primary frontend stack and one primary backend stack and learn them d
 - API Versioning
 - OpenAPI Specification and API Documentation
 
-### 14.2 API Authentication and Authorization
+### 16.2 API Authentication and Authorization
 
 **Slug:** `api-authentication-and-authorization` · **Status:** Not started
 
@@ -734,7 +1543,7 @@ Choose one primary frontend stack and one primary backend stack and learn them d
 - API Keys
 - Role-Based and Permission-Based Access Control
 
-### 14.3 API Integration and Real-Time Communication
+### 16.3 API Integration and Real-Time Communication
 
 **Slug:** `api-integration-and-real-time` · **Status:** Not started
 
@@ -747,68 +1556,9 @@ Choose one primary frontend stack and one primary backend stack and learn them d
 - gRPC Overview
 - Postman and API Clients
 
-## 15. Databases — `databases`
+## 17. Software Design and Architecture — `software-design`
 
-### 15.1 Relational Data Modeling
-
-**Slug:** `relational-data-modeling` · **Status:** Not started
-
-- Tables, Rows, Columns and Constraints
-- Primary and Foreign Keys
-- Relationships: One-to-One, One-to-Many and Many-to-Many
-- ER Diagrams
-- Normalization in Practice
-- Designing a Schema for an Application
-
-### 15.2 SQL Hands-On
-
-**Slug:** `sql-hands-on` · **Status:** Not started
-
-- SELECT, INSERT, UPDATE and DELETE
-- WHERE, ORDER BY and LIMIT
-- Aggregate Functions, GROUP BY and HAVING
-- JOINs
-- Subqueries and CTEs
-- Window Functions
-- Views
-- Stored Procedures and Functions
-
-### 15.3 Indexes, Transactions and Performance
-
-**Slug:** `indexes-transactions-and-performance` · **Status:** Not started
-
-- Indexes
-- Query Plans with EXPLAIN
-- Transactions and ACID
-- Isolation Levels and Locking
-- N+1 Query Problem
-- Connection Pooling
-
-### 15.4 Database Technologies and ORMs
-
-**Slug:** `database-technologies-and-orms` · **Status:** Not started
-
-- PostgreSQL, MySQL and SQLite
-- Choosing a Database for an Application
-- ORM Concepts
-- SQLAlchemy, Prisma and Other ORMs
-- Database Migrations
-- Backups and Restore
-
-### 15.5 NoSQL and Caching
-
-**Slug:** `nosql-and-caching` · **Status:** Not started
-
-- Relational vs NoSQL Databases
-- Document Databases and MongoDB
-- Redis Fundamentals
-- Caching Patterns: Cache-Aside, Write-Through and Write-Behind
-- Cache Invalidation and Expiry
-- When Not to Cache
-
-## 16. Software Design and Architecture — `software-design`
-
-### 16.1 Programming Paradigms and OOP in Practice
+### 17.1 Programming Paradigms and OOP in Practice
 
 **Slug:** `paradigms-and-oop` · **Status:** Not started
 
@@ -816,7 +1566,7 @@ Choose one primary frontend stack and one primary backend stack and learn them d
 - Encapsulation, Inheritance, Abstraction and Polymorphism
 - Composition over Inheritance
 
-### 16.2 Clean Code and Design Principles
+### 17.2 Clean Code and Design Principles
 
 **Slug:** `clean-code-and-principles` · **Status:** Not started
 
@@ -827,7 +1577,7 @@ Choose one primary frontend stack and one primary backend stack and learn them d
 - Clean Code and Naming
 - Code Smells and Refactoring
 
-### 16.3 Design Patterns
+### 17.3 Design Patterns
 
 **Slug:** `design-patterns` · **Status:** Not started
 
@@ -840,7 +1590,7 @@ Choose one primary frontend stack and one primary backend stack and learn them d
 - Repository
 - Dependency Injection
 
-### 16.4 Application Architecture
+### 17.4 Application Architecture
 
 **Slug:** `application-architecture` · **Status:** Not started
 
@@ -853,9 +1603,9 @@ Choose one primary frontend stack and one primary backend stack and learn them d
 - Event-Driven Architecture
 - Message Queues and Brokers
 
-## 17. System Design — `system-design`
+## 18. System Design — `system-design`
 
-### 17.1 System Design Fundamentals
+### 18.1 System Design Fundamentals
 
 **Slug:** `system-design-fundamentals` · **Status:** Not started
 
@@ -869,7 +1619,7 @@ Choose one primary frontend stack and one primary backend stack and learn them d
 - CAP Theorem and Consistency Models
 - Queues and Asynchronous Processing
 
-### 17.2 System Design Interview Practice
+### 18.2 System Design Interview Practice
 
 **Slug:** `system-design-interviews` · **Status:** Not started
 
@@ -882,9 +1632,9 @@ Choose one primary frontend stack and one primary backend stack and learn them d
 - Design a Notification System
 - Design a File Storage Service
 
-## 18. Testing and Debugging — `testing`
+## 19. Testing and Debugging — `testing`
 
-### 18.1 Testing Fundamentals
+### 19.1 Testing Fundamentals
 
 **Slug:** `testing-fundamentals` · **Status:** Not started
 
@@ -899,7 +1649,7 @@ Choose one primary frontend stack and one primary backend stack and learn them d
 - Code Coverage and Its Limits
 - Test-Driven Development
 
-### 18.2 Frontend Testing
+### 19.2 Frontend Testing
 
 **Slug:** `frontend-testing` · **Status:** Not started
 
@@ -908,7 +1658,7 @@ Choose one primary frontend stack and one primary backend stack and learn them d
 - Browser Testing with Playwright
 - Mocking API Calls
 
-### 18.3 Backend Testing
+### 19.3 Backend Testing
 
 **Slug:** `backend-testing` · **Status:** Not started
 
@@ -920,7 +1670,7 @@ Choose one primary frontend stack and one primary backend stack and learn them d
 - Test Databases and Fixtures
 - Running Tests in CI
 
-### 18.4 Debugging
+### 19.4 Debugging
 
 **Slug:** `debugging` · **Status:** Not started
 
@@ -930,9 +1680,9 @@ Choose one primary frontend stack and one primary backend stack and learn them d
 - Debugging Unfamiliar Codebases
 - Root-Cause Analysis
 
-## 19. Application Security — `security`
+## 20. Application Security — `security`
 
-### 19.1 Security Fundamentals for Developers
+### 20.1 Security Fundamentals for Developers
 
 **Slug:** `security-fundamentals` · **Status:** Not started
 
@@ -943,7 +1693,7 @@ Choose one primary frontend stack and one primary backend stack and learn them d
 - Dependency Vulnerability Scanning
 - Logging Without Exposing Sensitive Data
 
-### 19.2 Authentication Security
+### 20.2 Authentication Security
 
 **Slug:** `authentication-security` · **Status:** Not started
 
@@ -953,7 +1703,7 @@ Choose one primary frontend stack and one primary backend stack and learn them d
 - Multi-Factor Authentication
 - Account Recovery and Brute-Force Protection
 
-### 19.3 Common Web Vulnerabilities
+### 20.3 Common Web Vulnerabilities
 
 **Slug:** `web-vulnerabilities` · **Status:** Not started
 
@@ -966,7 +1716,7 @@ Choose one primary frontend stack and one primary backend stack and learn them d
 - File Upload Security
 - Input Validation and Output Encoding
 
-### 19.4 Browser and Transport Security
+### 20.4 Browser and Transport Security
 
 **Slug:** `browser-and-transport-security` · **Status:** Not started
 
@@ -975,9 +1725,9 @@ Choose one primary frontend stack and one primary backend stack and learn them d
 - Content Security Policy
 - Security Headers
 
-## 20. Performance and Observability — `performance`
+## 21. Performance and Observability — `performance`
 
-### 20.1 Frontend Performance
+### 21.1 Frontend Performance
 
 **Slug:** `frontend-performance` · **Status:** Not started
 
@@ -989,7 +1739,7 @@ Choose one primary frontend stack and one primary backend stack and learn them d
 - Bundle Analysis
 - Compression and Browser Caching
 
-### 20.2 Backend Performance and Reliability
+### 21.2 Backend Performance and Reliability
 
 **Slug:** `backend-performance-and-reliability` · **Status:** Not started
 
@@ -1002,7 +1752,7 @@ Choose one primary frontend stack and one primary backend stack and learn them d
 - Load and Stress Testing
 - CPU and Memory Profiling
 
-### 20.3 Observability
+### 21.3 Observability
 
 **Slug:** `observability` · **Status:** Not started
 
@@ -1012,9 +1762,9 @@ Choose one primary frontend stack and one primary backend stack and learn them d
 - Monitoring and Alerting
 - Error Tracking
 
-## 21. Linux, Networking and Servers — `linux-and-servers`
+## 22. Linux, Networking and Servers — `linux-and-servers`
 
-### 21.1 Linux for Developers
+### 22.1 Linux for Developers
 
 **Slug:** `linux-for-developers` · **Status:** Not started
 
@@ -1027,7 +1777,7 @@ Choose one primary frontend stack and one primary backend stack and learn them d
 - Logs and Log Rotation
 - Shell Scripting Basics
 
-### 21.2 Networking for Developers
+### 22.2 Networking for Developers
 
 **Slug:** `networking-for-developers` · **Status:** Not started
 
@@ -1038,7 +1788,7 @@ Choose one primary frontend stack and one primary backend stack and learn them d
 - Firewalls
 - SSH and Key-Based Authentication
 
-### 21.3 Web Servers, Reverse Proxies and Domains
+### 22.3 Web Servers, Reverse Proxies and Domains
 
 **Slug:** `web-servers-and-reverse-proxies` · **Status:** Not started
 
@@ -1049,9 +1799,9 @@ Choose one primary frontend stack and one primary backend stack and learn them d
 - Domain and DNS Configuration
 - TLS Certificates with Let's Encrypt
 
-## 22. Containers, CI/CD and Cloud Deployment — `devops-and-cloud`
+## 23. Containers, CI/CD and Cloud Deployment — `devops-and-cloud`
 
-### 22.1 Docker
+### 23.1 Docker
 
 **Slug:** `docker` · **Status:** Not started
 
@@ -1067,7 +1817,7 @@ Choose one primary frontend stack and one primary backend stack and learn them d
 - Container Logs and Troubleshooting
 - Container Security Basics
 
-### 22.2 Kubernetes Fundamentals
+### 23.2 Kubernetes Fundamentals
 
 **Slug:** `kubernetes-fundamentals` · **Status:** Not started
 
@@ -1078,7 +1828,7 @@ Choose one primary frontend stack and one primary backend stack and learn them d
 - Scaling and Rolling Updates
 - kubectl Basics
 
-### 22.3 CI/CD
+### 23.3 CI/CD
 
 **Slug:** `ci-cd` · **Status:** Not started
 
@@ -1089,7 +1839,7 @@ Choose one primary frontend stack and one primary backend stack and learn them d
 - Build Artifacts and Container Registries
 - Environments, Secrets and Deployment Approvals
 
-### 22.4 Deployment
+### 23.4 Deployment
 
 **Slug:** `deployment` · **Status:** Not started
 
@@ -1101,7 +1851,7 @@ Choose one primary frontend stack and one primary backend stack and learn them d
 - Rollback Strategy
 - Backups and Disaster Recovery
 
-### 22.5 Cloud Fundamentals for Developers
+### 23.5 Cloud Fundamentals for Developers
 
 **Slug:** `cloud-fundamentals` · **Status:** Not started
 
@@ -1115,7 +1865,7 @@ Choose one primary frontend stack and one primary backend stack and learn them d
 - Infrastructure as Code with Terraform
 - Cost Awareness and Resource Monitoring
 
-### 22.6 Hosting and End-to-End Deployment
+### 23.6 Hosting and End-to-End Deployment
 
 **Slug:** `hosting-and-end-to-end-deployment` · **Status:** Not started
 
@@ -1124,9 +1874,9 @@ Choose one primary frontend stack and one primary backend stack and learn them d
 - Deploying a Full-Stack Application Step by Step
 - Post-Deployment Checklist
 
-## 23. AI-Assisted and Agentic Software Development — `ai-assisted-development`
+## 24. AI-Assisted and Agentic Software Development — `ai-assisted-development`
 
-### 23.1 LLM Fundamentals for Developers
+### 24.1 LLM Fundamentals for Developers
 
 **Slug:** `llm-fundamentals` · **Status:** Not started
 
@@ -1137,7 +1887,7 @@ Choose one primary frontend stack and one primary backend stack and learn them d
 - Choosing a Model: Capability, Latency and Cost
 - Embeddings
 
-### 23.2 AI Coding Assistants
+### 24.2 AI Coding Assistants
 
 **Slug:** `ai-coding-assistants` · **Status:** Not started
 
@@ -1148,7 +1898,7 @@ Choose one primary frontend stack and one primary backend stack and learn them d
 - Reviewing and Verifying AI-Generated Code
 - Privacy, Security and Licensing Concerns
 
-### 23.3 Agentic Development Workflows
+### 24.3 Agentic Development Workflows
 
 **Slug:** `agentic-development-workflows` · **Status:** Not started
 
@@ -1161,7 +1911,7 @@ Choose one primary frontend stack and one primary backend stack and learn them d
 - Permissions, Sandboxing and Hooks
 - When Not to Use an Agent
 
-### 23.4 Building LLM-Powered Features
+### 24.4 Building LLM-Powered Features
 
 **Slug:** `building-llm-features` · **Status:** Not started
 
@@ -1173,7 +1923,7 @@ Choose one primary frontend stack and one primary backend stack and learn them d
 - Prompt Caching, Cost and Latency
 - Error Handling and Rate Limits
 
-### 23.5 Retrieval-Augmented Generation (RAG)
+### 24.5 Retrieval-Augmented Generation (RAG)
 
 **Slug:** `retrieval-augmented-generation` · **Status:** Not started
 
@@ -1184,7 +1934,7 @@ Choose one primary frontend stack and one primary backend stack and learn them d
 - Building a RAG Pipeline
 - Evaluating RAG Quality
 
-### 23.6 Building AI Agents
+### 24.6 Building AI Agents
 
 **Slug:** `building-ai-agents` · **Status:** Not started
 
@@ -1195,7 +1945,7 @@ Choose one primary frontend stack and one primary backend stack and learn them d
 - Multi-Agent Orchestration
 - Human-in-the-Loop and Guardrails
 
-### 23.7 Evaluating and Securing AI Features
+### 24.7 Evaluating and Securing AI Features
 
 **Slug:** `evaluating-and-securing-ai` · **Status:** Not started
 
@@ -1205,79 +1955,3 @@ Choose one primary frontend stack and one primary backend stack and learn them d
 - Validating Model Output
 - Observability for LLM Applications
 - Responsible AI Practices
-
-## 24. Professional Practices — `professional-practices`
-
-### 24.1 Working in a Software Team
-
-**Slug:** `working-in-a-team` · **Status:** Not started
-
-- Software Development Lifecycle in Practice
-- Requirement Gathering and Clarification
-- Breaking Work into Tasks
-- Estimation and Prioritization
-- Agile and Scrum
-- Issue Trackers such as Jira
-- Pair Programming
-- Communication in Engineering Teams
-
-### 24.2 Code Review and Documentation
-
-**Slug:** `code-review-and-documentation` · **Status:** Not started
-
-- Code Review Practices
-- Giving and Receiving Feedback
-- Technical Documentation
-- Architecture Decision Records
-
-### 24.3 Releases and Maintenance
-
-**Slug:** `releases-and-maintenance` · **Status:** Not started
-
-- Release Management
-- Semantic Versioning
-- Changelogs
-- Technical Debt Management
-- Working with Legacy Systems
-
-## 25. Portfolio Projects and Interview Preparation — `projects-and-interviews`
-
-### 25.1 Portfolio Projects
-
-**Slug:** `portfolio-projects` · **Status:** Not started
-
-- Responsive Portfolio Website
-- Task Management Application
-- REST API with Authentication
-- Admin Dashboard
-- Full-Stack Application
-- AI-Powered Application
-- Production Deployment
-- What Every Portfolio Project Should Include
-
-### 25.2 Coding Interview Problem Solving
-
-**Slug:** `coding-interview-problem-solving` · **Status:** Not started
-
-- How to Approach a Coding Problem
-- Complexity Analysis in Interviews
-- Arrays, Strings and Hash Maps
-- Two Pointers and Sliding Window
-- Stacks and Queues
-- Binary Search
-- Linked Lists
-- Trees and Graphs: BFS and DFS
-- Recursion and Backtracking
-- Dynamic Programming
-- Heaps and Priority Queues
-
-### 25.3 The Technical Interview Process
-
-**Slug:** `technical-interview-process` · **Status:** Not started
-
-- Resume, GitHub and Portfolio
-- Take-Home Assignments
-- Live Coding Interviews
-- Frontend and Backend Technical Rounds
-- Behavioral Interviews and the STAR Method
-- Questions to Ask the Interviewer

@@ -253,8 +253,12 @@ If some attribute value never occurs with a class, its probability is 0 and make
 
 ### Advantages and Disadvantages of Naive Bayes
 
-1. **Advantages:** simple, fast, works well with many attributes and small training sets; widely used for **spam filtering** and text classification.
-2. **Disadvantages:** the independence assumption is often false in practice; zero probabilities need smoothing.
+1. **Advantages:**
+   1. Simple, fast, works well with many attributes and small training sets.
+   2. Widely used for **spam filtering** and text classification.
+2. **Disadvantages:**
+   1. The independence assumption is often false in practice.
+   2. Zero probabilities need smoothing.
 
 ## Randomized Trees {#randomized-trees}
 

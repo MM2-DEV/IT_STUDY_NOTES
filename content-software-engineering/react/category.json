@@ -1,304 +1,510 @@
 {
-  "title": "React and Next.js",
-  "order": 7,
+  "title": "React",
+  "order": 6,
   "topics": [
     {
-      "slug": "react-fundamentals",
-      "title": "React Fundamentals",
+      "slug": "what-react-is-and-why-it-is-used",
+      "title": "What React Is and Why It Is Used",
       "order": 1,
       "exams": [],
-      "subtopics": [
-        {
-          "id": "why-component-based-ui-development",
-          "title": "Why Component-Based UI Development",
-          "exams": []
-        },
-        {
-          "id": "react-project-setup",
-          "title": "React Project Setup",
-          "exams": []
-        },
-        {
-          "id": "jsx",
-          "title": "JSX",
-          "exams": []
-        },
-        {
-          "id": "function-components-and-props",
-          "title": "Function Components and Props",
-          "exams": []
-        },
-        {
-          "id": "state",
-          "title": "State",
-          "exams": []
-        },
-        {
-          "id": "event-handling",
-          "title": "Event Handling",
-          "exams": []
-        },
-        {
-          "id": "conditional-rendering",
-          "title": "Conditional Rendering",
-          "exams": []
-        },
-        {
-          "id": "rendering-lists-and-keys",
-          "title": "Rendering Lists and Keys",
-          "exams": []
-        },
-        {
-          "id": "component-composition-and-lifting-state-up",
-          "title": "Component Composition and Lifting State Up",
-          "exams": []
-        },
-        {
-          "id": "thinking-in-components",
-          "title": "Thinking in Components",
-          "exams": []
-        }
-      ]
+      "subtopics": []
     },
     {
-      "slug": "react-hooks",
-      "title": "React Hooks",
+      "slug": "jsx",
+      "title": "JSX",
       "order": 2,
       "exams": [],
-      "subtopics": [
-        {
-          "id": "usestate",
-          "title": "useState",
-          "exams": []
-        },
-        {
-          "id": "useeffect-cleanup-and-dependency-arrays",
-          "title": "useEffect, Cleanup and Dependency Arrays",
-          "exams": []
-        },
-        {
-          "id": "useref",
-          "title": "useRef",
-          "exams": []
-        },
-        {
-          "id": "usememo-and-usecallback",
-          "title": "useMemo and useCallback",
-          "exams": []
-        },
-        {
-          "id": "usecontext",
-          "title": "useContext",
-          "exams": []
-        },
-        {
-          "id": "custom-hooks",
-          "title": "Custom Hooks",
-          "exams": []
-        },
-        {
-          "id": "rules-of-hooks",
-          "title": "Rules of Hooks",
-          "exams": []
-        },
-        {
-          "id": "avoiding-unnecessary-effects",
-          "title": "Avoiding Unnecessary Effects",
-          "exams": []
-        }
-      ]
+      "subtopics": []
     },
     {
-      "slug": "state-management-and-data-fetching",
-      "title": "State Management and Data Fetching",
+      "slug": "elements-components-and-the-react-packages",
+      "title": "Elements, Components and the React Packages",
       "order": 3,
       "exams": [],
-      "subtopics": [
-        {
-          "id": "state-management-concepts",
-          "title": "State Management Concepts",
-          "exams": []
-        },
-        {
-          "id": "context-api",
-          "title": "Context API",
-          "exams": []
-        },
-        {
-          "id": "redux-toolkit",
-          "title": "Redux Toolkit",
-          "exams": []
-        },
-        {
-          "id": "server-state-vs-client-state",
-          "title": "Server State vs Client State",
-          "exams": []
-        },
-        {
-          "id": "data-fetching-and-caching",
-          "title": "Data Fetching and Caching",
-          "exams": []
-        },
-        {
-          "id": "tanstack-query-and-rtk-query",
-          "title": "TanStack Query and RTK Query",
-          "exams": []
-        }
-      ]
+      "subtopics": []
     },
     {
-      "slug": "routing-forms-and-architecture",
-      "title": "Routing, Forms and Application Architecture",
+      "slug": "prop-type-checking",
+      "title": "Prop Type Checking",
       "order": 4,
       "exams": [],
-      "subtopics": [
-        {
-          "id": "component-design-and-folder-structure",
-          "title": "Component Design and Folder Structure",
-          "exams": []
-        },
-        {
-          "id": "routing-with-react-router",
-          "title": "Routing with React Router",
-          "exams": []
-        },
-        {
-          "id": "protected-routes-and-authentication-flows",
-          "title": "Protected Routes and Authentication Flows",
-          "exams": []
-        },
-        {
-          "id": "forms-with-react-hook-form",
-          "title": "Forms with React Hook Form",
-          "exams": []
-        },
-        {
-          "id": "schema-validation-with-zod",
-          "title": "Schema Validation with Zod",
-          "exams": []
-        },
-        {
-          "id": "tables-pagination-sorting-and-filtering",
-          "title": "Tables, Pagination, Sorting and Filtering",
-          "exams": []
-        },
-        {
-          "id": "file-upload-ui",
-          "title": "File Upload UI",
-          "exams": []
-        },
-        {
-          "id": "error-boundaries",
-          "title": "Error Boundaries",
-          "exams": []
-        },
-        {
-          "id": "lazy-loading-and-code-splitting",
-          "title": "Lazy Loading and Code Splitting",
-          "exams": []
-        },
-        {
-          "id": "environment-variables-in-frontend-apps",
-          "title": "Environment Variables in Frontend Apps",
-          "exams": []
-        },
-        {
-          "id": "component-libraries-design-systems-and-storybook",
-          "title": "Component Libraries, Design Systems and Storybook",
-          "exams": []
-        }
-      ]
+      "subtopics": []
     },
     {
-      "slug": "nextjs-and-rendering",
-      "title": "Next.js and Rendering Strategies",
+      "slug": "props-and-data-flow",
+      "title": "Props and Data Flow",
       "order": 5,
       "exams": [],
-      "subtopics": [
-        {
-          "id": "rendering-strategies-csr-ssr-ssg-and-isr",
-          "title": "Rendering Strategies: CSR, SSR, SSG and ISR",
-          "exams": []
-        },
-        {
-          "id": "hydration",
-          "title": "Hydration",
-          "exams": []
-        },
-        {
-          "id": "next-js-fundamentals",
-          "title": "Next.js Fundamentals",
-          "exams": []
-        },
-        {
-          "id": "app-router-pages-and-layouts",
-          "title": "App Router, Pages and Layouts",
-          "exams": []
-        },
-        {
-          "id": "server-and-client-components",
-          "title": "Server and Client Components",
-          "exams": []
-        },
-        {
-          "id": "data-fetching-and-route-handlers",
-          "title": "Data Fetching and Route Handlers",
-          "exams": []
-        },
-        {
-          "id": "caching-and-revalidation",
-          "title": "Caching and Revalidation",
-          "exams": []
-        },
-        {
-          "id": "metadata-and-seo",
-          "title": "Metadata and SEO",
-          "exams": []
-        },
-        {
-          "id": "middleware",
-          "title": "Middleware",
-          "exams": []
-        }
-      ]
+      "subtopics": []
     },
     {
-      "slug": "frontend-quality",
-      "title": "Frontend Quality",
+      "slug": "state-basics",
+      "title": "State Basics",
       "order": 6,
       "exams": [],
-      "subtopics": [
-        {
-          "id": "accessibility-and-keyboard-navigation",
-          "title": "Accessibility and Keyboard Navigation",
-          "exams": []
-        },
-        {
-          "id": "responsive-ui-implementation",
-          "title": "Responsive UI Implementation",
-          "exams": []
-        },
-        {
-          "id": "loading-and-error-states",
-          "title": "Loading and Error States",
-          "exams": []
-        },
-        {
-          "id": "internationalization-i18n",
-          "title": "Internationalization (i18n)",
-          "exams": []
-        },
-        {
-          "id": "frontend-security-basics",
-          "title": "Frontend Security Basics",
-          "exams": []
-        },
-        {
-          "id": "cross-browser-testing",
-          "title": "Cross-Browser Testing",
-          "exams": []
-        }
-      ]
+      "subtopics": []
+    },
+    {
+      "slug": "events",
+      "title": "Events",
+      "order": 7,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "conditional-rendering-lists-and-keys",
+      "title": "Conditional Rendering, Lists and Keys",
+      "order": 8,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "fragments-and-portals",
+      "title": "Fragments and Portals",
+      "order": 9,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "controlled-and-uncontrolled-components",
+      "title": "Controlled and Uncontrolled Components",
+      "order": 10,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "virtual-dom",
+      "title": "Virtual DOM",
+      "order": 11,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "reconciliation-and-the-diffing-algorithm",
+      "title": "Reconciliation and the Diffing Algorithm",
+      "order": 12,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "react-fiber",
+      "title": "React Fiber",
+      "order": 13,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "what-triggers-a-re-render",
+      "title": "What Triggers a Re-render",
+      "order": 14,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "batching",
+      "title": "Batching",
+      "order": 15,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "pure-components-and-react-memo",
+      "title": "Pure Components and React memo",
+      "order": 16,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "finding-and-preventing-unnecessary-re-renders",
+      "title": "Finding and Preventing Unnecessary Re-renders",
+      "order": 17,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "hooks-basics-and-rules",
+      "title": "Hooks Basics and Rules",
+      "order": 18,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "usestate",
+      "title": "useState",
+      "order": 19,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "useeffect",
+      "title": "useEffect",
+      "order": 20,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "useref-forwardref-and-useimperativehandle",
+      "title": "useRef, forwardRef and useImperativeHandle",
+      "order": 21,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "usecontext",
+      "title": "useContext",
+      "order": 22,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "usememo-usecallback-and-react-memo",
+      "title": "useMemo, useCallback and React memo",
+      "order": 23,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "usereducer",
+      "title": "useReducer",
+      "order": 24,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "usetransition-usedeferredvalue-useid-and-other-hooks",
+      "title": "useTransition, useDeferredValue, useId and Other Hooks",
+      "order": 25,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "custom-hooks",
+      "title": "Custom Hooks",
+      "order": 26,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "kinds-of-state-and-choosing-a-tool",
+      "title": "Kinds of State and Choosing a Tool",
+      "order": 27,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "prop-drilling-and-the-context-api",
+      "title": "Prop Drilling and the Context API",
+      "order": 28,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "flux-mobx-zustand-and-other-alternatives",
+      "title": "Flux, MobX, Zustand and Other Alternatives",
+      "order": 29,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "redux-core",
+      "title": "Redux Core",
+      "order": 30,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "redux-toolkit-selectors-and-devtools",
+      "title": "Redux Toolkit, Selectors and DevTools",
+      "order": 31,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "redux-middleware-and-async-logic",
+      "title": "Redux Middleware and Async Logic",
+      "order": 32,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "rtk-query",
+      "title": "RTK Query",
+      "order": 33,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "general-optimization-techniques",
+      "title": "General Optimization Techniques",
+      "order": 34,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "code-splitting-lazy-loading-and-bundle-size",
+      "title": "Code Splitting, Lazy Loading and Bundle Size",
+      "order": 35,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "large-lists-and-tables",
+      "title": "Large Lists and Tables",
+      "order": 36,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "memory-images-forms-and-requests",
+      "title": "Memory, Images, Forms and Requests",
+      "order": 37,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "components-and-composition",
+      "title": "Components and Composition",
+      "order": 38,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "higher-order-components",
+      "title": "Higher-Order Components",
+      "order": 39,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "render-props",
+      "title": "Render Props",
+      "order": 40,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "other-design-patterns",
+      "title": "Other Design Patterns",
+      "order": 41,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "structuring-large-applications-and-component-libraries",
+      "title": "Structuring Large Applications and Component Libraries",
+      "order": 42,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "form-basics",
+      "title": "Form Basics",
+      "order": 43,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "form-libraries",
+      "title": "Form Libraries",
+      "order": 44,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "complex-forms",
+      "title": "Complex Forms",
+      "order": 45,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "fetching-data-and-request-states",
+      "title": "Fetching Data and Request States",
+      "order": 46,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "cancellation-and-race-conditions",
+      "title": "Cancellation and Race Conditions",
+      "order": 47,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "pagination-and-infinite-scrolling",
+      "title": "Pagination and Infinite Scrolling",
+      "order": 48,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "retries-authentication-and-synchronization",
+      "title": "Retries, Authentication and Synchronization",
+      "order": 49,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "lifecycle-phases-and-methods",
+      "title": "Lifecycle Phases and Methods",
+      "order": 50,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "setstate-in-class-components",
+      "title": "setState in Class Components",
+      "order": 51,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "error-boundaries",
+      "title": "Error Boundaries",
+      "order": 52,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "error-handling-in-function-components",
+      "title": "Error Handling in Function Components",
+      "order": 53,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "strict-mode",
+      "title": "Strict Mode",
+      "order": 54,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "client-side-routing",
+      "title": "Client-Side Routing",
+      "order": 55,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "protected-routes-and-redirects",
+      "title": "Protected Routes and Redirects",
+      "order": 56,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "xss-and-rendering-untrusted-content",
+      "title": "XSS and Rendering Untrusted Content",
+      "order": 57,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "authentication-authorization-and-data-protection",
+      "title": "Authentication, Authorization and Data Protection",
+      "order": 58,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "test-types-and-tools",
+      "title": "Test Types and Tools",
+      "order": 59,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "react-testing-library",
+      "title": "React Testing Library",
+      "order": 60,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "testing-async-code-hooks-context-and-redux",
+      "title": "Testing Async Code, Hooks, Context and Redux",
+      "order": 61,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "snapshot-and-shallow-rendering",
+      "title": "Snapshot and Shallow Rendering",
+      "order": 62,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "concurrent-rendering",
+      "title": "Concurrent Rendering",
+      "order": 63,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "server-side-rendering-and-hydration",
+      "title": "Server-Side Rendering and Hydration",
+      "order": 64,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "server-components",
+      "title": "Server Components",
+      "order": 65,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "react-19-features",
+      "title": "React 19 Features",
+      "order": 66,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "styling",
+      "title": "Styling",
+      "order": 67,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "react-devtools",
+      "title": "React DevTools",
+      "order": 68,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "internationalization",
+      "title": "Internationalization",
+      "order": 69,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "output-questions",
+      "title": "Output Questions",
+      "order": 70,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "coding-challenges",
+      "title": "Coding Challenges",
+      "order": 71,
+      "exams": [],
+      "subtopics": []
+    },
+    {
+      "slug": "real-world-scenarios",
+      "title": "Real-World Scenarios",
+      "order": 72,
+      "exams": [],
+      "subtopics": []
     }
   ]
 }

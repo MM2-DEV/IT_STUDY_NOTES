@@ -1160,6 +1160,86 @@ files["satellite-orbits.svg"] = (() => {
   return svgDoc(720, 360, s + caption(720, 348, "Satellite orbits and the uplink and downlink of a transponder"), "Satellite orbits");
 })();
 
+// ---------- VLANs and trunking ----------
+files["vlan-trunk.svg"] = (() => {
+  const host = (x, y, label, fill) => box(x - 12, y, 120, 34, label, { fill, size: 12 });
+  let s = "";
+  s += box(150, 140, 150, 50, "Switch 1", { fill: "#ffffff", size: 14 });
+  s += box(600, 140, 150, 50, "Switch 2", { fill: "#ffffff", size: 14 });
+  // hosts
+  s += host(40, 40, "PC A (VLAN 10)", COLORS[0]) + host(200, 40, "PC B (VLAN 20)", COLORS[1]);
+  s += host(40, 250, "PC C (VLAN 10)", COLORS[0]) + host(200, 250, "PC D (VLAN 20)", COLORS[1]);
+  s += host(590, 40, "PC E (VLAN 10)", COLORS[0]) + host(750, 40, "PC F (VLAN 20)", COLORS[1]);
+  s += host(590, 250, "PC G (VLAN 10)", COLORS[0]) + host(750, 250, "PC H (VLAN 20)", COLORS[1]);
+  s += line(88, 74, 190, 140) + line(248, 74, 240, 140) + line(88, 250, 190, 190) + line(248, 250, 240, 190);
+  s += line(638, 74, 650, 140) + line(798, 74, 710, 140) + line(638, 250, 650, 190) + line(798, 250, 710, 190);
+  s += text(120, 120, "access ports", { size: 11, color: NOTE, anchor: "end" });
+  // trunk
+  s += `<line x1="300" y1="165" x2="600" y2="165" stroke="${ACCENT}" stroke-width="6"/>`;
+  s += text(450, 150, "Trunk link (802.1Q)", { size: 13, weight: "bold", color: ACCENT });
+  s += text(450, 185, "frames carry a VLAN tag: 10 or 20", { size: 12, color: NOTE });
+  return svgDoc(900, 330, s + caption(900, 315, "Two VLANs across two switches: access ports carry one VLAN; the trunk carries both, with 802.1Q tags"), "VLANs and a trunk link");
+})();
+
+files["dot1q-tag.svg"] = (() => {
+  const cells = [["Destination\nMAC", 6], ["Source\nMAC", 6], ["802.1Q tag", 4], ["EtherType /\nLength", 2], ["Data (payload)", 0], ["FCS", 4]];
+  const widths = [110, 110, 150, 100, 200, 70];
+  let x = 20, s = "";
+  cells.forEach(([t, b], i) => {
+    s += box(x, 40, widths[i], 50, t, { fill: i === 2 ? COLORS[2] : "#ffffff", size: 12 });
+    s += text(x + widths[i] / 2, 104, b ? `${b} bytes` : "46–1500 bytes", { size: 11, color: NOTE });
+    x += widths[i];
+  });
+  // expanded tag
+  const tx = 240, tw = 150;
+  s += line(tx, 114, 140, 150, { dash: "4 3", color: NOTE }) + line(tx + tw, 114, 560, 150, { dash: "4 3", color: NOTE });
+  const f = [["TPID = 0x8100", 16, 180], ["PCP", 3, 80], ["DEI", 1, 60], ["VID (VLAN ID)", 12, 160]];
+  let fx = 120;
+  f.forEach(([t, b, w]) => {
+    s += box(fx, 150, w, 44, t, { fill: COLORS[2], size: 12 });
+    s += text(fx + w / 2, 208, `${b} bit${b > 1 ? "s" : ""}`, { size: 11, color: NOTE });
+    fx += w;
+  });
+  s += text(420, 232, "TCI (Tag Control Information) = PCP + DEI + VID = 16 bits", { size: 12, color: ACCENT });
+  return svgDoc(800, 270, s + caption(800, 258, "The 4-byte 802.1Q tag is inserted after the source MAC address"), "802.1Q VLAN tag");
+})();
+
+// ---------- NAT / PAT ----------
+files["pat-translation.svg"] = (() => {
+  let s = "";
+  ["192.168.1.10", "192.168.1.11", "192.168.1.12"].forEach((ip, i) => {
+    s += box(20, 40 + i * 60, 130, 40, `Host ${ip}`, { fill: COLORS[0], size: 11 });
+    s += arrow(150, 60 + i * 60, 228, 120);
+  });
+  s += text(85, 230, "inside (private) network", { size: 12, color: NOTE });
+  s += box(230, 95, 130, 56, "NAT router\n(public 203.0.113.5)", { fill: COLORS[1], size: 12 });
+  s += arrow(360, 123, 470, 123) + text(415, 110, "Internet", { size: 12, color: NOTE });
+  s += box(472, 100, 150, 46, "Web server\n198.51.100.20:80", { fill: COLORS[3], size: 12 });
+  // table
+  const rows = [["Inside local", "Inside global"], ["192.168.1.10:1024", "203.0.113.5:8001"], ["192.168.1.11:1025", "203.0.113.5:8002"], ["192.168.1.12:1026", "203.0.113.5:8003"]];
+  rows.forEach((r, i) => {
+    r.forEach((c, j) => (s += box(180 + j * 150, 190 + i * 28, 150, 28, c, { fill: i === 0 ? "#e2f3f3" : "#ffffff", size: 11, weight: i === 0 ? "bold" : "normal", rx: 0 })));
+  });
+  s += text(330, 312, "PAT translation table in the router", { size: 12, color: ACCENT, weight: "bold" });
+  return svgDoc(660, 350, s + caption(660, 338, "PAT: three private hosts share one public address, told apart by port numbers"), "Port address translation");
+})();
+
+// ---------- Forward and reverse proxy ----------
+files["forward-reverse-proxy.svg"] = (() => {
+  let s = text(20, 30, "Forward proxy (acts for the clients)", { anchor: "start", weight: "bold", size: 14 });
+  ["Client 1", "Client 2"].forEach((c, i) => (s += box(20, 50 + i * 50, 90, 36, c, { fill: COLORS[0], size: 12 }) + arrow(110, 68 + i * 50, 168, 90)));
+  s += box(170, 70, 120, 44, "Forward proxy", { fill: COLORS[1], size: 12 }) + arrow(290, 92, 360, 92) + text(325, 80, "Internet", { size: 11, color: NOTE });
+  s += box(362, 72, 110, 40, "Any website", { fill: COLORS[3], size: 12 });
+  s += text(330, 140, "hides the clients; filters, caches, controls outbound access", { size: 11, color: NOTE });
+  const y = 180;
+  s += text(20, y, "Reverse proxy (acts for the servers)", { anchor: "start", weight: "bold", size: 14 });
+  s += box(20, y + 30, 90, 36, "Client", { fill: COLORS[0], size: 12 }) + arrow(110, y + 48, 175, y + 48) + text(142, y + 36, "Internet", { size: 11, color: NOTE });
+  s += box(177, y + 26, 120, 44, "Reverse proxy", { fill: COLORS[1], size: 12 });
+  ["Server 1", "Server 2", "Server 3"].forEach((c, i) => (s += arrow(297, y + 48, 370, y + 8 + i * 40) + box(372, y - 8 + i * 40, 100, 32, c, { fill: COLORS[3], size: 12 })));
+  s += text(300, y + 132, "hides the servers; load balancing, TLS termination, caching", { size: 11, color: NOTE });
+  return svgDoc(600, 345, s + caption(600, 332, "A forward proxy stands in front of clients; a reverse proxy stands in front of servers"), "Forward and reverse proxy");
+})();
+
 mkdirSync(OUT, { recursive: true });
 for (const [name, svg] of Object.entries(files)) writeFileSync(path.join(OUT, name), svg);
 console.log(`Wrote ${Object.keys(files).length} diagrams to ${path.relative(process.cwd(), OUT)}`);

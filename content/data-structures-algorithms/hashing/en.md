@@ -95,9 +95,17 @@ It solves the **bucket overflow** problem of static hashing. The best-known form
    1. If **local depth < global depth**, only the bucket splits and its local depth increases by 1.
    2. If **local depth = global depth**, the **directory doubles**, the global depth increases by 1, and then the bucket splits.
 
-**Advantages:** performance does not fall as the data grows; memory is used efficiently because buckets grow and shrink with the data; suitable for databases that change often.
+**Advantages:**
 
-**Disadvantages:** more complex to implement; the directory needs extra memory and can become large if the keys are not evenly distributed; bucket overflow can still happen (for example, when many records have identical hash values).
+1. Performance does not fall as the data grows.
+2. Memory is used efficiently because buckets grow and shrink with the data.
+3. Suitable for databases that change often.
+
+**Disadvantages:**
+
+1. More complex to implement.
+2. The directory needs extra memory and can become large if the keys are not evenly distributed.
+3. Bucket overflow can still happen (for example, when many records have identical hash values).
 
 ### Differences Between Static and Dynamic Hashing
 
@@ -145,9 +153,19 @@ Each slot of the hash table holds a **linked list (chain)** of all the keys that
 
 **Performance:** with load factor α = n/m, the expected time of search and delete is **O(1 + α)**, and insertion is O(1). If all keys fall into one chain, search becomes O(n) in the worst case.
 
-**Advantages:** simple; the table **never becomes full** (α can exceed 1); less sensitive to the hash function and the load factor; deletion is easy.
+**Advantages:**
 
-**Disadvantages:** extra memory for the links; poor cache performance (nodes are scattered in memory); some slots may never be used; long chains make search slow.
+1. Simple.
+2. The table **never becomes full** (α can exceed 1).
+3. Less sensitive to the hash function and the load factor.
+4. Deletion is easy.
+
+**Disadvantages:**
+
+1. Extra memory for the links.
+2. Poor cache performance (nodes are scattered in memory).
+3. Some slots may never be used.
+4. Long chains make search slow.
 
 ### 2. Open Addressing
 
@@ -311,7 +329,13 @@ h(k) = k mod m
 
 The table size m should preferably be a **prime number** (not close to a power of 2); a poor choice of m gives a poor distribution.
 
-**Advantages:** simple and very fast. **Disadvantage:** keys that differ by a multiple of m collide.
+**Advantages:**
+
+1. Simple and very fast.
+
+**Disadvantage:**
+
+1. Keys that differ by a multiple of m collide.
 
 ### 2. Multiplication Method
 
@@ -327,7 +351,13 @@ Multiply the key by a constant A, take the **fractional part** of the product, m
 2. Fractional part = 0.6295…
 3. m × 0.6295… = 62.95… → h(k) = **62**
 
-**Advantage:** the choice of m is not critical (m can be a power of 2). **Disadvantage:** slightly more computation than division.
+**Advantage:**
+
+1. The choice of m is not critical (m can be a power of 2).
+
+**Disadvantage:**
+
+1. Slightly more computation than division.
 
 ### 3. Mid-Square Method
 
@@ -340,7 +370,11 @@ Multiply the key by a constant A, take the **fractional part** of the product, m
 
 **Example 2:** k = 4567 → 4567² = 20,8**57**,489 → the middle two digits are **57**.
 
-The middle digits depend on **all** the digits of the key, so the distribution is good. **Disadvantage:** squaring large keys can overflow the integer range.
+The middle digits depend on **all** the digits of the key, so the distribution is good.
+
+**Disadvantage:**
+
+1. Squaring large keys can overflow the integer range.
 
 ### 4. Folding Method
 
@@ -356,7 +390,14 @@ In a variation, **every other part is reversed** before adding (123 + 654 + 789 
 
 **Example 2 (unequal parts, table of 1000 slots):** k = 12345678 → 12 + 345 + 678 = 1035 → 1035 mod 1000 = **35**.
 
-**Advantage:** simple, and suitable for **long keys** (such as phone or account numbers). **Disadvantage:** the quality depends on how the key is split.
+**Advantage:**
+
+1. Simple.
+2. Suitable for **long keys** (such as phone or account numbers).
+
+**Disadvantage:**
+
+1. The quality depends on how the key is split.
 
 ### Other Hash Functions
 
